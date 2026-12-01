@@ -1,0 +1,56 @@
+{
+  "schema_version": "e0-qualification-report/0.1",
+  "run_class": "DEVELOPMENT_ONLY",
+  "contract_source_sha256": "07707d7af98b264c05a456d48e058de04d50963d6645585e34b9928acb0d830e",
+  "config_sha256": "63f0b901ad835515fff5e2472e05fd311ba94a29a1a4107dfb17590fdcb2ea10",
+  "overall_pass": true,
+  "gates_passed": 9,
+  "gates_failed": 0,
+  "gates": [
+    {
+      "gate_id": "E0-DETERMINISTIC-REPLAY",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "E0-FUTURE-ISOLATION",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "E0-GRID-RECONCILIATION",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "E0-EXECUTION-RECONCILIATION",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "E0-QUALIFICATION-EDGES",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "E0-DEMAND-LRU-MICROWORLD",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "E0-PREFETCH-LIFECYCLE",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "E0-LEDGER-INTEGRITY",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "E0-REFERENCE-IMPORT-BOUNDARY",
+      "passed": true,
+      "detail": "PASS"
+    }
+  ]
+}

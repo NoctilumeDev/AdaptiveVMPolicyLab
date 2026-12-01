@@ -21,7 +21,7 @@ The repository deliberately starts with P0, F0, and F1 only. It does not yet imp
 cargo fmt --check
 cargo test --all-targets
 
-$capturedAt = (Get-Date).ToString("o")
+$capturedAt = (Get-Date).ToString("yyyy-MM-ddTHH:mm:sszzz")
 cargo run --bin e0_qualify -- `
   config/m0-development.json `
   artifacts/development/e0 `

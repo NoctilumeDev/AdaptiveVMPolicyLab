@@ -1,0 +1,15 @@
+identity: E0 VeriTrail evaluation attempt-001
+subject source_ref: c9c596e0de27736fc8e65cd484c7b50a414da5dd
+plan path: veritrail/e0-plan.json
+sealed plan sha256: 5541deaa766781a1f23b823a20dec069b3b982642fb71483bbca8cc55bb98896
+evidence path: artifacts/development/e0/attempt-001/veritrail-evidence.json
+outcome: ERROR before Verdict
+
+VeriTrail Core 0.13.0 rejected the evidence with:
+
+veritrail-evidence.json.captured_at must be an ISO-8601 timestamp with timezone
+
+The captured value was `2026-12-01T12:30:29.3715944+08:00`, produced by the PowerShell round-trip `o` format. The Rust E0 candidate itself reported 9/9 gates passed, but this attempt did not establish E0 qualification because the evidence was inadmissible.
+
+Classification: evidence-adapter/input-format failure. The correction narrows the runner to second-precision RFC3339 timestamps accepted by the current Core. Attempt-001 remains retained and must not be overwritten or reinterpreted as PASS.
+

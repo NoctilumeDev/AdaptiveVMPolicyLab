@@ -22,8 +22,10 @@ fn run() -> Result<(), String> {
     let config_path = PathBuf::from(&args[1]);
     let output_dir = PathBuf::from(&args[2]);
     let captured_at = &args[3];
-    if !captured_at.contains('T') {
-        return Err("captured-at must be an explicit RFC3339-like timestamp".into());
+    if !is_narrow_rfc3339(captured_at) {
+        return Err(
+            "captured-at must use YYYY-MM-DDTHH:MM:SSZ or YYYY-MM-DDTHH:MM:SS+HH:MM".into(),
+        );
     }
     create_new_output_dir(&output_dir)?;
 
@@ -74,6 +76,23 @@ fn run() -> Result<(), String> {
     Ok(())
 }
 
+fn is_narrow_rfc3339(value: &str) -> bool {
+    let bytes = value.as_bytes();
+    let shape = bytes.len() == 20 && bytes.get(19) == Some(&b'Z')
+        || bytes.len() == 25
+            && matches!(bytes.get(19), Some(b'+') | Some(b'-'))
+            && bytes.get(22) == Some(&b':');
+    shape
+        && bytes.get(4) == Some(&b'-')
+        && bytes.get(7) == Some(&b'-')
+        && bytes.get(10) == Some(&b'T')
+        && bytes.get(13) == Some(&b':')
+        && bytes.get(16) == Some(&b':')
+        && bytes.iter().enumerate().all(|(index, byte)| {
+            matches!(index, 4 | 7 | 10 | 13 | 16 | 19 | 22) || byte.is_ascii_digit()
+        })
+}
+
 fn gate_passed(report: &adaptive_vm_policy_lab::e0::E0Report, id: &str) -> bool {
     report
         .gates
@@ -97,4 +116,16 @@ fn write_json(path: &Path, value: &impl serde::Serialize) -> Result<(), String> 
     let bytes = serde_json::to_vec_pretty(value)
         .map_err(|error| format!("cannot encode {}: {error}", path.display()))?;
     fs::write(path, bytes).map_err(|error| format!("cannot write {}: {error}", path.display()))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::is_narrow_rfc3339;
+
+    #[test]
+    fn accepts_only_the_evidence_timestamp_shape_used_by_this_runner() {
+        assert!(is_narrow_rfc3339("2026-12-01T12:30:29+08:00"));
+        assert!(is_narrow_rfc3339("2026-12-01T04:30:29Z"));
+        assert!(!is_narrow_rfc3339("2026-12-01T12:30:29.3715944+08:00"));
+    }
 }
