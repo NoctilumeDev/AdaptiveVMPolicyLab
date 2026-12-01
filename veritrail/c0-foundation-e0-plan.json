@@ -1,0 +1,87 @@
+{
+  "schema_version": "0.1",
+  "plan_id": "adaptive-vm-policy-lab-c0-foundation-e0",
+  "version": 1,
+  "subject": {
+    "id": "adaptive-vm-policy-lab-c0-foundation",
+    "version": "0.1.0-development",
+    "source_ref": "2e191f45f1c40a74481499f098c2088d36eb5e86"
+  },
+  "question": "Are the exact C0 platform-neutral dataset, query truth, request schedule, and prefix-only observer contracts deterministic and independently reconcilable?",
+  "baseline": {
+    "id": "c0-foundation-fixture-v1",
+    "status": "VALID",
+    "fingerprint": "52b43f089e7f04d89a92ad7fa7122584fa97f726c30d3ed9f476e642a7f8e067",
+    "tolerances": {"gate_failures": 0}
+  },
+  "experiment_type": "SINGLE_VARIABLE",
+  "variables": [
+    {
+      "name": "qualification_candidate",
+      "role": "PRIMARY",
+      "value": "c0-foundation-0.1",
+      "source": "sealed C0 foundation E0 plan"
+    },
+    {
+      "name": "run_class",
+      "role": "CONTROLLED",
+      "value": "DEVELOPMENT_ONLY",
+      "source": "C0 foundation config"
+    },
+    {
+      "name": "environment_binding",
+      "role": "CONTROLLED",
+      "value": "UNBOUND",
+      "source": "C0 foundation config"
+    },
+    {
+      "name": "platform_execution_status",
+      "role": "CONTROLLED",
+      "value": "NOT_IMPLEMENTED",
+      "source": "C0 foundation config"
+    },
+    {
+      "name": "config_sha256",
+      "role": "CONTROLLED",
+      "value": "52b43f089e7f04d89a92ad7fa7122584fa97f726c30d3ed9f476e642a7f8e067",
+      "source": "C0 foundation config bytes"
+    }
+  ],
+  "required_evidence": ["automated.test-summary"],
+  "assertions": [
+    {"id": "suite-passed", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/suite_passed", "operator": "eq", "expected": true},
+    {"id": "zero-failures", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/failures", "operator": "eq", "expected": 0},
+    {"id": "eight-gates", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/gates_passed", "operator": "eq", "expected": 8},
+    {"id": "contract-identity", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/contract_identity", "operator": "eq", "expected": true},
+    {"id": "deterministic-dataset", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/deterministic_dataset", "operator": "eq", "expected": true},
+    {"id": "page-integrity", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/page_integrity", "operator": "eq", "expected": true},
+    {"id": "oracle-reconciliation", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/oracle_reconciliation", "operator": "eq", "expected": true},
+    {"id": "future-isolation", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/future_isolation", "operator": "eq", "expected": true},
+    {"id": "per-query-transitions", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/per_query_transitions", "operator": "eq", "expected": true},
+    {"id": "schedule-accounting", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/schedule_accounting", "operator": "eq", "expected": true},
+    {"id": "reference-and-regression", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/reference_and_regression", "operator": "eq", "expected": true}
+  ],
+  "random_seed": 0,
+  "resource_budget": {
+    "memory_soft_mb": 1024,
+    "memory_hard_mb": 2048,
+    "max_artifact_bytes": 8388608
+  },
+  "load_model": {"total_requests": 1, "duration_seconds": 60},
+  "change_scope": {
+    "level": "L2_CONTRACT",
+    "owner": "AdaptiveVMPolicyLab",
+    "expected_blast_radius": "C0 platform-neutral foundation only; no Linux execution or capability claim",
+    "consumers": ["C0 foundation E0 runner", "VeriTrail Core 0.13.0"]
+  },
+  "reproduction_steps": [
+    "Check out source_ref.",
+    "Run Rust format, Clippy, and tests.",
+    "Run c0_foundation_qualify against the exact config.",
+    "Seal and evaluate this plan."
+  ],
+  "cleanup_steps": [
+    "Do not overwrite retained C0 foundation outputs.",
+    "Preserve failed attempts and do not upgrade them after a later pass."
+  ]
+}
