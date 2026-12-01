@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  m0-development-harness:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned Rust toolchain
+        shell: pwsh
+        run: rustup toolchain install 1.100.1 --profile minimal --component clippy,rustfmt
+
+      - name: Select pinned Rust toolchain
+        shell: pwsh
+        run: rustup default 1.100.1
+
+      - name: Check formatting
+        run: cargo fmt --check
+
+      - name: Run strict Clippy
+        run: cargo clippy --locked --all-targets -- -D warnings
+
+      - name: Run tests
+        run: cargo test --locked --all-targets
+
+      - name: Reconcile retained E0 bundle independently
+        shell: pwsh
+        run: >-
+          python tools/reconcile_e0_bundle.py
+          artifacts/development/e0/veritrail-run-002
+          artifacts/development/e0/attempt-002/e0-result.json
+          config/m0-development.json
+          artifacts/ci-e0-independent-reconciliation.json
+
