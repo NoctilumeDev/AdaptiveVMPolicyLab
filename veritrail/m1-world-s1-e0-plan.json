@@ -1,0 +1,32 @@
+{
+  "schema_version": "0.1",
+  "plan_id": "adaptive-vm-policy-lab-m1-world-s1-e0",
+  "version": 2,
+  "subject": {"id": "adaptive-vm-policy-lab-m1-predictor-harness", "version": "0.1.1-development-worlds", "source_ref": "3b93c4dafa607ea96452cc24ae45c04863a4bdd6"},
+  "question": "Does the exact M1 harness remain qualified when first-order context is already sufficient?",
+  "baseline": {"id": "m1-s1-first-order-sufficient-v1", "status": "VALID", "fingerprint": "59c06a35928f4107969f7aad24fa0d2f99383c83ea9cb6e9d9b651ffe0c73f9c", "tolerances": {"gate_failures": 0}},
+  "experiment_type": "SINGLE_VARIABLE",
+  "variables": [
+    {"name": "qualification_candidate", "role": "PRIMARY", "value": "m1-predictor-harness-s1", "source": "sealed S1 E0 plan"},
+    {"name": "predictor_difference", "role": "CONTROLLED", "value": "P1_CURRENT_PAGE_VS_P2_PREVIOUS_CURRENT", "source": "M1 Worlds contract"},
+    {"name": "run_class", "role": "CONTROLLED", "value": "DEVELOPMENT_ONLY", "source": "S1 config"},
+    {"name": "config_sha256", "role": "CONTROLLED", "value": "59c06a35928f4107969f7aad24fa0d2f99383c83ea9cb6e9d9b651ffe0c73f9c", "source": "S1 config bytes"}
+  ],
+  "required_evidence": ["automated.test-summary"],
+  "assertions": [
+    {"id": "suite-passed", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/suite_passed", "operator": "eq", "expected": true},
+    {"id": "zero-failures", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/failures", "operator": "eq", "expected": 0},
+    {"id": "seven-gates", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/gates_passed", "operator": "eq", "expected": 7},
+    {"id": "m0-regression", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/m0_regression", "operator": "eq", "expected": true},
+    {"id": "future-isolation", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/future_isolation", "operator": "eq", "expected": true},
+    {"id": "independent-reconciliation", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/independent_reconciliation", "operator": "eq", "expected": true},
+    {"id": "representation-witness", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/representation_witness", "operator": "eq", "expected": true},
+    {"id": "reference-boundary", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/reference_import_boundary", "operator": "eq", "expected": true}
+  ],
+  "random_seed": 0,
+  "resource_budget": {"memory_soft_mb": 1024, "memory_hard_mb": 2048, "max_artifact_bytes": 5242880},
+  "load_model": {"total_requests": 1, "duration_seconds": 60},
+  "change_scope": {"level": "L2_CONTRACT", "owner": "AdaptiveVMPolicyLab", "expected_blast_radius": "M1 S1 World qualification only", "consumers": ["M1 E0 runner", "Development M1 runner", "VeriTrail Core 0.13.0"]},
+  "reproduction_steps": ["Check out source_ref.", "Run M1 E0 against S1.", "Seal and evaluate this plan."],
+  "cleanup_steps": ["Do not overwrite retained outputs.", "Preserve failed attempts."]
+}

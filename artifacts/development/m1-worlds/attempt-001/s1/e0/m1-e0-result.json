@@ -1,0 +1,46 @@
+{
+  "schema_version": "m1-e0-qualification-report/0.1",
+  "run_class": "DEVELOPMENT_ONLY",
+  "contract_source_sha256": "08244bbfc6ee758eda1684432a1eed6e923dd4fcc1b4faecbd5d6bc3b249b6ec",
+  "config_sha256": "59c06a35928f4107969f7aad24fa0d2f99383c83ea9cb6e9d9b651ffe0c73f9c",
+  "overall_pass": true,
+  "gates_passed": 7,
+  "gates_failed": 0,
+  "gates": [
+    {
+      "gate_id": "M1-E0-M0-REGRESSION",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "M1-E0-DETERMINISTIC-REPLAY",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "M1-E0-FUTURE-ISOLATION",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "M1-E0-REFERENCE-RECONCILIATION",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "M1-E0-REPRESENTATION-WITNESS",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "M1-E0-LEDGER-INTEGRITY",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "M1-E0-REFERENCE-IMPORT-BOUNDARY",
+      "passed": true,
+      "detail": "PASS"
+    }
+  ]
+}

@@ -88,3 +88,20 @@ jobs:
           config/m1-predictor-development.json
           artifacts/ci-m1-e0-independent-reconciliation.json
 
+      - name: Reconcile retained M1 counterexample World bundles independently
+        shell: pwsh
+        run: |
+          $cases = @(
+            @{ Name = "s1"; Config = "config/m1-world-s1-first-order-sufficient.json" },
+            @{ Name = "s2"; Config = "config/m1-world-s2-frozen-phase-shift.json" }
+          )
+          foreach ($case in $cases) {
+            $root = "artifacts/development/m1-worlds/attempt-001/$($case.Name)"
+            python tools/reconcile_e0_bundle.py `
+              "$root/veritrail-run-002" `
+              "$root/e0/m1-e0-result.json" `
+              $case.Config `
+              "artifacts/ci-m1-world-$($case.Name)-e0-independent-reconciliation.json"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+

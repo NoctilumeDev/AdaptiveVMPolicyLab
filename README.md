@@ -21,6 +21,7 @@ Current state:
 - Development World Matrix: attempt-001 completed; all four VeriTrail runs are `COMPLETED / PASS` and all four bundles passed independent reconciliation
 - M1 Predictor path: `HARNESS_QUALIFIED` only for source `1a7ce1b7d0f9b693b5eef4bbfbfdec6ed14336e8`, config `ac444d04e9ac58272970c8904ca5ea792105569fb26ce1d5fa982bc9b688c231`, and the retained M1 E0 gates
 - Development M1: attempt-001 completed; interpretation remains `DEVELOPMENT_OBSERVATION_ONLY`
+- M1 counterexample Worlds: qualified only for source `3b93c4dafa607ea96452cc24ae45c04863a4bdd6`, each exact S1/S2 config, and the version 2 sealed plans; version 1 is retained as `INCONCLUSIVE` because `run_class` was undeclared
 - confirmation or universal strategy effect claims: forbidden
 
 The M0 composition slice implements P0 and F0-F3. M1 adds one isolated P1-versus-P2 capability witness. The repository does not provide a generic Predictor platform, model asynchronous I/O, select a system-level winner, or perform confirmation statistics.
@@ -89,6 +90,17 @@ M1 opened a separate contract for one controlled Predictor comparison. In the co
 | P2 | `24/24` | `24/0` | `24/0/24` | `24` | `4/2` |
 
 P2 resolved this declared first-order ambiguity and moved all 24 reads before demand. It did not reduce physical reads or evictions. Equal non-zero cell counts are a property of this small fixture, not a general state-cost result; P2 still uses a wider context key. No general P2 ranking or production value claim follows.
+
+Two counterexample Worlds kept the same comparison but changed the declared Trace:
+
+| World / arm | Top1 | KNOWN / UNKNOWN | Reads / Faults / Evictions | Useful / wasted prefetches |
+| --- | --- | --- | --- | --- |
+| S1 first-order-sufficient / P1 | `20/20` | `20/0` | `20/0/20` | `20/0` |
+| S1 first-order-sufficient / P2 | `20/20` | `20/0` | `20/0/20` | `20/0` |
+| S2 frozen phase shift / P1 | `20/40` | `20/20` | `60/40/60` | `0/20` |
+| S2 frozen phase shift / P2 | `20/40` | `1/39` | `41/40/41` | `0/1` |
+
+S1 provides no incremental P2 benefit. In S2, Top1 accuracy and Demand Faults are equal, but P2's context identity turns 19 stale P1 actions into abstentions and avoids their reads and evictions. This is a useful counterexample to treating prediction accuracy as system value; it is not proof of general drift detection or adaptation.
 
 ## Method
 
