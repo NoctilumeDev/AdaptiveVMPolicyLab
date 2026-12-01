@@ -4,7 +4,7 @@ A research lab for controlled experiments on adaptive virtual-memory policies.
 
 ## Current boundary
 
-The first milestone is a deterministic M0 development harness. It asks one narrow question under a fixed first-order predictor: what changes when an uncertain policy may abstain instead of being forced to prefetch?
+The first milestone is a deterministic M0 development harness. Under one fixed first-order predictor, it asks what Abstention, Feedback, and their composition change across explicitly different Trace Worlds.
 
 Current state:
 
@@ -17,9 +17,11 @@ Current state:
 - Development E2: attempt-001 completed; interpretation remains `DEVELOPMENT_OBSERVATION_ONLY`
 - Composition path: `HARNESS_QUALIFIED` only for source `bee4050a6d0db90577dc2dd480baee7472c2168a`, config `50cff096f7837861f236bea607c95bbae0d81bfe2d7a73beb15184f0de6a0166`, and the retained Composition E0 gates
 - Development E3: attempt-001 completed; interpretation remains `DEVELOPMENT_OBSERVATION_ONLY`
+- World Matrix path: `HARNESS_QUALIFIED` only for source `cbff01a0c5d866c468de114e03c4c5af1ce011cf`, the four exact T1-B/T3/T4/T5 config hashes in their sealed plans, and each World's retained Composition E0 gates
+- Development World Matrix: attempt-001 completed; all four VeriTrail runs are `COMPLETED / PASS` and all four bundles passed independent reconciliation
 - confirmation or universal strategy effect claims: forbidden
 
-The repository deliberately starts with P0, F0, and F1 only. It does not yet implement feedback experiments, predictor comparisons, asynchronous I/O, or confirmation statistics.
+The M0 composition slice implements P0 and F0-F3. It does not compare predictor families, model asynchronous I/O, select a system-level winner, or perform confirmation statistics.
 
 ## Local workflow
 
@@ -58,6 +60,21 @@ This is exactly why M0 keeps prediction quality, Demand Fault, physical reads, a
 The constructed `dev-e3-composition-cold-start-v1` world produced the following `(backing-store reads / Demand Faults / evictions)` tuples: P0 `12/12/12`, F0 `18/6/18`, F1 `12/12/12`, F2 `13/1/13`, and F3 `12/5/12`. Feedback reduced faults. Abstention protected F3 from F2's one extra cold-start read and eviction, but F3 incurred four more faults than F2. No arm reduced physical reads below P0; F3 used the same reads and evictions as P0 while moving seven reads before demand.
 
 These are raw, per-metric development observations. The atomic model does not prove wall-clock improvement, and the repository does not collapse the trade-off into a synthetic winner.
+
+## Cross-World development observation
+
+Attempt-001 then held Predictor, Qualification thresholds, Feedback rules, and execution semantics fixed while changing only the declared World. The exact `(backing-store reads / Demand Faults / evictions)` results were:
+
+| World | P0 | F0 | F1 | F2 | F3 |
+| --- | --- | --- | --- | --- | --- |
+| T1-B repeated loop | `24/24/24` | `24/0/24` | `24/24/24` | `24/0/24` | `24/12/24` |
+| T3 first-order ambiguity | `24/24/24` | `30/6/30` | `24/24/24` | `30/6/30` | `24/18/24` |
+| T4 cold goto | `2/2/2` | `4/2/4` | `3/2/3` | `4/2/4` | `3/2/3` |
+| T5 phase shift | `40/40/40` | `60/20/60` | `60/40/60` | `47/7/47` | `43/22/43` |
+
+T1-B shows that forced action can be entirely useful even while evidence remains below the frozen qualification threshold. T3 shows that Abstention can remove ambiguous-row pollution while stable rows still qualify. T4 shows that Abstention does not protect against a stale action that remains `KNOWN`. In T5, F3's decisions from page 0 moved through three old-direction `KNOWN` decisions, fifteen `UNKNOWN` decisions, and two new-direction `KNOWN` decisions. The cumulative Grid adapts, but with measurable lag.
+
+These Worlds refute a universal ranking. They do not authorize threshold tuning, a pooled winner, a wall-clock claim, or Predictor replacement without a separately qualified comparison.
 
 ## Method
 

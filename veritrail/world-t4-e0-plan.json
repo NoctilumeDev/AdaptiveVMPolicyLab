@@ -1,0 +1,31 @@
+{
+  "schema_version": "0.1",
+  "plan_id": "adaptive-vm-policy-lab-m0-world-t4-e0",
+  "version": 1,
+  "subject": {"id": "adaptive-vm-policy-lab-m0-composition-harness", "version": "0.1.0-development-world-matrix", "source_ref": "cbff01a0c5d866c468de114e03c4c5af1ce011cf"},
+  "question": "Does the exact M0 composition harness remain qualified in T4 cold-goto World?",
+  "baseline": {"id": "m0-world-t4-cold-goto-v1", "status": "VALID", "fingerprint": "619313fab4adeaaa9720a242efebd89ae32ef623fef109c452f086ad5c08b54e", "tolerances": {"gate_failures": 0}},
+  "experiment_type": "SINGLE_VARIABLE",
+  "variables": [
+    {"name": "qualification_candidate", "role": "PRIMARY", "value": "m0-composition-harness-world-t4", "source": "sealed T4 E0 plan"},
+    {"name": "run_class", "role": "CONTROLLED", "value": "DEVELOPMENT_ONLY", "source": "T4 development config"},
+    {"name": "config_sha256", "role": "CONTROLLED", "value": "619313fab4adeaaa9720a242efebd89ae32ef623fef109c452f086ad5c08b54e", "source": "T4 config bytes"}
+  ],
+  "required_evidence": ["automated.test-summary"],
+  "assertions": [
+    {"id": "suite-passed", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/suite_passed", "operator": "eq", "expected": true},
+    {"id": "zero-failures", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/failures", "operator": "eq", "expected": 0},
+    {"id": "six-gates", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/gates_passed", "operator": "eq", "expected": 6},
+    {"id": "prior-regression", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/prior_qualification_regression", "operator": "eq", "expected": true},
+    {"id": "future-isolation", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/future_isolation", "operator": "eq", "expected": true},
+    {"id": "independent-reconciliation", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/independent_reconciliation", "operator": "eq", "expected": true},
+    {"id": "cross-arm-knowledge", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/cross_arm_knowledge_consistency", "operator": "eq", "expected": true},
+    {"id": "cold-start-mapping", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/cold_start_action_mapping", "operator": "eq", "expected": true}
+  ],
+  "random_seed": 0,
+  "resource_budget": {"memory_soft_mb": 1024, "memory_hard_mb": 2048, "max_artifact_bytes": 5242880},
+  "load_model": {"total_requests": 1, "duration_seconds": 60},
+  "change_scope": {"level": "L2_CONTRACT", "owner": "AdaptiveVMPolicyLab", "expected_blast_radius": "T4 World qualification only", "consumers": ["Composition E0 runner", "Development E3 gate", "VeriTrail Core 0.13.0"]},
+  "reproduction_steps": ["Check out source_ref.", "Run Rust gates.", "Run composition_e0_qualify against the exact config.", "Seal this plan and evaluate the generated evidence."],
+  "cleanup_steps": ["Do not overwrite retained output directories.", "Preserve failed attempts."]
+}

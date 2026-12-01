@@ -1,0 +1,1997 @@
+{
+  "schema_version": "simulation-result/0.2",
+  "run_id": "dev-t1b-repeated-loop-v1-F0",
+  "arm": "F0",
+  "world_id": "dev-t1b-repeated-loop-v1",
+  "config_sha256": "cefc922972f82e1662331843b6615fe8817879fa208993c4b28d18b98ce57c30",
+  "metrics": {
+    "evaluation_demand_accesses": 24,
+    "demand_faults": 0,
+    "demand_page_loads": 0,
+    "prefetch_page_loads": 24,
+    "backing_store_reads": 24,
+    "page_evictions": 24,
+    "prefetch_requests": 24,
+    "prefetch_abstentions": 0,
+    "useful_prefetches": 24,
+    "evicted_unused_prefetches": 0,
+    "resident_unused_prefetches_at_end": 0,
+    "feedback_updates": 0,
+    "feedback_skipped_max_generation": 0,
+    "known_decisions": 0,
+    "unknown_decisions": 24,
+    "no_candidate_decisions": 0,
+    "resident_page_steps": 48,
+    "global_top1_correct": 24,
+    "global_top1_predictions": 24
+  },
+  "warmup_grid": {
+    "counts": {
+      "0->1": 1,
+      "1->2": 1,
+      "2->3": 1,
+      "3->0": 1
+    },
+    "row_supports": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 1
+    }
+  },
+  "final_grid": {
+    "counts": {
+      "0->1": 1,
+      "1->2": 1,
+      "2->3": 1,
+      "3->0": 1
+    },
+    "row_supports": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 1
+    }
+  },
+  "final_generation": 0,
+  "final_resident_lru_oldest_to_newest": [
+    3,
+    0
+  ],
+  "ledger": [
+    {
+      "sequence": 0,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 0,
+      "page": 0,
+      "residency_id": 1,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 1,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 0,
+      "page": 0,
+      "hit": false,
+      "residency_id": 1,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 2,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 1,
+      "page": 1,
+      "residency_id": 2,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 3,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 1,
+      "page": 1,
+      "hit": false,
+      "residency_id": 2,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 4,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 1,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 5,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 2,
+      "page": 0,
+      "residency_id": 1,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 6,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 2,
+      "page": 2,
+      "residency_id": 3,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 7,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 2,
+      "page": 2,
+      "hit": false,
+      "residency_id": 3,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 8,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 2,
+      "from": 1,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 9,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 3,
+      "page": 1,
+      "residency_id": 2,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 10,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 3,
+      "page": 3,
+      "residency_id": 4,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 11,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 3,
+      "page": 3,
+      "hit": false,
+      "residency_id": 4,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 12,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 3,
+      "from": 2,
+      "to": 3,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 13,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 4,
+      "page": 2,
+      "residency_id": 3,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 14,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 4,
+      "page": 0,
+      "residency_id": 5,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 15,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 4,
+      "page": 0,
+      "hit": false,
+      "residency_id": 5,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 16,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 4,
+      "from": 3,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 17,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 4,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 18,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 4,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 1
+      }
+    },
+    {
+      "sequence": 19,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 4,
+      "page": 1
+    },
+    {
+      "sequence": 20,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 4,
+      "page": 3,
+      "residency_id": 4,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 21,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 4,
+      "page": 1,
+      "residency_id": 6,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 22,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 5,
+      "page": 1,
+      "residency_id": 6,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 23,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 5,
+      "page": 1,
+      "hit": true,
+      "residency_id": 6,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 24,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 5,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": false
+    },
+    {
+      "sequence": 25,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 5,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 2
+    },
+    {
+      "sequence": 26,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 5,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 2
+      }
+    },
+    {
+      "sequence": 27,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 5,
+      "page": 2
+    },
+    {
+      "sequence": 28,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 5,
+      "page": 0,
+      "residency_id": 5,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 29,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 5,
+      "page": 2,
+      "residency_id": 7,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 30,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 6,
+      "page": 2,
+      "residency_id": 7,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 31,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 6,
+      "page": 2,
+      "hit": true,
+      "residency_id": 7,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 32,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 6,
+      "from": 1,
+      "to": 2,
+      "knowledge_updated": false
+    },
+    {
+      "sequence": 33,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 6,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 3
+    },
+    {
+      "sequence": 34,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 6,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 3
+      }
+    },
+    {
+      "sequence": 35,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 6,
+      "page": 3
+    },
+    {
+      "sequence": 36,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 6,
+      "page": 1,
+      "residency_id": 6,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 37,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 6,
+      "page": 3,
+      "residency_id": 8,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 38,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 7,
+      "page": 3,
+      "residency_id": 8,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 39,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 7,
+      "page": 3,
+      "hit": true,
+      "residency_id": 8,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 40,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 7,
+      "from": 2,
+      "to": 3,
+      "knowledge_updated": false
+    },
+    {
+      "sequence": 41,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 7,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 42,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 7,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 43,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 7,
+      "page": 0
+    },
+    {
+      "sequence": 44,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 7,
+      "page": 2,
+      "residency_id": 7,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 45,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 7,
+      "page": 0,
+      "residency_id": 9,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 46,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 8,
+      "page": 0,
+      "residency_id": 9,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 47,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 8,
+      "page": 0,
+      "hit": true,
+      "residency_id": 9,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 48,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 8,
+      "from": 3,
+      "to": 0,
+      "knowledge_updated": false
+    },
+    {
+      "sequence": 49,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 8,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 50,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 8,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 1
+      }
+    },
+    {
+      "sequence": 51,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 8,
+      "page": 1
+    },
+    {
+      "sequence": 52,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 8,
+      "page": 3,
+      "residency_id": 8,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 53,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 8,
+      "page": 1,
+      "residency_id": 10,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 54,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 9,
+      "page": 1,
+      "residency_id": 10,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 55,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 9,
+      "page": 1,
+      "hit": true,
+      "residency_id": 10,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 56,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 9,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": false
+    },
+    {
+      "sequence": 57,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 9,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 2
+    },
+    {
+      "sequence": 58,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 9,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 2
+      }
+    },
+    {
+      "sequence": 59,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 9,
+      "page": 2
+    },
+    {
+      "sequence": 60,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 9,
+      "page": 0,
+      "residency_id": 9,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 61,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 9,
+      "page": 2,
+      "residency_id": 11,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 62,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 10,
+      "page": 2,
+      "residency_id": 11,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 63,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 10,
+      "page": 2,
+      "hit": true,
+      "residency_id": 11,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 64,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 10,
+      "from": 1,
+      "to": 2,
+      "knowledge_updated": false
+    },
+    {
+      "sequence": 65,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 10,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 3
+    },
+    {
+      "sequence": 66,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 10,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 3
+      }
+    },
+    {
+      "sequence": 67,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 10,
+      "page": 3
+    },
+    {
+      "sequence": 68,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 10,
+      "page": 1,
+      "residency_id": 10,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 69,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 10,
+      "page": 3,
+      "residency_id": 12,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 70,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 11,
+      "page": 3,
+      "residency_id": 12,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 71,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 11,
+      "page": 3,
+      "hit": true,
+      "residency_id": 12,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 72,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 11,
+      "from": 2,
+      "to": 3,
+      "knowledge_updated": false
+    },
+    {
+      "sequence": 73,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 11,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 74,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 11,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 75,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 11,
+      "page": 0
+    },
+    {
+      "sequence": 76,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 11,
+      "page": 2,
+      "residency_id": 11,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 77,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 11,
+      "page": 0,
+      "residency_id": 13,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 78,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 12,
+      "page": 0,
+      "residency_id": 13,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 79,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 12,
+      "page": 0,
+      "hit": true,
+      "residency_id": 13,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 80,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 12,
+      "from": 3,
+      "to": 0,
+      "knowledge_updated": false
+    },
+    {
+      "sequence": 81,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 12,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 82,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 12,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 1
+      }
+    },
+    {
+      "sequence": 83,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 12,
+      "page": 1
+    },
+    {
+      "sequence": 84,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 12,
+      "page": 3,
+      "residency_id": 12,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 85,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 12,
+      "page": 1,
+      "residency_id": 14,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 86,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 13,
+      "page": 1,
+      "residency_id": 14,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 87,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 13,
+      "page": 1,
+      "hit": true,
+      "residency_id": 14,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 88,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 13,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": false
+    },
+    {
+      "sequence": 89,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 13,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 2
+    },
+    {
+      "sequence": 90,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 13,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 2
+      }
+    },
+    {
+      "sequence": 91,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 13,
+      "page": 2
+    },
+    {
+      "sequence": 92,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 13,
+      "page": 0,
+      "residency_id": 13,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 93,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 13,
+      "page": 2,
+      "residency_id": 15,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 94,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 14,
+      "page": 2,
+      "residency_id": 15,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 95,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 14,
+      "page": 2,
+      "hit": true,
+      "residency_id": 15,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 96,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 14,
+      "from": 1,
+      "to": 2,
+      "knowledge_updated": false
+    },
+    {
+      "sequence": 97,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 14,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 3
+    },
+    {
+      "sequence": 98,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 14,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 3
+      }
+    },
+    {
+      "sequence": 99,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 14,
+      "page": 3
+    },
+    {
+      "sequence": 100,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 14,
+      "page": 1,
+      "residency_id": 14,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 101,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 14,
+      "page": 3,
+      "residency_id": 16,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 102,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 15,
+      "page": 3,
+      "residency_id": 16,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 103,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 15,
+      "page": 3,
+      "hit": true,
+      "residency_id": 16,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 104,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 15,
+      "from": 2,
+      "to": 3,
+      "knowledge_updated": false
+    },
+    {
+      "sequence": 105,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 15,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 106,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 15,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 107,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 15,
+      "page": 0
+    },
+    {
+      "sequence": 108,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 15,
+      "page": 2,
+      "residency_id": 15,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 109,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 15,
+      "page": 0,
+      "residency_id": 17,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 110,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 16,
+      "page": 0,
+      "residency_id": 17,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 111,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 16,
+      "page": 0,
+      "hit": true,
+      "residency_id": 17,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 112,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 16,
+      "from": 3,
+      "to": 0,
+      "knowledge_updated": false
+    },
+    {
+      "sequence": 113,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 16,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 114,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 16,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 1
+      }
+    },
+    {
+      "sequence": 115,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 16,
+      "page": 1
+    },
+    {
+      "sequence": 116,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 16,
+      "page": 3,
+      "residency_id": 16,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 117,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 16,
+      "page": 1,
+      "residency_id": 18,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 118,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 17,
+      "page": 1,
+      "residency_id": 18,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 119,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 17,
+      "page": 1,
+      "hit": true,
+      "residency_id": 18,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 120,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 17,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": false
+    },
+    {
+      "sequence": 121,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 17,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 2
+    },
+    {
+      "sequence": 122,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 17,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 2
+      }
+    },
+    {
+      "sequence": 123,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 17,
+      "page": 2
+    },
+    {
+      "sequence": 124,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 17,
+      "page": 0,
+      "residency_id": 17,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 125,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 17,
+      "page": 2,
+      "residency_id": 19,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 126,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 18,
+      "page": 2,
+      "residency_id": 19,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 127,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 18,
+      "page": 2,
+      "hit": true,
+      "residency_id": 19,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 128,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 18,
+      "from": 1,
+      "to": 2,
+      "knowledge_updated": false
+    },
+    {
+      "sequence": 129,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 18,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 3
+    },
+    {
+      "sequence": 130,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 18,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 3
+      }
+    },
+    {
+      "sequence": 131,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 18,
+      "page": 3
+    },
+    {
+      "sequence": 132,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 18,
+      "page": 1,
+      "residency_id": 18,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 133,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 18,
+      "page": 3,
+      "residency_id": 20,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 134,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 19,
+      "page": 3,
+      "residency_id": 20,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 135,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 19,
+      "page": 3,
+      "hit": true,
+      "residency_id": 20,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 136,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 19,
+      "from": 2,
+      "to": 3,
+      "knowledge_updated": false
+    },
+    {
+      "sequence": 137,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 19,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 138,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 19,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 139,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 19,
+      "page": 0
+    },
+    {
+      "sequence": 140,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 19,
+      "page": 2,
+      "residency_id": 19,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 141,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 19,
+      "page": 0,
+      "residency_id": 21,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 142,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 20,
+      "page": 0,
+      "residency_id": 21,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 143,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 20,
+      "page": 0,
+      "hit": true,
+      "residency_id": 21,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 144,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 20,
+      "from": 3,
+      "to": 0,
+      "knowledge_updated": false
+    },
+    {
+      "sequence": 145,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 20,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 146,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 20,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 1
+      }
+    },
+    {
+      "sequence": 147,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 20,
+      "page": 1
+    },
+    {
+      "sequence": 148,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 20,
+      "page": 3,
+      "residency_id": 20,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 149,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 20,
+      "page": 1,
+      "residency_id": 22,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 150,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 21,
+      "page": 1,
+      "residency_id": 22,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 151,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 21,
+      "page": 1,
+      "hit": true,
+      "residency_id": 22,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 152,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 21,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": false
+    },
+    {
+      "sequence": 153,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 21,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 2
+    },
+    {
+      "sequence": 154,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 21,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 2
+      }
+    },
+    {
+      "sequence": 155,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 21,
+      "page": 2
+    },
+    {
+      "sequence": 156,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 21,
+      "page": 0,
+      "residency_id": 21,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 157,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 21,
+      "page": 2,
+      "residency_id": 23,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 158,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 22,
+      "page": 2,
+      "residency_id": 23,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 159,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 22,
+      "page": 2,
+      "hit": true,
+      "residency_id": 23,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 160,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 22,
+      "from": 1,
+      "to": 2,
+      "knowledge_updated": false
+    },
+    {
+      "sequence": 161,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 22,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 3
+    },
+    {
+      "sequence": 162,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 22,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 3
+      }
+    },
+    {
+      "sequence": 163,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 22,
+      "page": 3
+    },
+    {
+      "sequence": 164,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 22,
+      "page": 1,
+      "residency_id": 22,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 165,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 22,
+      "page": 3,
+      "residency_id": 24,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 166,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 23,
+      "page": 3,
+      "residency_id": 24,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 167,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 23,
+      "page": 3,
+      "hit": true,
+      "residency_id": 24,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 168,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 23,
+      "from": 2,
+      "to": 3,
+      "knowledge_updated": false
+    },
+    {
+      "sequence": 169,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 23,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 170,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 23,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 171,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 23,
+      "page": 0
+    },
+    {
+      "sequence": 172,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 23,
+      "page": 2,
+      "residency_id": 23,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 173,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 23,
+      "page": 0,
+      "residency_id": 25,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 174,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 24,
+      "page": 0,
+      "residency_id": 25,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 175,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 24,
+      "page": 0,
+      "hit": true,
+      "residency_id": 25,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 176,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 24,
+      "from": 3,
+      "to": 0,
+      "knowledge_updated": false
+    },
+    {
+      "sequence": 177,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 24,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 178,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 24,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 1
+      }
+    },
+    {
+      "sequence": 179,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 24,
+      "page": 1
+    },
+    {
+      "sequence": 180,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 24,
+      "page": 3,
+      "residency_id": 24,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 181,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 24,
+      "page": 1,
+      "residency_id": 26,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 182,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 25,
+      "page": 1,
+      "residency_id": 26,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 183,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 25,
+      "page": 1,
+      "hit": true,
+      "residency_id": 26,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 184,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 25,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": false
+    },
+    {
+      "sequence": 185,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 25,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 2
+    },
+    {
+      "sequence": 186,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 25,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 2
+      }
+    },
+    {
+      "sequence": 187,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 25,
+      "page": 2
+    },
+    {
+      "sequence": 188,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 25,
+      "page": 0,
+      "residency_id": 25,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 189,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 25,
+      "page": 2,
+      "residency_id": 27,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 190,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 26,
+      "page": 2,
+      "residency_id": 27,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 191,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 26,
+      "page": 2,
+      "hit": true,
+      "residency_id": 27,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 192,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 26,
+      "from": 1,
+      "to": 2,
+      "knowledge_updated": false
+    },
+    {
+      "sequence": 193,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 26,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 3
+    },
+    {
+      "sequence": 194,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 26,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 3
+      }
+    },
+    {
+      "sequence": 195,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 26,
+      "page": 3
+    },
+    {
+      "sequence": 196,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 26,
+      "page": 1,
+      "residency_id": 26,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 197,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 26,
+      "page": 3,
+      "residency_id": 28,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 198,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 27,
+      "page": 3,
+      "residency_id": 28,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 199,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 27,
+      "page": 3,
+      "hit": true,
+      "residency_id": 28,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 200,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 27,
+      "from": 2,
+      "to": 3,
+      "knowledge_updated": false
+    },
+    {
+      "sequence": 201,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 27,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 202,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DECISION_SEALED",
+      "step": 27,
+      "arm": "F0",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 203,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 27,
+      "page": 0
+    },
+    {
+      "sequence": 204,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_EVICTED",
+      "step": 27,
+      "page": 2,
+      "residency_id": 27,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 205,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PAGE_LOADED",
+      "step": 27,
+      "page": 0,
+      "residency_id": 29,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 206,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 28,
+      "page": 0,
+      "residency_id": 29,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 207,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "DEMAND_ACCESS",
+      "step": 28,
+      "page": 0,
+      "hit": true,
+      "residency_id": 29,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 208,
+      "run_id": "dev-t1b-repeated-loop-v1-F0",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 28,
+      "from": 3,
+      "to": 0,
+      "knowledge_updated": false
+    }
+  ]
+}

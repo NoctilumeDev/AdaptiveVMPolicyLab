@@ -1,0 +1,3966 @@
+{
+  "schema_version": "simulation-result/0.2",
+  "run_id": "dev-t5-phase-shift-v1-F2",
+  "arm": "F2",
+  "world_id": "dev-t5-phase-shift-v1",
+  "config_sha256": "9ae92bc555c97cd47742895b09e4fe015c7ef4404cd669e56c58f8eea7c32f70",
+  "metrics": {
+    "evaluation_demand_accesses": 40,
+    "demand_faults": 7,
+    "demand_page_loads": 7,
+    "prefetch_page_loads": 40,
+    "backing_store_reads": 47,
+    "page_evictions": 47,
+    "prefetch_requests": 40,
+    "prefetch_abstentions": 0,
+    "useful_prefetches": 33,
+    "evicted_unused_prefetches": 7,
+    "resident_unused_prefetches_at_end": 0,
+    "feedback_updates": 40,
+    "feedback_skipped_max_generation": 0,
+    "known_decisions": 21,
+    "unknown_decisions": 19,
+    "no_candidate_decisions": 0,
+    "resident_page_steps": 40,
+    "global_top1_correct": 33,
+    "global_top1_predictions": 40
+  },
+  "warmup_grid": {
+    "counts": {
+      "0->1": 6,
+      "1->0": 6
+    },
+    "row_supports": {
+      "0": 6,
+      "1": 6
+    }
+  },
+  "final_grid": {
+    "counts": {
+      "0->1": 6,
+      "0->2": 20,
+      "1->0": 6,
+      "2->0": 20
+    },
+    "row_supports": {
+      "0": 26,
+      "1": 6,
+      "2": 20
+    }
+  },
+  "final_generation": 40,
+  "final_resident_lru_oldest_to_newest": [
+    0
+  ],
+  "ledger": [
+    {
+      "sequence": 0,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 0,
+      "page": 0,
+      "residency_id": 1,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 1,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 0,
+      "page": 0,
+      "hit": false,
+      "residency_id": 1,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 2,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 1,
+      "page": 0,
+      "residency_id": 1,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 3,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 1,
+      "page": 1,
+      "residency_id": 2,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 4,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 1,
+      "page": 1,
+      "hit": false,
+      "residency_id": 2,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 5,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 1,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 6,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 2,
+      "page": 1,
+      "residency_id": 2,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 7,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 2,
+      "page": 0,
+      "residency_id": 3,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 8,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 2,
+      "page": 0,
+      "hit": false,
+      "residency_id": 3,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 9,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 2,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 10,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 3,
+      "page": 0,
+      "residency_id": 3,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 11,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 3,
+      "page": 1,
+      "residency_id": 4,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 12,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 3,
+      "page": 1,
+      "hit": false,
+      "residency_id": 4,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 13,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 3,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 14,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 4,
+      "page": 1,
+      "residency_id": 4,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 15,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 4,
+      "page": 0,
+      "residency_id": 5,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 16,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 4,
+      "page": 0,
+      "hit": false,
+      "residency_id": 5,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 17,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 4,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 18,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 5,
+      "page": 0,
+      "residency_id": 5,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 19,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 5,
+      "page": 1,
+      "residency_id": 6,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 20,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 5,
+      "page": 1,
+      "hit": false,
+      "residency_id": 6,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 21,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 5,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 22,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 6,
+      "page": 1,
+      "residency_id": 6,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 23,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 6,
+      "page": 0,
+      "residency_id": 7,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 24,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 6,
+      "page": 0,
+      "hit": false,
+      "residency_id": 7,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 25,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 6,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 26,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 7,
+      "page": 0,
+      "residency_id": 7,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 27,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 7,
+      "page": 1,
+      "residency_id": 8,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 28,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 7,
+      "page": 1,
+      "hit": false,
+      "residency_id": 8,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 29,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 7,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 30,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 8,
+      "page": 1,
+      "residency_id": 8,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 31,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 8,
+      "page": 0,
+      "residency_id": 9,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 32,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 8,
+      "page": 0,
+      "hit": false,
+      "residency_id": 9,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 33,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 8,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 34,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 9,
+      "page": 0,
+      "residency_id": 9,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 35,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 9,
+      "page": 1,
+      "residency_id": 10,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 36,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 9,
+      "page": 1,
+      "hit": false,
+      "residency_id": 10,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 37,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 9,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 38,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 10,
+      "page": 1,
+      "residency_id": 10,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 39,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 10,
+      "page": 0,
+      "residency_id": 11,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 40,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 10,
+      "page": 0,
+      "hit": false,
+      "residency_id": 11,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 41,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 10,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 42,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 11,
+      "page": 0,
+      "residency_id": 11,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 43,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 11,
+      "page": 1,
+      "residency_id": 12,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 44,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 11,
+      "page": 1,
+      "hit": false,
+      "residency_id": 12,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 45,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 11,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 46,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 12,
+      "page": 1,
+      "residency_id": 12,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 47,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 12,
+      "page": 0,
+      "residency_id": 13,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 48,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 12,
+      "page": 0,
+      "hit": false,
+      "residency_id": 13,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 49,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 12,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 50,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 12,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 51,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 12,
+      "arm": "F2",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 1
+      }
+    },
+    {
+      "sequence": 52,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 12,
+      "page": 1
+    },
+    {
+      "sequence": 53,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 12,
+      "page": 0,
+      "residency_id": 13,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 54,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 12,
+      "page": 1,
+      "residency_id": 14,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 55,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 13,
+      "page": 1,
+      "residency_id": 14,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 56,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 13,
+      "page": 1,
+      "residency_id": 14,
+      "outcome": "EVICTED_UNUSED"
+    },
+    {
+      "sequence": 57,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 13,
+      "page": 2,
+      "residency_id": 15,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 58,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 13,
+      "page": 2,
+      "hit": false,
+      "residency_id": 15,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 59,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 13,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 60,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 13,
+      "generation": 1,
+      "training_prefix_end": 13,
+      "grid_content_sha256": "f58fa7cfb896e627d562ea6e0a7fb77390e2086e2361bf30d1a9d2c1026bd03a"
+    },
+    {
+      "sequence": 61,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 13,
+      "state": "UNKNOWN",
+      "reason": "NO_OBSERVATIONS",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 62,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 13,
+      "arm": "F2",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 63,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 13,
+      "page": 0
+    },
+    {
+      "sequence": 64,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 13,
+      "page": 2,
+      "residency_id": 15,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 65,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 13,
+      "page": 0,
+      "residency_id": 16,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 66,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 14,
+      "page": 0,
+      "residency_id": 16,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 67,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 14,
+      "page": 0,
+      "hit": true,
+      "residency_id": 16,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 68,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 14,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 69,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 14,
+      "generation": 2,
+      "training_prefix_end": 14,
+      "grid_content_sha256": "39e162e13cae1e35413f2ef055ff0c53e39f09f9b5c5d29742e9758ae509cf20"
+    },
+    {
+      "sequence": 70,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 14,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 71,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 14,
+      "arm": "F2",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 1
+      }
+    },
+    {
+      "sequence": 72,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 14,
+      "page": 1
+    },
+    {
+      "sequence": 73,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 14,
+      "page": 0,
+      "residency_id": 16,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 74,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 14,
+      "page": 1,
+      "residency_id": 17,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 75,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 15,
+      "page": 1,
+      "residency_id": 17,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 76,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 15,
+      "page": 1,
+      "residency_id": 17,
+      "outcome": "EVICTED_UNUSED"
+    },
+    {
+      "sequence": 77,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 15,
+      "page": 2,
+      "residency_id": 18,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 78,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 15,
+      "page": 2,
+      "hit": false,
+      "residency_id": 18,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 79,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 15,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 80,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 15,
+      "generation": 3,
+      "training_prefix_end": 15,
+      "grid_content_sha256": "0105345777da7698f21385c6a649d03e8d3800624f32bc3ecd691811d8603952"
+    },
+    {
+      "sequence": 81,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 15,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 82,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 15,
+      "arm": "F2",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 83,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 15,
+      "page": 0
+    },
+    {
+      "sequence": 84,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 15,
+      "page": 2,
+      "residency_id": 18,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 85,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 15,
+      "page": 0,
+      "residency_id": 19,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 86,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 16,
+      "page": 0,
+      "residency_id": 19,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 87,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 16,
+      "page": 0,
+      "hit": true,
+      "residency_id": 19,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 88,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 16,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 89,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 16,
+      "generation": 4,
+      "training_prefix_end": 16,
+      "grid_content_sha256": "8c6b274c2664dabcfc70b1e26713ce3a0e0f5b1510ef74b1d87c1f69a62037ac"
+    },
+    {
+      "sequence": 90,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 16,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 91,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 16,
+      "arm": "F2",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 1
+      }
+    },
+    {
+      "sequence": 92,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 16,
+      "page": 1
+    },
+    {
+      "sequence": 93,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 16,
+      "page": 0,
+      "residency_id": 19,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 94,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 16,
+      "page": 1,
+      "residency_id": 20,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 95,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 17,
+      "page": 1,
+      "residency_id": 20,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 96,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 17,
+      "page": 1,
+      "residency_id": 20,
+      "outcome": "EVICTED_UNUSED"
+    },
+    {
+      "sequence": 97,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 17,
+      "page": 2,
+      "residency_id": 21,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 98,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 17,
+      "page": 2,
+      "hit": false,
+      "residency_id": 21,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 99,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 17,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 100,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 17,
+      "generation": 5,
+      "training_prefix_end": 17,
+      "grid_content_sha256": "6ed2c5d80baef3fb7a9edec96f0094c38b441eb79ea79a9e3ef0ea593a1bf95e"
+    },
+    {
+      "sequence": 101,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 17,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 102,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 17,
+      "arm": "F2",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 103,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 17,
+      "page": 0
+    },
+    {
+      "sequence": 104,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 17,
+      "page": 2,
+      "residency_id": 21,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 105,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 17,
+      "page": 0,
+      "residency_id": 22,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 106,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 18,
+      "page": 0,
+      "residency_id": 22,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 107,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 18,
+      "page": 0,
+      "hit": true,
+      "residency_id": 22,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 108,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 18,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 109,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 18,
+      "generation": 6,
+      "training_prefix_end": 18,
+      "grid_content_sha256": "d49d93f49b0762683407e2e157aa9a5360c11447e1fc466c7e02dd409a24a8e0"
+    },
+    {
+      "sequence": 110,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 18,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 111,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 18,
+      "arm": "F2",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 1
+      }
+    },
+    {
+      "sequence": 112,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 18,
+      "page": 1
+    },
+    {
+      "sequence": 113,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 18,
+      "page": 0,
+      "residency_id": 22,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 114,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 18,
+      "page": 1,
+      "residency_id": 23,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 115,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 19,
+      "page": 1,
+      "residency_id": 23,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 116,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 19,
+      "page": 1,
+      "residency_id": 23,
+      "outcome": "EVICTED_UNUSED"
+    },
+    {
+      "sequence": 117,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 19,
+      "page": 2,
+      "residency_id": 24,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 118,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 19,
+      "page": 2,
+      "hit": false,
+      "residency_id": 24,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 119,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 19,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 120,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 19,
+      "generation": 7,
+      "training_prefix_end": 19,
+      "grid_content_sha256": "0b84b84682eaade90eae68b549ff094f51190651836956d1ace48b03781487d1"
+    },
+    {
+      "sequence": 121,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 19,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 122,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 19,
+      "arm": "F2",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 123,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 19,
+      "page": 0
+    },
+    {
+      "sequence": 124,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 19,
+      "page": 2,
+      "residency_id": 24,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 125,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 19,
+      "page": 0,
+      "residency_id": 25,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 126,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 20,
+      "page": 0,
+      "residency_id": 25,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 127,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 20,
+      "page": 0,
+      "hit": true,
+      "residency_id": 25,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 128,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 20,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 129,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 20,
+      "generation": 8,
+      "training_prefix_end": 20,
+      "grid_content_sha256": "7e11d2637a1ef860a29bb9029288307afcb8cd08c832ef00ecbafa7b43c70e10"
+    },
+    {
+      "sequence": 130,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 20,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 131,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 20,
+      "arm": "F2",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 1
+      }
+    },
+    {
+      "sequence": 132,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 20,
+      "page": 1
+    },
+    {
+      "sequence": 133,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 20,
+      "page": 0,
+      "residency_id": 25,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 134,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 20,
+      "page": 1,
+      "residency_id": 26,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 135,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 21,
+      "page": 1,
+      "residency_id": 26,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 136,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 21,
+      "page": 1,
+      "residency_id": 26,
+      "outcome": "EVICTED_UNUSED"
+    },
+    {
+      "sequence": 137,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 21,
+      "page": 2,
+      "residency_id": 27,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 138,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 21,
+      "page": 2,
+      "hit": false,
+      "residency_id": 27,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 139,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 21,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 140,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 21,
+      "generation": 9,
+      "training_prefix_end": 21,
+      "grid_content_sha256": "d2b21ac499bcede64e4c5002dcda3236c6bf65cb8b950edc77812859996d554d"
+    },
+    {
+      "sequence": 141,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 21,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 142,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 21,
+      "arm": "F2",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 143,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 21,
+      "page": 0
+    },
+    {
+      "sequence": 144,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 21,
+      "page": 2,
+      "residency_id": 27,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 145,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 21,
+      "page": 0,
+      "residency_id": 28,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 146,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 22,
+      "page": 0,
+      "residency_id": 28,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 147,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 22,
+      "page": 0,
+      "hit": true,
+      "residency_id": 28,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 148,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 22,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 149,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 22,
+      "generation": 10,
+      "training_prefix_end": 22,
+      "grid_content_sha256": "e53d1b8b280a7d9effc3e8bed009f3955558203af050a15699ca11f914bb1682"
+    },
+    {
+      "sequence": 150,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 22,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 151,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 22,
+      "arm": "F2",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 1
+      }
+    },
+    {
+      "sequence": 152,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 22,
+      "page": 1
+    },
+    {
+      "sequence": 153,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 22,
+      "page": 0,
+      "residency_id": 28,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 154,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 22,
+      "page": 1,
+      "residency_id": 29,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 155,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 23,
+      "page": 1,
+      "residency_id": 29,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 156,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 23,
+      "page": 1,
+      "residency_id": 29,
+      "outcome": "EVICTED_UNUSED"
+    },
+    {
+      "sequence": 157,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 23,
+      "page": 2,
+      "residency_id": 30,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 158,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 23,
+      "page": 2,
+      "hit": false,
+      "residency_id": 30,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 159,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 23,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 160,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 23,
+      "generation": 11,
+      "training_prefix_end": 23,
+      "grid_content_sha256": "0368aaa23e347cb3ba0cf5ab68bc67f7cd5dd31f1949f7083f6263a63a83f4be"
+    },
+    {
+      "sequence": 161,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 23,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 162,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 23,
+      "arm": "F2",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 163,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 23,
+      "page": 0
+    },
+    {
+      "sequence": 164,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 23,
+      "page": 2,
+      "residency_id": 30,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 165,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 23,
+      "page": 0,
+      "residency_id": 31,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 166,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 24,
+      "page": 0,
+      "residency_id": 31,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 167,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 24,
+      "page": 0,
+      "hit": true,
+      "residency_id": 31,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 168,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 24,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 169,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 24,
+      "generation": 12,
+      "training_prefix_end": 24,
+      "grid_content_sha256": "948f3ca2cb4a36de5669ba9115b0d74df052e91f864020ea841a9ca72c08c693"
+    },
+    {
+      "sequence": 170,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 24,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 171,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 24,
+      "arm": "F2",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 1
+      }
+    },
+    {
+      "sequence": 172,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 24,
+      "page": 1
+    },
+    {
+      "sequence": 173,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 24,
+      "page": 0,
+      "residency_id": 31,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 174,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 24,
+      "page": 1,
+      "residency_id": 32,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 175,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 25,
+      "page": 1,
+      "residency_id": 32,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 176,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 25,
+      "page": 1,
+      "residency_id": 32,
+      "outcome": "EVICTED_UNUSED"
+    },
+    {
+      "sequence": 177,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 25,
+      "page": 2,
+      "residency_id": 33,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 178,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 25,
+      "page": 2,
+      "hit": false,
+      "residency_id": 33,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 179,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 25,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 180,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 25,
+      "generation": 13,
+      "training_prefix_end": 25,
+      "grid_content_sha256": "a9961c7b0efc0102b7baedd4d9892334747feb032a3a07a02b459378e32c09ee"
+    },
+    {
+      "sequence": 181,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 25,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 182,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 25,
+      "arm": "F2",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 183,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 25,
+      "page": 0
+    },
+    {
+      "sequence": 184,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 25,
+      "page": 2,
+      "residency_id": 33,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 185,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 25,
+      "page": 0,
+      "residency_id": 34,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 186,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 26,
+      "page": 0,
+      "residency_id": 34,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 187,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 26,
+      "page": 0,
+      "hit": true,
+      "residency_id": 34,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 188,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 26,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 189,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 26,
+      "generation": 14,
+      "training_prefix_end": 26,
+      "grid_content_sha256": "c6269e0289918a69b3efb1ee80fa8ea0cf1e4e4375407aa150a94c590664aa15"
+    },
+    {
+      "sequence": 190,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 26,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 2
+    },
+    {
+      "sequence": 191,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 26,
+      "arm": "F2",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 2
+      }
+    },
+    {
+      "sequence": 192,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 26,
+      "page": 2
+    },
+    {
+      "sequence": 193,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 26,
+      "page": 0,
+      "residency_id": 34,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 194,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 26,
+      "page": 2,
+      "residency_id": 35,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 195,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 27,
+      "page": 2,
+      "residency_id": 35,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 196,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 27,
+      "page": 2,
+      "hit": true,
+      "residency_id": 35,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 197,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 27,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 198,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 27,
+      "generation": 15,
+      "training_prefix_end": 27,
+      "grid_content_sha256": "50611908da8b476a6db6f2ab59efcc741a61c0a0918e93acb41fea8e164fedff"
+    },
+    {
+      "sequence": 199,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 27,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 200,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 27,
+      "arm": "F2",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 201,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 27,
+      "page": 0
+    },
+    {
+      "sequence": 202,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 27,
+      "page": 2,
+      "residency_id": 35,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 203,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 27,
+      "page": 0,
+      "residency_id": 36,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 204,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 28,
+      "page": 0,
+      "residency_id": 36,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 205,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 28,
+      "page": 0,
+      "hit": true,
+      "residency_id": 36,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 206,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 28,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 207,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 28,
+      "generation": 16,
+      "training_prefix_end": 28,
+      "grid_content_sha256": "31eebdb77c01d1e35b220efc486ae7a00c9d000afab02a1196d8cb7363b89976"
+    },
+    {
+      "sequence": 208,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 28,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 2
+    },
+    {
+      "sequence": 209,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 28,
+      "arm": "F2",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 2
+      }
+    },
+    {
+      "sequence": 210,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 28,
+      "page": 2
+    },
+    {
+      "sequence": 211,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 28,
+      "page": 0,
+      "residency_id": 36,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 212,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 28,
+      "page": 2,
+      "residency_id": 37,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 213,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 29,
+      "page": 2,
+      "residency_id": 37,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 214,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 29,
+      "page": 2,
+      "hit": true,
+      "residency_id": 37,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 215,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 29,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 216,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 29,
+      "generation": 17,
+      "training_prefix_end": 29,
+      "grid_content_sha256": "43b8bc303f63de98530a51a112deb1ab197e197c28ee1aced8dc9039705d088e"
+    },
+    {
+      "sequence": 217,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 29,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 218,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 29,
+      "arm": "F2",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 219,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 29,
+      "page": 0
+    },
+    {
+      "sequence": 220,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 29,
+      "page": 2,
+      "residency_id": 37,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 221,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 29,
+      "page": 0,
+      "residency_id": 38,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 222,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 30,
+      "page": 0,
+      "residency_id": 38,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 223,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 30,
+      "page": 0,
+      "hit": true,
+      "residency_id": 38,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 224,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 30,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 225,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 30,
+      "generation": 18,
+      "training_prefix_end": 30,
+      "grid_content_sha256": "8dea1a56c6180f0b93b84762d492a53cc5a7d9e22fcdf220611c34b17b95e508"
+    },
+    {
+      "sequence": 226,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 30,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 2
+    },
+    {
+      "sequence": 227,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 30,
+      "arm": "F2",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 2
+      }
+    },
+    {
+      "sequence": 228,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 30,
+      "page": 2
+    },
+    {
+      "sequence": 229,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 30,
+      "page": 0,
+      "residency_id": 38,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 230,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 30,
+      "page": 2,
+      "residency_id": 39,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 231,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 31,
+      "page": 2,
+      "residency_id": 39,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 232,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 31,
+      "page": 2,
+      "hit": true,
+      "residency_id": 39,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 233,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 31,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 234,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 31,
+      "generation": 19,
+      "training_prefix_end": 31,
+      "grid_content_sha256": "c5d5a59298aa4a363ab3a070dc18df5619ff27a4b39708bb855f5139b19ee399"
+    },
+    {
+      "sequence": 235,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 31,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 236,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 31,
+      "arm": "F2",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 237,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 31,
+      "page": 0
+    },
+    {
+      "sequence": 238,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 31,
+      "page": 2,
+      "residency_id": 39,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 239,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 31,
+      "page": 0,
+      "residency_id": 40,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 240,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 32,
+      "page": 0,
+      "residency_id": 40,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 241,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 32,
+      "page": 0,
+      "hit": true,
+      "residency_id": 40,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 242,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 32,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 243,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 32,
+      "generation": 20,
+      "training_prefix_end": 32,
+      "grid_content_sha256": "adefe11b10cd192b4cbc4870b3ba266cecef5c91124be157ef03c1a78350edb8"
+    },
+    {
+      "sequence": 244,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 32,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 2
+    },
+    {
+      "sequence": 245,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 32,
+      "arm": "F2",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 2
+      }
+    },
+    {
+      "sequence": 246,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 32,
+      "page": 2
+    },
+    {
+      "sequence": 247,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 32,
+      "page": 0,
+      "residency_id": 40,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 248,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 32,
+      "page": 2,
+      "residency_id": 41,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 249,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 33,
+      "page": 2,
+      "residency_id": 41,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 250,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 33,
+      "page": 2,
+      "hit": true,
+      "residency_id": 41,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 251,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 33,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 252,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 33,
+      "generation": 21,
+      "training_prefix_end": 33,
+      "grid_content_sha256": "8ed8df075a23469a51e64ed233d69a699fec1e0c2090dcbf13aebf1982d5597b"
+    },
+    {
+      "sequence": 253,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 33,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 254,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 33,
+      "arm": "F2",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 255,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 33,
+      "page": 0
+    },
+    {
+      "sequence": 256,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 33,
+      "page": 2,
+      "residency_id": 41,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 257,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 33,
+      "page": 0,
+      "residency_id": 42,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 258,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 34,
+      "page": 0,
+      "residency_id": 42,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 259,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 34,
+      "page": 0,
+      "hit": true,
+      "residency_id": 42,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 260,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 34,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 261,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 34,
+      "generation": 22,
+      "training_prefix_end": 34,
+      "grid_content_sha256": "4fae24e3333e0b65e293ffd0bba687b7d6a1c96a0e0190aea3875dfc5c554f3c"
+    },
+    {
+      "sequence": 262,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 34,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 2
+    },
+    {
+      "sequence": 263,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 34,
+      "arm": "F2",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 2
+      }
+    },
+    {
+      "sequence": 264,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 34,
+      "page": 2
+    },
+    {
+      "sequence": 265,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 34,
+      "page": 0,
+      "residency_id": 42,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 266,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 34,
+      "page": 2,
+      "residency_id": 43,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 267,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 35,
+      "page": 2,
+      "residency_id": 43,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 268,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 35,
+      "page": 2,
+      "hit": true,
+      "residency_id": 43,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 269,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 35,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 270,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 35,
+      "generation": 23,
+      "training_prefix_end": 35,
+      "grid_content_sha256": "eb1dc7ff9cf552c2827721cf235c60c7bddfa6029ada45477a5448b7070fbfdc"
+    },
+    {
+      "sequence": 271,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 35,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 272,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 35,
+      "arm": "F2",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 273,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 35,
+      "page": 0
+    },
+    {
+      "sequence": 274,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 35,
+      "page": 2,
+      "residency_id": 43,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 275,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 35,
+      "page": 0,
+      "residency_id": 44,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 276,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 36,
+      "page": 0,
+      "residency_id": 44,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 277,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 36,
+      "page": 0,
+      "hit": true,
+      "residency_id": 44,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 278,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 36,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 279,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 36,
+      "generation": 24,
+      "training_prefix_end": 36,
+      "grid_content_sha256": "1392787f5514b2a0f41135bfa5d87bb13ac4cf9ea346f5fe8bb694c03004ca93"
+    },
+    {
+      "sequence": 280,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 36,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 2
+    },
+    {
+      "sequence": 281,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 36,
+      "arm": "F2",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 2
+      }
+    },
+    {
+      "sequence": 282,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 36,
+      "page": 2
+    },
+    {
+      "sequence": 283,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 36,
+      "page": 0,
+      "residency_id": 44,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 284,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 36,
+      "page": 2,
+      "residency_id": 45,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 285,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 37,
+      "page": 2,
+      "residency_id": 45,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 286,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 37,
+      "page": 2,
+      "hit": true,
+      "residency_id": 45,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 287,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 37,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 288,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 37,
+      "generation": 25,
+      "training_prefix_end": 37,
+      "grid_content_sha256": "8fa2a3cd6a841a648a2be24d5649896b3024e3c6a6aaa30c975ff3226c7027dd"
+    },
+    {
+      "sequence": 289,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 37,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 290,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 37,
+      "arm": "F2",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 291,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 37,
+      "page": 0
+    },
+    {
+      "sequence": 292,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 37,
+      "page": 2,
+      "residency_id": 45,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 293,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 37,
+      "page": 0,
+      "residency_id": 46,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 294,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 38,
+      "page": 0,
+      "residency_id": 46,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 295,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 38,
+      "page": 0,
+      "hit": true,
+      "residency_id": 46,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 296,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 38,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 297,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 38,
+      "generation": 26,
+      "training_prefix_end": 38,
+      "grid_content_sha256": "c06a4d21caaeeb630ef78eed48ad3eaf64c93a54ed8ecee8775b0baed9ad34c0"
+    },
+    {
+      "sequence": 298,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 38,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 2
+    },
+    {
+      "sequence": 299,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 38,
+      "arm": "F2",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 2
+      }
+    },
+    {
+      "sequence": 300,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 38,
+      "page": 2
+    },
+    {
+      "sequence": 301,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 38,
+      "page": 0,
+      "residency_id": 46,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 302,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 38,
+      "page": 2,
+      "residency_id": 47,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 303,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 39,
+      "page": 2,
+      "residency_id": 47,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 304,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 39,
+      "page": 2,
+      "hit": true,
+      "residency_id": 47,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 305,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 39,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 306,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 39,
+      "generation": 27,
+      "training_prefix_end": 39,
+      "grid_content_sha256": "9bee0a2fa05168769b781080c664a28a24b254cddb9f82f08c3f910cb5cea373"
+    },
+    {
+      "sequence": 307,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 39,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 308,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 39,
+      "arm": "F2",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 309,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 39,
+      "page": 0
+    },
+    {
+      "sequence": 310,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 39,
+      "page": 2,
+      "residency_id": 47,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 311,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 39,
+      "page": 0,
+      "residency_id": 48,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 312,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 40,
+      "page": 0,
+      "residency_id": 48,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 313,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 40,
+      "page": 0,
+      "hit": true,
+      "residency_id": 48,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 314,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 40,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 315,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 40,
+      "generation": 28,
+      "training_prefix_end": 40,
+      "grid_content_sha256": "61961af852f049989d4d6c399a17a7cae1042bb685cf53f4f8a67539ab5380b2"
+    },
+    {
+      "sequence": 316,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 40,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 2
+    },
+    {
+      "sequence": 317,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 40,
+      "arm": "F2",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 2
+      }
+    },
+    {
+      "sequence": 318,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 40,
+      "page": 2
+    },
+    {
+      "sequence": 319,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 40,
+      "page": 0,
+      "residency_id": 48,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 320,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 40,
+      "page": 2,
+      "residency_id": 49,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 321,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 41,
+      "page": 2,
+      "residency_id": 49,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 322,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 41,
+      "page": 2,
+      "hit": true,
+      "residency_id": 49,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 323,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 41,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 324,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 41,
+      "generation": 29,
+      "training_prefix_end": 41,
+      "grid_content_sha256": "eedb134129860067bc74cd3e2e8bf740862a39d2763ae38aaf64c806cd63a4df"
+    },
+    {
+      "sequence": 325,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 41,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 326,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 41,
+      "arm": "F2",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 327,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 41,
+      "page": 0
+    },
+    {
+      "sequence": 328,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 41,
+      "page": 2,
+      "residency_id": 49,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 329,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 41,
+      "page": 0,
+      "residency_id": 50,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 330,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 42,
+      "page": 0,
+      "residency_id": 50,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 331,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 42,
+      "page": 0,
+      "hit": true,
+      "residency_id": 50,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 332,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 42,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 333,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 42,
+      "generation": 30,
+      "training_prefix_end": 42,
+      "grid_content_sha256": "082ce495e31bdc6beca75a64944e1e203ff921eda9be58c56cd6112ce447b93a"
+    },
+    {
+      "sequence": 334,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 42,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 2
+    },
+    {
+      "sequence": 335,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 42,
+      "arm": "F2",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 2
+      }
+    },
+    {
+      "sequence": 336,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 42,
+      "page": 2
+    },
+    {
+      "sequence": 337,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 42,
+      "page": 0,
+      "residency_id": 50,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 338,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 42,
+      "page": 2,
+      "residency_id": 51,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 339,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 43,
+      "page": 2,
+      "residency_id": 51,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 340,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 43,
+      "page": 2,
+      "hit": true,
+      "residency_id": 51,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 341,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 43,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 342,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 43,
+      "generation": 31,
+      "training_prefix_end": 43,
+      "grid_content_sha256": "1fd3aeb25abfb07eb61135b356581219b4f535b11dbcd69aaf1112b8ca4b7878"
+    },
+    {
+      "sequence": 343,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 43,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 344,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 43,
+      "arm": "F2",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 345,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 43,
+      "page": 0
+    },
+    {
+      "sequence": 346,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 43,
+      "page": 2,
+      "residency_id": 51,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 347,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 43,
+      "page": 0,
+      "residency_id": 52,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 348,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 44,
+      "page": 0,
+      "residency_id": 52,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 349,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 44,
+      "page": 0,
+      "hit": true,
+      "residency_id": 52,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 350,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 44,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 351,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 44,
+      "generation": 32,
+      "training_prefix_end": 44,
+      "grid_content_sha256": "e753995c472b53bf56b103e9eab14f0c446d2ee83850b1bf5f4fa8235f75178d"
+    },
+    {
+      "sequence": 352,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 44,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 2
+    },
+    {
+      "sequence": 353,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 44,
+      "arm": "F2",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 2
+      }
+    },
+    {
+      "sequence": 354,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 44,
+      "page": 2
+    },
+    {
+      "sequence": 355,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 44,
+      "page": 0,
+      "residency_id": 52,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 356,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 44,
+      "page": 2,
+      "residency_id": 53,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 357,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 45,
+      "page": 2,
+      "residency_id": 53,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 358,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 45,
+      "page": 2,
+      "hit": true,
+      "residency_id": 53,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 359,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 45,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 360,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 45,
+      "generation": 33,
+      "training_prefix_end": 45,
+      "grid_content_sha256": "d29e9ec94013006f8e26d828c0b13bafc66ce59e1460a3023a1bbb0737ac6f87"
+    },
+    {
+      "sequence": 361,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 45,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 362,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 45,
+      "arm": "F2",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 363,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 45,
+      "page": 0
+    },
+    {
+      "sequence": 364,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 45,
+      "page": 2,
+      "residency_id": 53,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 365,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 45,
+      "page": 0,
+      "residency_id": 54,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 366,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 46,
+      "page": 0,
+      "residency_id": 54,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 367,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 46,
+      "page": 0,
+      "hit": true,
+      "residency_id": 54,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 368,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 46,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 369,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 46,
+      "generation": 34,
+      "training_prefix_end": 46,
+      "grid_content_sha256": "70f0286ceb9304ab029fcaf81486248968c87674c43384f570e8f1e88dafd68b"
+    },
+    {
+      "sequence": 370,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 46,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 2
+    },
+    {
+      "sequence": 371,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 46,
+      "arm": "F2",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 2
+      }
+    },
+    {
+      "sequence": 372,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 46,
+      "page": 2
+    },
+    {
+      "sequence": 373,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 46,
+      "page": 0,
+      "residency_id": 54,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 374,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 46,
+      "page": 2,
+      "residency_id": 55,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 375,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 47,
+      "page": 2,
+      "residency_id": 55,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 376,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 47,
+      "page": 2,
+      "hit": true,
+      "residency_id": 55,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 377,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 47,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 378,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 47,
+      "generation": 35,
+      "training_prefix_end": 47,
+      "grid_content_sha256": "664dbc708296446862b2e0b3b37a6b4b9d567d32edda3fc6fa5d0e58c3a9be53"
+    },
+    {
+      "sequence": 379,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 47,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 380,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 47,
+      "arm": "F2",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 381,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 47,
+      "page": 0
+    },
+    {
+      "sequence": 382,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 47,
+      "page": 2,
+      "residency_id": 55,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 383,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 47,
+      "page": 0,
+      "residency_id": 56,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 384,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 48,
+      "page": 0,
+      "residency_id": 56,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 385,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 48,
+      "page": 0,
+      "hit": true,
+      "residency_id": 56,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 386,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 48,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 387,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 48,
+      "generation": 36,
+      "training_prefix_end": 48,
+      "grid_content_sha256": "d47ad4fd92cfd4f0042fa99a20e3c718c87dbf30ab0e590ff0a9680500b11cf7"
+    },
+    {
+      "sequence": 388,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 48,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 2
+    },
+    {
+      "sequence": 389,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 48,
+      "arm": "F2",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 2
+      }
+    },
+    {
+      "sequence": 390,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 48,
+      "page": 2
+    },
+    {
+      "sequence": 391,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 48,
+      "page": 0,
+      "residency_id": 56,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 392,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 48,
+      "page": 2,
+      "residency_id": 57,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 393,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 49,
+      "page": 2,
+      "residency_id": 57,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 394,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 49,
+      "page": 2,
+      "hit": true,
+      "residency_id": 57,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 395,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 49,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 396,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 49,
+      "generation": 37,
+      "training_prefix_end": 49,
+      "grid_content_sha256": "272844f27bbc360d406653fbb3335220aff3032cdc4af4408003c36d8a4f8f98"
+    },
+    {
+      "sequence": 397,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 49,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 398,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 49,
+      "arm": "F2",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 399,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 49,
+      "page": 0
+    },
+    {
+      "sequence": 400,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 49,
+      "page": 2,
+      "residency_id": 57,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 401,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 49,
+      "page": 0,
+      "residency_id": 58,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 402,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 50,
+      "page": 0,
+      "residency_id": 58,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 403,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 50,
+      "page": 0,
+      "hit": true,
+      "residency_id": 58,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 404,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 50,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 405,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 50,
+      "generation": 38,
+      "training_prefix_end": 50,
+      "grid_content_sha256": "490cf2174dd6beefc5a4e17d75bc5084cadf32ff0ab57cf94c5a4fdcfba8e3dd"
+    },
+    {
+      "sequence": 406,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 50,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 2
+    },
+    {
+      "sequence": 407,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 50,
+      "arm": "F2",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 2
+      }
+    },
+    {
+      "sequence": 408,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 50,
+      "page": 2
+    },
+    {
+      "sequence": 409,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 50,
+      "page": 0,
+      "residency_id": 58,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 410,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 50,
+      "page": 2,
+      "residency_id": 59,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 411,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 51,
+      "page": 2,
+      "residency_id": 59,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 412,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 51,
+      "page": 2,
+      "hit": true,
+      "residency_id": 59,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 413,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 51,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 414,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 51,
+      "generation": 39,
+      "training_prefix_end": 51,
+      "grid_content_sha256": "eebabab4af1c3f6e40d8cb8512fa5afc7ff0b88eef2a349e1a3f368be90bb32f"
+    },
+    {
+      "sequence": 415,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 51,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 416,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DECISION_SEALED",
+      "step": 51,
+      "arm": "F2",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 417,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 51,
+      "page": 0
+    },
+    {
+      "sequence": 418,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_EVICTED",
+      "step": 51,
+      "page": 2,
+      "residency_id": 59,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 419,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PAGE_LOADED",
+      "step": 51,
+      "page": 0,
+      "residency_id": 60,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 420,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 52,
+      "page": 0,
+      "residency_id": 60,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 421,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "DEMAND_ACCESS",
+      "step": 52,
+      "page": 0,
+      "hit": true,
+      "residency_id": 60,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 422,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 52,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 423,
+      "run_id": "dev-t5-phase-shift-v1-F2",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 52,
+      "generation": 40,
+      "training_prefix_end": 52,
+      "grid_content_sha256": "ca91637a8100ac4fb251e98e0ca704c13c5bac72515e1e708b95636b4a7e86de"
+    }
+  ]
+}

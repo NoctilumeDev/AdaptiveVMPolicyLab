@@ -1,0 +1,41 @@
+{
+  "schema_version": "composition-e0-qualification-report/0.1",
+  "run_class": "DEVELOPMENT_ONLY",
+  "contract_source_sha256": "07707d7af98b264c05a456d48e058de04d50963d6645585e34b9928acb0d830e",
+  "config_sha256": "9ae92bc555c97cd47742895b09e4fe015c7ef4404cd669e56c58f8eea7c32f70",
+  "overall_pass": true,
+  "gates_passed": 6,
+  "gates_failed": 0,
+  "gates": [
+    {
+      "gate_id": "E0C-PRIOR-QUALIFICATION-REGRESSION",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "E0C-DETERMINISTIC-REPLAY",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "E0C-FUTURE-ISOLATION",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "E0C-REFERENCE-RECONCILIATION",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "E0C-F2-F3-KNOWLEDGE-CONSISTENCY",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "E0C-COLD-START-ACTION-MAPPING",
+      "passed": true,
+      "detail": "PASS"
+    }
+  ]
+}

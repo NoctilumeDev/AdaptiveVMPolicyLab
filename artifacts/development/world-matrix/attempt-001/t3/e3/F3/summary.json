@@ -1,0 +1,2057 @@
+{
+  "schema_version": "simulation-result/0.2",
+  "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+  "arm": "F3",
+  "world_id": "dev-t3-first-order-ambiguity-v1",
+  "config_sha256": "206d5712adbd20a98a59d59af8e3b564f667243b9f4af13fc9d82836040aa69f",
+  "metrics": {
+    "evaluation_demand_accesses": 24,
+    "demand_faults": 18,
+    "demand_page_loads": 18,
+    "prefetch_page_loads": 6,
+    "backing_store_reads": 24,
+    "page_evictions": 24,
+    "prefetch_requests": 6,
+    "prefetch_abstentions": 18,
+    "useful_prefetches": 6,
+    "evicted_unused_prefetches": 0,
+    "resident_unused_prefetches_at_end": 0,
+    "feedback_updates": 24,
+    "feedback_skipped_max_generation": 0,
+    "known_decisions": 6,
+    "unknown_decisions": 18,
+    "no_candidate_decisions": 0,
+    "resident_page_steps": 24,
+    "global_top1_correct": 18,
+    "global_top1_predictions": 24
+  },
+  "warmup_grid": {
+    "counts": {
+      "0->1": 1,
+      "0->2": 1,
+      "1->0": 1,
+      "2->0": 1
+    },
+    "row_supports": {
+      "0": 2,
+      "1": 1,
+      "2": 1
+    }
+  },
+  "final_grid": {
+    "counts": {
+      "0->1": 7,
+      "0->2": 7,
+      "1->0": 7,
+      "2->0": 7
+    },
+    "row_supports": {
+      "0": 14,
+      "1": 7,
+      "2": 7
+    }
+  },
+  "final_generation": 24,
+  "final_resident_lru_oldest_to_newest": [
+    0
+  ],
+  "ledger": [
+    {
+      "sequence": 0,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 0,
+      "page": 0,
+      "residency_id": 1,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 1,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 0,
+      "page": 0,
+      "hit": false,
+      "residency_id": 1,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 2,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 1,
+      "page": 0,
+      "residency_id": 1,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 3,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 1,
+      "page": 1,
+      "residency_id": 2,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 4,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 1,
+      "page": 1,
+      "hit": false,
+      "residency_id": 2,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 5,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 1,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 6,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 2,
+      "page": 1,
+      "residency_id": 2,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 7,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 2,
+      "page": 0,
+      "residency_id": 3,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 8,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 2,
+      "page": 0,
+      "hit": false,
+      "residency_id": 3,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 9,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 2,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 10,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 3,
+      "page": 0,
+      "residency_id": 3,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 11,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 3,
+      "page": 2,
+      "residency_id": 4,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 12,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 3,
+      "page": 2,
+      "hit": false,
+      "residency_id": 4,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 13,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 3,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 14,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 4,
+      "page": 2,
+      "residency_id": 4,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 15,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 4,
+      "page": 0,
+      "residency_id": 5,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 16,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 4,
+      "page": 0,
+      "hit": false,
+      "residency_id": 5,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 17,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 4,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 18,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 4,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 19,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 4,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 20,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 4,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 21,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 5,
+      "page": 0,
+      "residency_id": 5,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 22,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 5,
+      "page": 1,
+      "residency_id": 6,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 23,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 5,
+      "page": 1,
+      "hit": false,
+      "residency_id": 6,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 24,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 5,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 25,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 5,
+      "generation": 1,
+      "training_prefix_end": 5,
+      "grid_content_sha256": "50453acb52f34c1c0535a838a7e0b865a4ab7cca8e72950a5403ce1692826866"
+    },
+    {
+      "sequence": 26,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 5,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 27,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 5,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 28,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 5,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 29,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 6,
+      "page": 1,
+      "residency_id": 6,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 30,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 6,
+      "page": 0,
+      "residency_id": 7,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 31,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 6,
+      "page": 0,
+      "hit": false,
+      "residency_id": 7,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 32,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 6,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 33,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 6,
+      "generation": 2,
+      "training_prefix_end": 6,
+      "grid_content_sha256": "4c666c551579e7b64b5a23e57e787c4a5a6486c632255acee48c1b6d69517080"
+    },
+    {
+      "sequence": 34,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 6,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 35,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 6,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 36,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 6,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 37,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 7,
+      "page": 0,
+      "residency_id": 7,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 38,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 7,
+      "page": 2,
+      "residency_id": 8,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 39,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 7,
+      "page": 2,
+      "hit": false,
+      "residency_id": 8,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 40,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 7,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 41,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 7,
+      "generation": 3,
+      "training_prefix_end": 7,
+      "grid_content_sha256": "8b6996507798ca364f9efd2de2ab1632513a1cc2e867d64543d02b565aa3c28d"
+    },
+    {
+      "sequence": 42,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 7,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 43,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 7,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 44,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 7,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 45,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 8,
+      "page": 2,
+      "residency_id": 8,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 46,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 8,
+      "page": 0,
+      "residency_id": 9,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 47,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 8,
+      "page": 0,
+      "hit": false,
+      "residency_id": 9,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 48,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 8,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 49,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 8,
+      "generation": 4,
+      "training_prefix_end": 8,
+      "grid_content_sha256": "6209d799d737cea271547f2206905173280b87a3cc26786869e63648fbbf0752"
+    },
+    {
+      "sequence": 50,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 8,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 51,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 8,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 52,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 8,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 53,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 9,
+      "page": 0,
+      "residency_id": 9,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 54,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 9,
+      "page": 1,
+      "residency_id": 10,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 55,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 9,
+      "page": 1,
+      "hit": false,
+      "residency_id": 10,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 56,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 9,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 57,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 9,
+      "generation": 5,
+      "training_prefix_end": 9,
+      "grid_content_sha256": "7578ba5f40fd6129f210224c076c065a305f9545973a6fe5483cffeaf24eb72e"
+    },
+    {
+      "sequence": 58,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 9,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 59,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 9,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 60,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 9,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 61,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 10,
+      "page": 1,
+      "residency_id": 10,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 62,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 10,
+      "page": 0,
+      "residency_id": 11,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 63,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 10,
+      "page": 0,
+      "hit": false,
+      "residency_id": 11,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 64,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 10,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 65,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 10,
+      "generation": 6,
+      "training_prefix_end": 10,
+      "grid_content_sha256": "ed38fa9bebc24c653c7bc14059c3243905c70382420abb55cec6413ed10ddcf8"
+    },
+    {
+      "sequence": 66,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 10,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 67,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 10,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 68,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 10,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 69,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 11,
+      "page": 0,
+      "residency_id": 11,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 70,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 11,
+      "page": 2,
+      "residency_id": 12,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 71,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 11,
+      "page": 2,
+      "hit": false,
+      "residency_id": 12,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 72,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 11,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 73,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 11,
+      "generation": 7,
+      "training_prefix_end": 11,
+      "grid_content_sha256": "94bb7e73d25bdcaa4059b504802a6e546344c078cbc0b5868963902c2c481c91"
+    },
+    {
+      "sequence": 74,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 11,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 75,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 11,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 76,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 11,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 77,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 12,
+      "page": 2,
+      "residency_id": 12,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 78,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 12,
+      "page": 0,
+      "residency_id": 13,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 79,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 12,
+      "page": 0,
+      "hit": false,
+      "residency_id": 13,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 80,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 12,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 81,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 12,
+      "generation": 8,
+      "training_prefix_end": 12,
+      "grid_content_sha256": "d6f9b5b8fe72317518cf7766577e5db81ee8f7487e01f2f811f4157584e7099f"
+    },
+    {
+      "sequence": 82,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 12,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 83,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 12,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 84,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 12,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 85,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 13,
+      "page": 0,
+      "residency_id": 13,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 86,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 13,
+      "page": 1,
+      "residency_id": 14,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 87,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 13,
+      "page": 1,
+      "hit": false,
+      "residency_id": 14,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 88,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 13,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 89,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 13,
+      "generation": 9,
+      "training_prefix_end": 13,
+      "grid_content_sha256": "32c85224e6b8511776c8ee60083569478a1030a5c55af6a21bb781b2a6d431f1"
+    },
+    {
+      "sequence": 90,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 13,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 91,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 13,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 92,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 13,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 93,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 14,
+      "page": 1,
+      "residency_id": 14,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 94,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 14,
+      "page": 0,
+      "residency_id": 15,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 95,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 14,
+      "page": 0,
+      "hit": false,
+      "residency_id": 15,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 96,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 14,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 97,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 14,
+      "generation": 10,
+      "training_prefix_end": 14,
+      "grid_content_sha256": "8be5eb7047286f71faab3cdaa2f182b30754cb6703f11bca4abf005af4e7700e"
+    },
+    {
+      "sequence": 98,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 14,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 99,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 14,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 100,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 14,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 101,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 15,
+      "page": 0,
+      "residency_id": 15,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 102,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 15,
+      "page": 2,
+      "residency_id": 16,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 103,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 15,
+      "page": 2,
+      "hit": false,
+      "residency_id": 16,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 104,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 15,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 105,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 15,
+      "generation": 11,
+      "training_prefix_end": 15,
+      "grid_content_sha256": "0e6a0f2390976ad4d2999aa34955a3fc730da8d835a3ab1f9b80bf15a3705b96"
+    },
+    {
+      "sequence": 106,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 15,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 107,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 15,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 108,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 15,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 109,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 16,
+      "page": 2,
+      "residency_id": 16,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 110,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 16,
+      "page": 0,
+      "residency_id": 17,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 111,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 16,
+      "page": 0,
+      "hit": false,
+      "residency_id": 17,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 112,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 16,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 113,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 16,
+      "generation": 12,
+      "training_prefix_end": 16,
+      "grid_content_sha256": "ba2da6ea4a34c0d02029ac55de34b2f624b08153613f81a6fed583823929fe88"
+    },
+    {
+      "sequence": 114,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 16,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 115,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 16,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 116,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 16,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 117,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 17,
+      "page": 0,
+      "residency_id": 17,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 118,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 17,
+      "page": 1,
+      "residency_id": 18,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 119,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 17,
+      "page": 1,
+      "hit": false,
+      "residency_id": 18,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 120,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 17,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 121,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 17,
+      "generation": 13,
+      "training_prefix_end": 17,
+      "grid_content_sha256": "f33a0d9b2275752028dc4aab9c4260290a80b883eaa15270e12b0ed865ece9f1"
+    },
+    {
+      "sequence": 122,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 17,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 123,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 17,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 124,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 17,
+      "page": 0
+    },
+    {
+      "sequence": 125,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 17,
+      "page": 1,
+      "residency_id": 18,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 126,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 17,
+      "page": 0,
+      "residency_id": 19,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 127,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 18,
+      "page": 0,
+      "residency_id": 19,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 128,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 18,
+      "page": 0,
+      "hit": true,
+      "residency_id": 19,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 129,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 18,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 130,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 18,
+      "generation": 14,
+      "training_prefix_end": 18,
+      "grid_content_sha256": "de67f93bc524c5f86c7fd3dcae1ffd3df54023374507a35ff405f8158a989268"
+    },
+    {
+      "sequence": 131,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 18,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 132,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 18,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 133,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 18,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 134,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 19,
+      "page": 0,
+      "residency_id": 19,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 135,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 19,
+      "page": 2,
+      "residency_id": 20,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 136,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 19,
+      "page": 2,
+      "hit": false,
+      "residency_id": 20,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 137,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 19,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 138,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 19,
+      "generation": 15,
+      "training_prefix_end": 19,
+      "grid_content_sha256": "012ae141985fcf14e6dd5f8e1e9fe0618d9aa21c9b5dd8af928e094866f0f714"
+    },
+    {
+      "sequence": 139,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 19,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 140,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 19,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 141,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 19,
+      "page": 0
+    },
+    {
+      "sequence": 142,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 19,
+      "page": 2,
+      "residency_id": 20,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 143,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 19,
+      "page": 0,
+      "residency_id": 21,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 144,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 20,
+      "page": 0,
+      "residency_id": 21,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 145,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 20,
+      "page": 0,
+      "hit": true,
+      "residency_id": 21,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 146,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 20,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 147,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 20,
+      "generation": 16,
+      "training_prefix_end": 20,
+      "grid_content_sha256": "6357a5d0f94e19c583f2fd42650997b0dc3fb1fa592830dd01c5c5670bc6adb6"
+    },
+    {
+      "sequence": 148,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 20,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 149,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 20,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 150,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 20,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 151,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 21,
+      "page": 0,
+      "residency_id": 21,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 152,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 21,
+      "page": 1,
+      "residency_id": 22,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 153,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 21,
+      "page": 1,
+      "hit": false,
+      "residency_id": 22,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 154,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 21,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 155,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 21,
+      "generation": 17,
+      "training_prefix_end": 21,
+      "grid_content_sha256": "29a4e28f726bd64591aa1226700dad5a8ab63acc69ee8b24171facbd9ed69c2b"
+    },
+    {
+      "sequence": 156,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 21,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 157,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 21,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 158,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 21,
+      "page": 0
+    },
+    {
+      "sequence": 159,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 21,
+      "page": 1,
+      "residency_id": 22,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 160,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 21,
+      "page": 0,
+      "residency_id": 23,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 161,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 22,
+      "page": 0,
+      "residency_id": 23,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 162,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 22,
+      "page": 0,
+      "hit": true,
+      "residency_id": 23,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 163,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 22,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 164,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 22,
+      "generation": 18,
+      "training_prefix_end": 22,
+      "grid_content_sha256": "e53d1b8b280a7d9effc3e8bed009f3955558203af050a15699ca11f914bb1682"
+    },
+    {
+      "sequence": 165,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 22,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 166,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 22,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 167,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 22,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 168,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 23,
+      "page": 0,
+      "residency_id": 23,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 169,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 23,
+      "page": 2,
+      "residency_id": 24,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 170,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 23,
+      "page": 2,
+      "hit": false,
+      "residency_id": 24,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 171,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 23,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 172,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 23,
+      "generation": 19,
+      "training_prefix_end": 23,
+      "grid_content_sha256": "0368aaa23e347cb3ba0cf5ab68bc67f7cd5dd31f1949f7083f6263a63a83f4be"
+    },
+    {
+      "sequence": 173,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 23,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 174,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 23,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 175,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 23,
+      "page": 0
+    },
+    {
+      "sequence": 176,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 23,
+      "page": 2,
+      "residency_id": 24,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 177,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 23,
+      "page": 0,
+      "residency_id": 25,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 178,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 24,
+      "page": 0,
+      "residency_id": 25,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 179,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 24,
+      "page": 0,
+      "hit": true,
+      "residency_id": 25,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 180,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 24,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 181,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 24,
+      "generation": 20,
+      "training_prefix_end": 24,
+      "grid_content_sha256": "948f3ca2cb4a36de5669ba9115b0d74df052e91f864020ea841a9ca72c08c693"
+    },
+    {
+      "sequence": 182,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 24,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 183,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 24,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 184,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 24,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 185,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 25,
+      "page": 0,
+      "residency_id": 25,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 186,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 25,
+      "page": 1,
+      "residency_id": 26,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 187,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 25,
+      "page": 1,
+      "hit": false,
+      "residency_id": 26,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 188,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 25,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 189,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 25,
+      "generation": 21,
+      "training_prefix_end": 25,
+      "grid_content_sha256": "18f4d27ee63da83be46948641739f8225b51b738ff43be19c8d3af3d4b4f01ec"
+    },
+    {
+      "sequence": 190,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 25,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 191,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 25,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 192,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 25,
+      "page": 0
+    },
+    {
+      "sequence": 193,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 25,
+      "page": 1,
+      "residency_id": 26,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 194,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 25,
+      "page": 0,
+      "residency_id": 27,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 195,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 26,
+      "page": 0,
+      "residency_id": 27,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 196,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 26,
+      "page": 0,
+      "hit": true,
+      "residency_id": 27,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 197,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 26,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 198,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 26,
+      "generation": 22,
+      "training_prefix_end": 26,
+      "grid_content_sha256": "60282dd4ef88b8ccc7d898dc38dbfc68d0a180da267cfb6bc245a016253ca4fc"
+    },
+    {
+      "sequence": 199,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 26,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 200,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 26,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 201,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 26,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 202,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 27,
+      "page": 0,
+      "residency_id": 27,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 203,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 27,
+      "page": 2,
+      "residency_id": 28,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 204,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 27,
+      "page": 2,
+      "hit": false,
+      "residency_id": 28,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 205,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 27,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 206,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 27,
+      "generation": 23,
+      "training_prefix_end": 27,
+      "grid_content_sha256": "e78949c289d6baaca69e12f72d5fa0c64d3e5d501c6153d2117dc2c3dfbb2aad"
+    },
+    {
+      "sequence": 207,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 27,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 208,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 27,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 209,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 27,
+      "page": 0
+    },
+    {
+      "sequence": 210,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 27,
+      "page": 2,
+      "residency_id": 28,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 211,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 27,
+      "page": 0,
+      "residency_id": 29,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 212,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 28,
+      "page": 0,
+      "residency_id": 29,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 213,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 28,
+      "page": 0,
+      "hit": true,
+      "residency_id": 29,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 214,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 28,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 215,
+      "run_id": "dev-t3-first-order-ambiguity-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 28,
+      "generation": 24,
+      "training_prefix_end": 28,
+      "grid_content_sha256": "fca5bb7933b4979cc6b577d1758ee966b482726a3a5844785401bfef60915d64"
+    }
+  ]
+}
