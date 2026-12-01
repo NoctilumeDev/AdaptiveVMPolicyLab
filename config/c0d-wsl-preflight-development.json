@@ -1,0 +1,30 @@
+{
+  "schema_version": "c0d-wsl-preflight-development/0.1",
+  "run_class": "DEVELOPMENT_ONLY",
+  "contract_source_sha256": "7f0de97a425071d440e39f060d2546be69d542a5a239202232cbb4d3125080ad",
+  "environment_class": "WSL2_UBUNTU_24_04_EXT4",
+  "capability_certificate_allowed": false,
+  "expected": {
+    "distribution_id": "ubuntu",
+    "distribution_version_id": "24.04",
+    "kernel_release_contains": "microsoft-standard-WSL2",
+    "page_size": 4096,
+    "rootfs_magic": 61267,
+    "cgroup2_magic": 1667723888,
+    "required_controllers": ["cpu", "io", "memory", "pids"],
+    "io_control_mode": "ROOT_ACCOUNTING_ONLY"
+  },
+  "limits": {
+    "memory_high": "67108864",
+    "memory_max": "134217728",
+    "memory_swap_max": "0",
+    "cpu_max": "50000 100000",
+    "pids_max": "64"
+  },
+  "cache_probe": {
+    "page_count": 256,
+    "issue_page": 128,
+    "issue_bytes": 4096,
+    "max_wait_ms": 2000
+  }
+}

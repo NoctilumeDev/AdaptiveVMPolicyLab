@@ -1,0 +1,21 @@
+C0-D WSL root cgroup limit query failure
+
+Context:
+- cgroup v2 and the cpu, io, and memory controllers had already been observed.
+- The root filesystem was confirmed as ext4 on /dev/sdd with major:minor 8:48.
+- Root io.stat contained live accounting for 8:48.
+
+Observed result:
+- Command exit code: 1
+- Reading `/sys/fs/cgroup/memory.high` failed because the cgroup v2 root does not expose a child limit file at that path.
+- Remaining checks in the combined command did not execute.
+
+Classification:
+- OPERATOR_CGROUP_TOPOLOGY_ASSUMPTION_ERROR
+- Controller availability is distinct from the existence of limit files at the cgroup root.
+- This result does not establish that child cgroups cannot enforce memory limits.
+
+Correction boundary:
+- Create one transient systemd child service with frozen memory, CPU, task, and I/O properties.
+- Read the effective controller files inside that child cgroup.
+- Remove the transient service automatically after the probe.

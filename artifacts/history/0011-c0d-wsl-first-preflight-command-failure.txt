@@ -1,0 +1,21 @@
+C0-D WSL environment first preflight command failure
+
+Context:
+- Exact repository main before the C0-D environment branch: b015c42107f0350931c2029b4dccd5e0bc960ca3
+- WSL distribution: AdaptiveVMPolicyLab-Ubuntu-24.04
+- Distribution location: D:\WSL\AdaptiveVMPolicyLab-Ubuntu-24.04
+- First launch was intentionally read-only and used the root account.
+
+Observed result:
+- Command exit code: 1
+- Ubuntu 24.04.5 LTS, Linux 6.6.114.1-microsoft-standard-WSL2, ext4 root, cgroup v2, the cpu/io/memory controllers, and running systemd were observed before the failure.
+- The command then failed while reading MemTotal because PowerShell expanded the awk `$2` expression before Bash received it.
+
+Classification:
+- OPERATOR_SETUP_COMMAND_ERROR
+- This is not evidence that the Linux environment lacks memory reporting or any required C0-D capability.
+- A later corrected command must not erase this first failed attempt.
+
+Correction boundary:
+- Re-run only the read-only environment query with a cross-shell-safe expression.
+- Do not change the distribution or capability requirements to explain the failure.

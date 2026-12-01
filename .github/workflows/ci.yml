@@ -132,3 +132,12 @@ jobs:
           config/c0-foundation-development.json
           artifacts/ci-c0-foundation-independent-reconciliation.json
 
+      - name: Reconcile retained C0-D WSL preflight independently
+        shell: pwsh
+        run: >-
+          python tools/reconcile_e0_bundle.py
+          artifacts/development/c0d-wsl-preflight/veritrail-run-001
+          artifacts/development/c0d-wsl-preflight/attempt-003/c0d-linux-preflight-report.json
+          config/c0d-wsl-preflight-development.json
+          artifacts/ci-c0d-wsl-preflight-independent-reconciliation.json
+

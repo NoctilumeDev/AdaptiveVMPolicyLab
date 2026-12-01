@@ -1,0 +1,20 @@
+C0-D WSL preflight plan version 1 first seal failure
+
+Command:
+- VeriTrail Core 0.13.0 `seal`
+- Plan: veritrail/c0d-wsl-preflight-plan.json version 1 candidate
+
+Observed result:
+- Command exit code: non-zero
+- Error: plan contains 1 sensitive value(s) or personal path(s); replace them with stable references
+- No sealed plan was retained and formal attempt-003 was not started.
+
+Classification:
+- PLAN_PRIVACY_VALIDATION_FAILURE
+- This is a plan-content failure, not an environment or preflight capability result.
+- The privacy gate remains authoritative and must not be disabled.
+
+Correction boundary:
+- Identify the exact offending plan value.
+- Replace only that value with a stable non-personal reference.
+- Increment the plan version before sealing and before the next formal run.

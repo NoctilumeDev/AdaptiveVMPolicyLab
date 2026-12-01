@@ -1,0 +1,19 @@
+C0-D WSL root Git ownership preflight failure
+
+Context:
+- The repository had been cloned successfully into the ext4 filesystem by user avmlab.
+- A combined read-only preflight command was then run as root.
+
+Observed result:
+- Command exit code: 1
+- Git rejected `/home/avmlab/src/AdaptiveVMPolicyLab` as dubious ownership because the work tree belongs to avmlab.
+- Later kernel-capability checks in that combined command did not execute.
+
+Classification:
+- OPERATOR_QUERY_IDENTITY_ERROR
+- This is Git ownership protection working as designed, not repository corruption or a C0-D capability failure.
+
+Correction boundary:
+- Read repository identity as avmlab.
+- Use root only for kernel, cgroup, and cache-control capability queries.
+- Do not add a global safe.directory exception merely to make the root query pass.

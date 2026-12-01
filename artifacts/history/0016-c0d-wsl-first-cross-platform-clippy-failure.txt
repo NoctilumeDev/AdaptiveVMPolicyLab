@@ -1,0 +1,20 @@
+C0-D WSL preflight first cross-platform Clippy failure
+
+Gate:
+- `cargo clippy --all-targets --all-features -- -D warnings`
+- Host: Windows development checkout
+- Exit code: 101
+
+Failures:
+- unused import: std::fs
+- unused import: crate::model::sha256_hex
+- dead code: gate
+
+Classification:
+- ORDINARY_CROSS_PLATFORM_CONDITIONAL_COMPILATION_FAILURE
+- All three items are used by the Linux implementation and unused by the deliberate non-Linux stub.
+- The strict warning policy remains valid and must not be relaxed.
+
+Minimal correction:
+- Apply `cfg(target_os = "linux")` to the two imports and helper.
+- Re-run the complete format, strict Clippy, and test gates.

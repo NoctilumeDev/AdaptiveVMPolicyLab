@@ -1,0 +1,114 @@
+{
+  "schema_version": "0.1",
+  "plan_id": "adaptive-vm-policy-lab-c0d-wsl-preflight",
+  "version": 2,
+  "subject": {
+    "id": "adaptive-vm-policy-lab-c0d-wsl-environment",
+    "version": "0.1.0-development",
+    "source_ref": "787a70601528cb16e5909fec360cbae4a5886511"
+  },
+  "question": "Can the exact WSL2 Ubuntu environment enforce the frozen child limits, prepare a file-specific cold cache, issue one 4096-byte readahead, and independently observe target residency without claiming workload benefit?",
+  "baseline": {
+    "id": "c0d-wsl2-ubuntu-24.04-ext4-preflight-v1",
+    "status": "VALID",
+    "fingerprint": "2e38748bb1afb80cfbb1e0538c610364807939440fff7de8885ff716f88aad08",
+    "tolerances": {"gate_failures": 0}
+  },
+  "experiment_type": "SINGLE_VARIABLE",
+  "variables": [
+    {
+      "name": "qualification_candidate",
+      "role": "PRIMARY",
+      "value": "c0d-wsl-environment-preflight-0.1",
+      "source": "sealed C0-D WSL preflight plan"
+    },
+    {
+      "name": "run_class",
+      "role": "CONTROLLED",
+      "value": "DEVELOPMENT_ONLY",
+      "source": "C0-D preflight config"
+    },
+    {
+      "name": "environment_class",
+      "role": "CONTROLLED",
+      "value": "WSL2_UBUNTU_24_04_EXT4",
+      "source": "C0-D preflight config"
+    },
+    {
+      "name": "config_sha256",
+      "role": "CONTROLLED",
+      "value": "2e38748bb1afb80cfbb1e0538c610364807939440fff7de8885ff716f88aad08",
+      "source": "C0-D preflight config bytes"
+    },
+    {
+      "name": "contract_source_sha256",
+      "role": "CONTROLLED",
+      "value": "7f0de97a425071d440e39f060d2546be69d542a5a239202232cbb4d3125080ad",
+      "source": "C0-D preflight contract bytes"
+    },
+    {
+      "name": "kernel_release_sha256",
+      "role": "CONTROLLED",
+      "value": "e8dda87cfa9b838fafc48bd84f45d33492c22be6060281132204afe1629c4404",
+      "source": "frozen WSL kernel-release identity"
+    },
+    {
+      "name": "page_size",
+      "role": "CONTROLLED",
+      "value": 4096,
+      "source": "C0-D preflight config"
+    },
+    {
+      "name": "io_control_mode",
+      "role": "CONTROLLED",
+      "value": "ROOT_ACCOUNTING_ONLY",
+      "source": "C0-D preflight contract"
+    },
+    {
+      "name": "cache_probe_sha256",
+      "role": "CONTROLLED",
+      "value": "eb0a120278ccc20d45d15f4edc105e13f46a1d09d625185dd343aab10dd05aac",
+      "source": "deterministic 1 MiB cache-probe bytes"
+    }
+  ],
+  "required_evidence": ["automated.test-summary"],
+  "assertions": [
+    {"id": "suite-passed", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/suite_passed", "operator": "eq", "expected": true},
+    {"id": "zero-failures", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/failures", "operator": "eq", "expected": 0},
+    {"id": "nine-gates", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/gates_passed", "operator": "eq", "expected": 9},
+    {"id": "contract-identity", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/contract_identity", "operator": "eq", "expected": true},
+    {"id": "platform-identity", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/platform_identity", "operator": "eq", "expected": true},
+    {"id": "cgroup-controllers", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/cgroup_controllers", "operator": "eq", "expected": true},
+    {"id": "effective-limits", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/effective_limits", "operator": "eq", "expected": true},
+    {"id": "io-boundary", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/io_boundary", "operator": "eq", "expected": true},
+    {"id": "monotonic-raw", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/monotonic_raw", "operator": "eq", "expected": true},
+    {"id": "file-cache-reset", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/file_cache_reset", "operator": "eq", "expected": true},
+    {"id": "readahead-issue", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/readahead_issue", "operator": "eq", "expected": true},
+    {"id": "readahead-residency", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/readahead_residency", "operator": "eq", "expected": true}
+  ],
+  "random_seed": 0,
+  "resource_budget": {
+    "memory_soft_mb": 64,
+    "memory_hard_mb": 128,
+    "max_artifact_bytes": 2097152
+  },
+  "load_model": {"total_requests": 1, "duration_seconds": 30},
+  "change_scope": {
+    "level": "L2_CONTRACT",
+    "owner": "AdaptiveVMPolicyLab",
+    "expected_blast_radius": "One WSL2 Ubuntu environment preflight only; no Native/Adaptive comparison or capability claim",
+    "consumers": ["C0-D Linux preflight runner", "VeriTrail Core 0.13.0"]
+  },
+  "reproduction_steps": [
+    "Check out source_ref inside the WSL ext4 filesystem.",
+    "Run Linux format, strict Clippy, and tests with Rust 1.100.1.",
+    "Build the release preflight binary.",
+    "Run it as avmlab inside the frozen transient systemd child cgroup.",
+    "Seal and evaluate this plan with the emitted evidence."
+  ],
+  "cleanup_steps": [
+    "Let systemd collect the transient service.",
+    "Do not overwrite retained preflight output directories.",
+    "Do not interpret a preflight PASS as workload benefit."
+  ]
+}

@@ -1,0 +1,20 @@
+C0-D WSL first ext4 clone command failure
+
+Context:
+- WSL distribution and Rust 1.100.1 toolchain installation had completed.
+- The intended source was the Windows checkout at exact main b015c42107f0350931c2029b4dccd5e0bc960ca3.
+- The intended destination was /home/avmlab/src/AdaptiveVMPolicyLab on the WSL ext4 filesystem.
+
+Observed result:
+- Command exit code: 1
+- Git reported: fatal: could not create work tree dir '': No such file or directory
+- No destination work tree was created.
+
+Classification:
+- OPERATOR_SETUP_COMMAND_ERROR
+- PowerShell expanded the Bash `$target` variable before Bash received the command, leaving Git an empty destination.
+- This is not a Git, ext4, repository, or WSL capability failure.
+
+Correction boundary:
+- Re-run the clone using explicit absolute Linux paths and no cross-shell variable interpolation.
+- Preserve this failed attempt rather than replacing its meaning with the later result.
