@@ -536,8 +536,24 @@ fn cross_arm_knowledge_consistency(config: &ExperimentConfig, digest: &str) -> R
 }
 
 fn cold_start_action_mapping(config: &ExperimentConfig, digest: &str) -> Result<(), String> {
-    let forced = run_simulation(config, PolicyArm::F2, digest)?;
-    let abstaining = run_simulation(config, PolicyArm::F3, digest)?;
+    // This gate qualifies UNKNOWN-to-action mapping, not a property of the
+    // candidate development World.  Keep it as an explicit micro-world so a
+    // valid World whose first decision is KNOWN (for example, a phase shift)
+    // does not fail an unrelated Harness gate.
+    let mut micro = config.clone();
+    micro.world.world_id = "e0-cold-start-action-mapping".into();
+    micro.world.page_universe = vec![0, 1, 2];
+    micro.world.capacity = 1;
+    micro.world.initial_resident.clear();
+    micro.world.initial_lru_oldest_to_newest.clear();
+    micro.world.trace = vec![0, 1, 0];
+    micro.world.warmup_boundary = 2;
+    micro.world.evaluation_end = 3;
+    micro.feedback.maximum_generation = 1;
+    micro.validate()?;
+
+    let forced = run_simulation(&micro, PolicyArm::F2, digest)?;
+    let abstaining = run_simulation(&micro, PolicyArm::F3, digest)?;
     let first_action = |result: &crate::model::SimulationResult| {
         result.ledger.iter().find_map(|record| match &record.event {
             crate::model::Event::DecisionSealed {
@@ -596,5 +612,20 @@ mod tests {
         let report = run_composition_e0_suite(&config, &crate::model::sha256_hex(bytes));
         assert!(report.overall_pass, "{:#?}", report.gates);
         assert_eq!(report.gates_passed, 6);
+    }
+
+    #[test]
+    fn composition_e0_suite_qualifies_each_development_world() {
+        for bytes in [
+            include_bytes!("../config/m0-world-t1b-repeated-loop.json").as_slice(),
+            include_bytes!("../config/m0-world-t3-ambiguity.json").as_slice(),
+            include_bytes!("../config/m0-world-t4-cold-goto.json").as_slice(),
+            include_bytes!("../config/m0-world-t5-phase-shift.json").as_slice(),
+        ] {
+            let config = ExperimentConfig::from_bytes(bytes).unwrap();
+            let report = run_composition_e0_suite(&config, &crate::model::sha256_hex(bytes));
+            assert!(report.overall_pass, "{:#?}", report.gates);
+            assert_eq!(report.gates_passed, 6);
+        }
     }
 }
