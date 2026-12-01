@@ -1,0 +1,39 @@
+{
+  "assertions_passed": 8,
+  "boundary": "Reconciles retained bytes and identities; does not extend strategy-effect claims.",
+  "bundle_run_id": "m0-world-t3-e0-run-001",
+  "checked_bundle_files": [
+    {
+      "path": "evidence/001-automated.test-summary-fe6b37a104ce.json",
+      "sha256": "fe6b37a104ce9207285e58965bfafb1faa1a094ed462aabf6c3a7f4cb8f41fc6",
+      "size": 718
+    },
+    {
+      "path": "evidence-manifest.json",
+      "sha256": "96701f8e24936587bb2148d4f16a1302571331adf1dfadce0e88a3b338cb8933",
+      "size": 603
+    },
+    {
+      "path": "report.json",
+      "sha256": "adf7b45ba4b7afd360e6264c2493e964618338d416d0a483b8d5707f9aec86ac",
+      "size": 4700
+    },
+    {
+      "path": "report.md",
+      "sha256": "f9ee6997cdfa8db818a7185f04c375dcefe9694e6669a0ebd87ff79912f9735c",
+      "size": 2164
+    },
+    {
+      "path": "sealed-plan.json",
+      "sha256": "1023801c972c28dc26a0e7b752a51ab62a031ae1bd2804482bff70a9bec57920",
+      "size": 2986
+    }
+  ],
+  "config_sha256": "206d5712adbd20a98a59d59af8e3b564f667243b9f4af13fc9d82836040aa69f",
+  "evidence_sha256": "fe6b37a104ce9207285e58965bfafb1faa1a094ed462aabf6c3a7f4cb8f41fc6",
+  "plan_sha256": "00d70f6acc96c99886012f850a6b773a3aa735beed00fbac3352cc90e51d0397",
+  "rust_e0_gates_passed": 6,
+  "schema_version": "e0-independent-reconciliation/0.1",
+  "status": "PASS",
+  "verdict": "PASS"
+}

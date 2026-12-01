@@ -1,0 +1,25 @@
+{
+  "captured_at": "2026-12-01T13:03:30+08:00",
+  "evidence_type": "automated.test-summary",
+  "facts": {
+    "cold_start_action_mapping": true,
+    "cross_arm_knowledge_consistency": true,
+    "failures": 0,
+    "future_isolation": true,
+    "gates_passed": 6,
+    "independent_reconciliation": true,
+    "prior_qualification_regression": true,
+    "suite_passed": true,
+    "tests": 6
+  },
+  "metadata": {
+    "contract_source_sha256": "07707d7af98b264c05a456d48e058de04d50963d6645585e34b9928acb0d830e",
+    "effect_interpretation": "FORBIDDEN_UNTIL_COMPOSITION_E0_CLOSES"
+  },
+  "observed_variables": {
+    "config_sha256": "206d5712adbd20a98a59d59af8e3b564f667243b9f4af13fc9d82836040aa69f",
+    "run_class": "DEVELOPMENT_ONLY"
+  },
+  "schema_version": "0.1",
+  "source": "AdaptiveVMPolicyLab Composition E0 qualification runner"
+}

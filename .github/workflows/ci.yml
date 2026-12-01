@@ -60,3 +60,22 @@ jobs:
           config/m0-composition-development.json
           artifacts/ci-composition-e0-independent-reconciliation.json
 
+      - name: Reconcile retained M0 World Matrix E0 bundles independently
+        shell: pwsh
+        run: |
+          $cases = @(
+            @{ Name = "t1b"; Config = "config/m0-world-t1b-repeated-loop.json" },
+            @{ Name = "t3"; Config = "config/m0-world-t3-ambiguity.json" },
+            @{ Name = "t4"; Config = "config/m0-world-t4-cold-goto.json" },
+            @{ Name = "t5"; Config = "config/m0-world-t5-phase-shift.json" }
+          )
+          foreach ($case in $cases) {
+            $root = "artifacts/development/world-matrix/attempt-001/$($case.Name)"
+            python tools/reconcile_e0_bundle.py `
+              "$root/veritrail-run-001" `
+              "$root/composition-e0/composition-e0-result.json" `
+              $case.Config `
+              "artifacts/ci-world-$($case.Name)-e0-independent-reconciliation.json"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
