@@ -51,3 +51,12 @@ jobs:
           config/m0-feedback-development.json
           artifacts/ci-feedback-e0-independent-reconciliation.json
 
+      - name: Reconcile retained Composition E0 bundle independently
+        shell: pwsh
+        run: >-
+          python tools/reconcile_e0_bundle.py
+          artifacts/development/composition-e0/veritrail-run-001
+          artifacts/development/composition-e0/attempt-001/composition-e0-result.json
+          config/m0-composition-development.json
+          artifacts/ci-composition-e0-independent-reconciliation.json
+
