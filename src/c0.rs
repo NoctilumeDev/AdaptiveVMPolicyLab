@@ -1,6 +1,6 @@
 use crate::c0_model::{
-    C0DatasetManifest, C0FoundationConfig, C0QueryResult, C0Request, C0_PAGE_DIGEST_SIZE,
-    C0_PAGE_SIZE, C0_ROUTING_SLOTS,
+    C0_PAGE_DIGEST_SIZE, C0_PAGE_SIZE, C0_ROUTING_SLOTS, C0DatasetManifest, C0FoundationConfig,
+    C0QueryResult, C0Request,
 };
 use crate::model::{PageId, sha256_hex};
 use sha2::{Digest, Sha256};
@@ -111,10 +111,7 @@ pub fn build_manifest(
     })
 }
 
-pub fn validate_every_page(
-    config: &C0FoundationConfig,
-    dataset: &C0Dataset,
-) -> Result<(), String> {
+pub fn validate_every_page(config: &C0FoundationConfig, dataset: &C0Dataset) -> Result<(), String> {
     if dataset.bytes.len() != dataset.page_count * C0_PAGE_SIZE {
         return Err("C0 dataset byte length is not page aligned".into());
     }
@@ -227,7 +224,9 @@ fn parse_page(
         slots.push((selector, child));
     }
     if !slots.windows(2).all(|pair| pair[0].0 < pair[1].0) {
-        return Err(format!("C0 page {page_id} selectors are not strictly sorted"));
+        return Err(format!(
+            "C0 page {page_id} selectors are not strictly sorted"
+        ));
     }
     let mut value_salt = [0u8; 32];
     value_salt.copy_from_slice(&bytes[SALT_START..SALT_END]);
@@ -269,10 +268,8 @@ mod tests {
     use super::*;
 
     fn config() -> C0FoundationConfig {
-        C0FoundationConfig::from_bytes(include_bytes!(
-            "../config/c0-foundation-development.json"
-        ))
-        .unwrap()
+        C0FoundationConfig::from_bytes(include_bytes!("../config/c0-foundation-development.json"))
+            .unwrap()
     }
 
     #[test]

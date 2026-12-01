@@ -65,10 +65,7 @@ impl C0FoundationConfig {
                 return Err("C0 fixture World identities and kinds must be unique".into());
             }
         }
-        let expected = BTreeSet::from([
-            C0WorldKind::StableLocality,
-            C0WorldKind::FrozenPhaseShift,
-        ]);
+        let expected = BTreeSet::from([C0WorldKind::StableLocality, C0WorldKind::FrozenPhaseShift]);
         if kinds != expected {
             return Err("C0 fixture Worlds must be STABLE_LOCALITY and FROZEN_PHASE_SHIFT".into());
         }
@@ -195,7 +192,9 @@ impl C0World {
                 if selectors[..8].iter().any(|selector| *selector != 0)
                     || selectors[8..].iter().any(|selector| *selector != 3) =>
             {
-                return Err("FROZEN_PHASE_SHIFT must switch from root selector zero to three".into());
+                return Err(
+                    "FROZEN_PHASE_SHIFT must switch from root selector zero to three".into(),
+                );
             }
             _ => {}
         }
@@ -221,7 +220,10 @@ impl C0Request {
 
     pub fn query_key(&self) -> Result<u64, String> {
         if self.query_key_hex.len() != 16
-            || !self.query_key_hex.bytes().all(|byte| byte.is_ascii_hexdigit())
+            || !self
+                .query_key_hex
+                .bytes()
+                .all(|byte| byte.is_ascii_hexdigit())
         {
             return Err("query_key_hex must contain exactly 16 hexadecimal characters".into());
         }
@@ -231,7 +233,11 @@ impl C0Request {
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq, Eq)]
-#[serde(deny_unknown_fields, tag = "event_type", rename_all = "SCREAMING_SNAKE_CASE")]
+#[serde(
+    deny_unknown_fields,
+    tag = "event_type",
+    rename_all = "SCREAMING_SNAKE_CASE"
+)]
 pub enum C0ObserverMessage {
     PageAccessObserved {
         run_id: String,
@@ -339,9 +345,7 @@ pub fn complete_tree_page_count(
     let mut total = 0usize;
     let mut level = 1usize;
     for _ in 0..=routing_levels {
-        total = total
-            .checked_add(level)
-            .ok_or("C0 page count overflow")?;
+        total = total.checked_add(level).ok_or("C0 page count overflow")?;
         level = level
             .checked_mul(branching_factor)
             .ok_or("C0 page count overflow")?;

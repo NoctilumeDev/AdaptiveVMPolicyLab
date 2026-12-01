@@ -1,7 +1,6 @@
 use crate::c0::{build_dataset, build_manifest, run_query, validate_every_page};
 use crate::c0_model::{
-    C0FoundationConfig, C0ObservationOutcome, C0ObserverMessage, C0ObserverTracker,
-    C0Transition,
+    C0FoundationConfig, C0ObservationOutcome, C0ObserverMessage, C0ObserverTracker, C0Transition,
 };
 use crate::c0_reference::run_reference_query;
 use crate::e0::{E0Report, GateResult, run_composition_e0_suite};
@@ -14,10 +13,7 @@ use serde_json::Value;
 
 type GateCheck = fn(&C0FoundationConfig, &str) -> Result<(), String>;
 
-pub fn run_c0_foundation_e0_suite(
-    config: &C0FoundationConfig,
-    config_sha256: &str,
-) -> E0Report {
+pub fn run_c0_foundation_e0_suite(config: &C0FoundationConfig, config_sha256: &str) -> E0Report {
     let checks: [(&str, GateCheck); 8] = [
         ("C0-E0-CONTRACT-IDENTITY", contract_identity),
         ("C0-E0-DETERMINISTIC-DATASET", deterministic_dataset),
