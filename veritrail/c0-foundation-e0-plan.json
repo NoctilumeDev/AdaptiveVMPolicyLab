@@ -1,11 +1,11 @@
 {
   "schema_version": "0.1",
   "plan_id": "adaptive-vm-policy-lab-c0-foundation-e0",
-  "version": 1,
+  "version": 2,
   "subject": {
     "id": "adaptive-vm-policy-lab-c0-foundation",
     "version": "0.1.0-development",
-    "source_ref": "2e191f45f1c40a74481499f098c2088d36eb5e86"
+    "source_ref": "f1fb3fc2a75af4e5df060aaf912f8b4f431c76cb"
   },
   "question": "Are the exact C0 platform-neutral dataset, query truth, request schedule, and prefix-only observer contracts deterministic and independently reconcilable?",
   "baseline": {
