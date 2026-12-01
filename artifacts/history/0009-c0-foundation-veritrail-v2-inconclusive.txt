@@ -1,0 +1,16 @@
+C0 foundation VeriTrail plan v2 result
+
+Source candidate: f1fb3fc2a75af4e5df060aaf912f8b4f431c76cb
+Config SHA-256: 52b43f089e7f04d89a92ad7fa7122584fa97f726c30d3ed9f476e642a7f8e067
+Dataset SHA-256: 2755fac96ea89add7ac9a364e0710d50f841c986f6da743441092a4df0a06480
+Run: c0-foundation-e0-run-001
+Execution status: COMPLETED
+Verdict: INCONCLUSIVE
+
+All eleven declared assertions passed, including all eight Rust gates. VeriTrail
+reported UNKNOWN_VARIABLE because `dataset_sha256` appeared in observed_variables
+but was not declared by sealed plan v2.
+
+The v2 sealed plan and complete immutable run remain retained. Plan v3 declares the
+already-observed deterministic dataset identity as CONTROLLED; no source, config,
+dataset, evidence, assertion, or experiment semantics change.

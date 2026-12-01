@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1",
   "plan_id": "adaptive-vm-policy-lab-c0-foundation-e0",
-  "version": 2,
+  "version": 3,
   "subject": {
     "id": "adaptive-vm-policy-lab-c0-foundation",
     "version": "0.1.0-development",
@@ -45,6 +45,12 @@
       "role": "CONTROLLED",
       "value": "52b43f089e7f04d89a92ad7fa7122584fa97f726c30d3ed9f476e642a7f8e067",
       "source": "C0 foundation config bytes"
+    },
+    {
+      "name": "dataset_sha256",
+      "role": "CONTROLLED",
+      "value": "2755fac96ea89add7ac9a364e0710d50f841c986f6da743441092a4df0a06480",
+      "source": "deterministic C0 foundation dataset bytes"
     }
   ],
   "required_evidence": ["automated.test-summary"],
