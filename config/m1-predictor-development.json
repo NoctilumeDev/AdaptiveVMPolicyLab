@@ -1,0 +1,27 @@
+{
+  "schema_version": "m1-predictor-development/0.1",
+  "run_class": "DEVELOPMENT_ONLY",
+  "contract_status": "DEVELOPMENT_CANDIDATE",
+  "contract_source_sha256": "10d66f231cfe186d5b2db18a11de2214da4a82ab04954fbb86b94dc8555a187a",
+  "harness_status": "REQUALIFICATION_REQUIRED",
+  "strategy_effect_claims_allowed": false,
+  "abstention_enabled": true,
+  "feedback_enabled": false,
+  "world": {
+    "world_id": "dev-m1-context-resolvable-ambiguity-v1",
+    "page_universe": [0, 1, 2],
+    "capacity": 1,
+    "initial_resident": [],
+    "initial_lru_oldest_to_newest": [],
+    "trace": [0, 1, 0, 2, 0, 1, 0, 2, 0, 1, 0, 2, 0, 1, 0, 2, 0, 1, 0, 2, 0, 1, 0, 2, 0, 1, 0, 2, 0, 1, 0, 2, 0, 1, 0, 2, 0, 1, 0, 2, 0, 1, 0, 2, 0, 1, 0, 2, 0],
+    "warmup_boundary": 25,
+    "evaluation_end": 49
+  },
+  "qualification": {
+    "min_row_support": 4,
+    "min_candidate_support": 3,
+    "min_empirical_frequency": 0.75,
+    "min_actionable_margin": 0.5
+  },
+  "arms": ["P0", "P1", "P2"]
+}
