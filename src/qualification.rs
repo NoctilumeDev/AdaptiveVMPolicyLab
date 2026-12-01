@@ -107,7 +107,7 @@ pub fn decide(arm: PolicyArm, result: Option<&QualificationResult>) -> PolicyAct
                 .actionable_first()
                 .expect("KNOWN requires an actionable candidate"),
         },
-        QualificationState::Unknown if arm == PolicyArm::F1 => PolicyAction::NoOp {
+        QualificationState::Unknown if arm.abstention_enabled() => PolicyAction::NoOp {
             reason: ActionReason::Abstain,
         },
         QualificationState::Unknown => PolicyAction::Prefetch {

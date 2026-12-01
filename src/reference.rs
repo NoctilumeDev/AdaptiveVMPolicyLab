@@ -45,6 +45,13 @@ pub fn run_reference(
             known_decisions: 0,
             unknown_decisions: 0,
             no_candidate_decisions: 0,
+            feedback_updates: 0,
+            feedback_skipped_max_generation: 0,
+            final_grid: GridSnapshot {
+                counts: BTreeMap::new(),
+                row_supports: BTreeMap::new(),
+            },
+            final_generation: 0,
             final_resident_lru_oldest_to_newest: Vec::new(),
         },
     };
@@ -74,11 +81,11 @@ pub fn run_reference(
             let prefetch_target = match decision.state {
                 QualificationState::NoCandidate => None,
                 QualificationState::Known => decision.first,
-                QualificationState::Unknown if arm == PolicyArm::F0 => decision.first,
-                QualificationState::Unknown => {
+                QualificationState::Unknown if arm.abstention_enabled() => {
                     state.output.prefetch_abstentions += 1;
                     None
                 }
+                QualificationState::Unknown => decision.first,
             };
             if let Some(page) = prefetch_target {
                 if state.lru.contains(&page) {
@@ -92,7 +99,25 @@ pub fn run_reference(
         }
         let next = config.world.trace[current_index + 1];
         state.access(next, true);
+        if arm.feedback_enabled() {
+            if state.output.feedback_updates < config.feedback.maximum_generation {
+                *state.counts.entry((current, next)).or_default() += 1;
+                *state.supports.entry(current).or_default() += 1;
+                state.output.feedback_updates += 1;
+            } else {
+                state.output.feedback_skipped_max_generation += 1;
+            }
+        }
     }
+    state.output.final_generation = state.output.feedback_updates;
+    state.output.final_grid = GridSnapshot {
+        counts: state
+            .counts
+            .iter()
+            .map(|((from, to), count)| (format!("{from}->{to}"), *count))
+            .collect(),
+        row_supports: state.supports.clone(),
+    };
     state.output.final_resident_lru_oldest_to_newest = state.lru;
     Ok(state.output)
 }

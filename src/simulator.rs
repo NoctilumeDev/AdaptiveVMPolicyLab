@@ -310,6 +310,7 @@ pub fn run_simulation(
     let run_id = format!("{}-{}", config.world.world_id, arm.label());
     let mut state = prepare_warmup(config, &run_id)?;
     let warmup_grid = state.grid.snapshot();
+    let mut generation = 0_u64;
     let first_decision_index = config.world.warmup_boundary - 1;
 
     for current_index in first_decision_index..(config.world.evaluation_end - 1) {
@@ -379,12 +380,30 @@ pub fn run_simulation(
             &mut state.ledger,
             &mut state.metrics,
         )?;
+        let knowledge_updated =
+            arm.feedback_enabled() && generation < config.feedback.maximum_generation;
         state.ledger.push(Event::ObservationRecorded {
             step: current_index + 1,
             from: current_page,
             to: next_page,
-            knowledge_updated: false,
+            knowledge_updated,
         });
+        if knowledge_updated {
+            state.grid.observe(current_page, next_page);
+            generation += 1;
+            state.metrics.feedback_updates += 1;
+            state.ledger.push(Event::KnowledgeGenerationCreated {
+                step: current_index + 1,
+                generation,
+                training_prefix_end: current_index + 1,
+            });
+        } else if arm.feedback_enabled() {
+            state.metrics.feedback_skipped_max_generation += 1;
+            state.ledger.push(Event::FeedbackSkippedMaxGeneration {
+                step: current_index + 1,
+                generation,
+            });
+        }
     }
 
     state.memory.close_open_prefetches(
@@ -393,15 +412,18 @@ pub fn run_simulation(
         &mut state.metrics,
     );
     validate_ledger(&state.ledger.events, &run_id)?;
+    let final_grid = state.grid.snapshot();
 
     Ok(SimulationResult {
-        schema_version: "simulation-result/0.1".into(),
+        schema_version: "simulation-result/0.2".into(),
         run_id,
         arm,
         world_id: config.world.world_id.clone(),
         config_sha256: config_sha256.into(),
         metrics: state.metrics,
         warmup_grid,
+        final_grid,
+        final_generation: generation,
         final_resident_lru_oldest_to_newest: state.memory.lru(),
         ledger: state.ledger.events,
     })
