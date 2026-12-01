@@ -1,0 +1,21 @@
+C0-D Windows pinned toolchain first gate setup failure
+
+Gate setup:
+- `cargo +1.100.1 fmt --check`
+- Windows development checkout
+- `CARGO_HOME=D:\Rust\cargo`
+- `RUSTUP_HOME=D:\Rust\rustup`
+
+Observed result:
+- Rustup began synchronizing six components but produced no completed toolchain after the bounded first wait.
+- Inspection showed a partial `1.100.1-x86_64-pc-windows-msvc` directory containing Cargo, Clippy, and Rustfmt binaries but no `rustc.exe`.
+- The first command was interrupted before any repository gate ran.
+
+Classification:
+- PINNED_TOOLCHAIN_PARTIAL_INSTALLATION
+- This is an environment setup failure, not a format, Clippy, test, or experiment result.
+- The pinned Rust version and repository gates remain unchanged.
+
+Minimal correction:
+- Re-run `rustup toolchain install 1.100.1 --profile minimal --component clippy,rustfmt` with proxy settings scoped to that command only.
+- Preserve the D: installation roots and re-run the complete Windows gates after recovery.

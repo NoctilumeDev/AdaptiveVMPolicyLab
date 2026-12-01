@@ -1,0 +1,108 @@
+{
+  "schema_version": "c0d-linux-environment-preflight-report/0.1",
+  "run_class": "DEVELOPMENT_ONLY",
+  "environment_class": "WSL2_UBUNTU_24_04_EXT4",
+  "capability_certificate_allowed": false,
+  "captured_at": "2026-12-01T10:03:08Z",
+  "contract_source_sha256": "7f0de97a425071d440e39f060d2546be69d542a5a239202232cbb4d3125080ad",
+  "config_sha256": "2e38748bb1afb80cfbb1e0538c610364807939440fff7de8885ff716f88aad08",
+  "os_release": {
+    "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+    "HOME_URL": "https://www.ubuntu.com/",
+    "ID": "ubuntu",
+    "ID_LIKE": "debian",
+    "LOGO": "ubuntu-logo",
+    "NAME": "Ubuntu",
+    "PRETTY_NAME": "Ubuntu 24.04.5 LTS",
+    "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+    "SUPPORT_URL": "https://help.ubuntu.com/",
+    "UBUNTU_CODENAME": "noble",
+    "VERSION": "24.04.5 LTS (Noble Numbat)",
+    "VERSION_CODENAME": "noble",
+    "VERSION_ID": "24.04"
+  },
+  "kernel_release": "6.6.114.1-microsoft-standard-WSL2",
+  "page_size": 4096,
+  "rootfs_magic": 61267,
+  "cgroup2_magic": 1667723888,
+  "controllers": [
+    "cpuset",
+    "cpu",
+    "io",
+    "memory",
+    "hugetlb",
+    "pids",
+    "rdma"
+  ],
+  "current_cgroup": "/system.slice/c0d-wsl-preflight-attempt-002.service",
+  "effective_limits": {
+    "memory_high": "67108864",
+    "memory_max": "134217728",
+    "memory_swap_max": "0",
+    "cpu_max": "50000 100000",
+    "pids_max": "64"
+  },
+  "root_io_stat_nonempty": true,
+  "current_cgroup_io_weight_present": false,
+  "clock_monotonic_raw_ns": 8266128746,
+  "cache_probe": {
+    "file_bytes": 1048576,
+    "issue_offset": 524288,
+    "issue_bytes": 4096,
+    "resident_pages_after_dontneed": 0,
+    "resident_pages_after_issue": 1,
+    "target_resident_after_issue": true,
+    "readahead_returned_success": true,
+    "wait_until_target_resident_ns": 1151715
+  },
+  "gates": [
+    {
+      "gate_id": "C0D-PREFLIGHT-CONTRACT-IDENTITY",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0D-PREFLIGHT-PLATFORM-IDENTITY",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0D-PREFLIGHT-CGROUP-CONTROLLERS",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0D-PREFLIGHT-EFFECTIVE-LIMITS",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0D-PREFLIGHT-IO-BOUNDARY",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0D-PREFLIGHT-MONOTONIC-RAW",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0D-PREFLIGHT-FILE-CACHE-RESET",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0D-PREFLIGHT-READAHEAD-ISSUE",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0D-PREFLIGHT-READAHEAD-RESIDENCY",
+      "passed": true,
+      "detail": "PASS"
+    }
+  ],
+  "gates_passed": 9,
+  "gates_failed": 0,
+  "overall_pass": true
+}

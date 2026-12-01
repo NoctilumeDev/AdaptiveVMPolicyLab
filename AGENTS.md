@@ -45,6 +45,15 @@ The user authorizes autonomous, evidence-driven progress through M5. Stop and re
 - Future timing must distinguish observation opportunity from `readahead` issue lead. The next-demand timestamp is captured before first page touch, issue lead may be negative, and syscall return is not page readiness.
 - Windows, WSL2, VM, cloud, and bare-metal results are distinct environment coordinates and require separate qualification.
 
+## C0-D WSL preflight boundary
+
+- The qualified WSL slice establishes only that one Ubuntu 24.04 ext4 environment can apply frozen memory/CPU/task limits, prepare a file-specific cold cache, issue one-page `readahead`, and observe target residency independently.
+- The exact environment is qualified only at the source/config/plan coordinates published in `README.md`.
+- I/O authority is `ROOT_ACCOUNTING_ONLY`; do not claim child I/O enforcement or neighbor protection.
+- Attempts 001 and 002 are development setup runs. Attempt 003 is the formal preflight run.
+- Do not interpret preflight residency or syscall timing as query latency benefit.
+- A real Native/Adaptive Development comparison still requires a separate frozen workload size, open-loop arrival process, cache protocol, arm order, drain/timeout rule, resource budget, and interpretation contract.
+
 ## Read order
 
 Read `README.md` and the relevant config/contract pair under `config/` and `docs/` before changing experiment semantics.

@@ -1,0 +1,54 @@
+{
+  "schema_version": "c0d-wsl-host-environment/0.1",
+  "captured_at": "2026-12-01T10:07:29Z",
+  "environment_class": "WSL2_UBUNTU_24_04_EXT4",
+  "source_ref": "787a70601528cb16e5909fec360cbae4a5886511",
+  "config_sha256": "2e38748bb1afb80cfbb1e0538c610364807939440fff7de8885ff716f88aad08",
+  "host": {
+    "os_name": "Microsoft Windows 11 Home China",
+    "display_version": "25H2",
+    "build": "26200.9711",
+    "cpu": "Intel(R) Core(TM) i7-14650HX",
+    "logical_processors": 24,
+    "physical_memory_bytes": 16944848896
+  },
+  "wsl": {
+    "version": "2.7.3.0",
+    "kernel_package": "6.6.114.1-1",
+    "distribution": "AdaptiveVMPolicyLab-Ubuntu-24.04",
+    "distribution_release": "Ubuntu 24.04.5 LTS",
+    "vhd_path": "D:\\WSL\\AdaptiveVMPolicyLab-Ubuntu-24.04\\ext4.vhdx",
+    "vhd_observed_bytes": 4205838336,
+    "virtual_memory_kib_observed": 8011816,
+    "swap_kib_observed": 2097152,
+    "virtual_cpus_observed": 24,
+    "clocksource": "tsc",
+    "wslconfig_sha256": "9929b29d90f905ab060ffdbe4e44e97b937c95a0b301e10ad044c95794dc7720",
+    "wslconfig_has_global_memory_cap": false,
+    "wslconfig_has_global_cpu_cap": false,
+    "wslconfig_networking_mode": "mirrored",
+    "wslconfig_dns_tunneling": true,
+    "wslconfig_auto_proxy": true,
+    "wslconfig_firewall": true
+  },
+  "linux_packages": {
+    "dpkg_state_sha256": "075f5c637ab95ea96c95a68295102652f71d3c79d3f5827b6ef0710393a845d2",
+    "manual_packages_sha256": "55bb7698a730161cdc1a27aba7815f7c5424170a449809c354a34566c05cb217"
+  },
+  "tools": {
+    "rustc": "1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "1.100.1 (3acc79c0c 2026-11-05)",
+    "rustup": "1.29.3 (edbc831ce 2026-11-02)",
+    "cc": "Ubuntu 13.3.0-6ubuntu2~24.04.1",
+    "git": "2.43.0",
+    "strace": "6.8",
+    "fio": "3.36",
+    "sysstat": "12.6.1"
+  },
+  "authority_boundary": {
+    "io_control_mode": "ROOT_ACCOUNTING_ONLY",
+    "native_adaptive_comparison_executed": false,
+    "capability_certificate_allowed": false,
+    "neighbor_protection_claim_allowed": false
+  }
+}
