@@ -1,0 +1,8 @@
+M3 first strict Clippy gate failure
+
+command: cargo clippy --locked --all-targets -- -D warnings
+result: FAILED before experiment execution
+diagnostic: unused import `Metrics` in src/m3_model.rs
+
+Classification: ordinary implementation failure. The minimal correction removed only the unused
+import; no contract, config, algorithm, threshold, or expected result changed.
