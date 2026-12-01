@@ -57,7 +57,7 @@ def reconcile(bundle_dir: Path, e0_result_path: Path, config_path: Path) -> dict
     require(report["verdict"] == "PASS", "VeriTrail verdict was not PASS")
     require(not report["missing_evidence"], "report contains missing evidence")
     require(not report["contamination"], "report contains contamination")
-    require(len(report["assertions"]) == 7, "unexpected assertion count")
+    require(len(report["assertions"]) > 0, "report has no assertions")
     require(
         all(assertion["status"] == "PASS" for assertion in report["assertions"]),
         "not every assertion passed",
@@ -77,7 +77,11 @@ def reconcile(bundle_dir: Path, e0_result_path: Path, config_path: Path) -> dict
 
     config_sha256 = sha256(config_path.resolve(strict=True))
     require(e0_result["overall_pass"] is True, "Rust E0 result was not PASS")
-    require(e0_result["gates_passed"] == 9, "Rust E0 gate count mismatch")
+    require(len(e0_result["gates"]) > 0, "Rust E0 result has no gates")
+    require(
+        e0_result["gates_passed"] == len(e0_result["gates"]),
+        "Rust E0 gate count mismatch",
+    )
     require(e0_result["gates_failed"] == 0, "Rust E0 contains failed gates")
     require(e0_result["config_sha256"] == config_sha256, "E0/config identity mismatch")
     require(

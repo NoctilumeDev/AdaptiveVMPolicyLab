@@ -1,0 +1,51 @@
+{
+  "schema_version": "feedback-e0-qualification-report/0.1",
+  "run_class": "DEVELOPMENT_ONLY",
+  "contract_source_sha256": "07707d7af98b264c05a456d48e058de04d50963d6645585e34b9928acb0d830e",
+  "config_sha256": "c4a04673820871a769a992a5e88705503517f5403b7046b2043067caad0df7ed",
+  "overall_pass": true,
+  "gates_passed": 8,
+  "gates_failed": 0,
+  "gates": [
+    {
+      "gate_id": "E0F-BASELINE-REGRESSION",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "E0F-DETERMINISTIC-REPLAY",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "E0F-FUTURE-ISOLATION",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "E0F-REFERENCE-RECONCILIATION",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "E0F-F1-GRID-FROZEN",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "E0F-GENERATION-IDENTITY",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "E0F-MAX-GENERATION",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "E0F-DEMAND-OBSERVATIONS-ONLY",
+      "passed": true,
+      "detail": "PASS"
+    }
+  ]
+}
