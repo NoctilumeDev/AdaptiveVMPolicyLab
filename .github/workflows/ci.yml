@@ -123,3 +123,12 @@ jobs:
           config/m3-world-b1-burst-reversal.json
           artifacts/ci-m3-world-b1-e0-independent-reconciliation.json
 
+      - name: Reconcile retained C0 foundation independently
+        shell: pwsh
+        run: >-
+          python tools/reconcile_e0_bundle.py
+          artifacts/development/c0-foundation/veritrail-run-003
+          artifacts/development/c0-foundation/attempt-002/c0-foundation-e0-result.json
+          config/c0-foundation-development.json
+          artifacts/ci-c0-foundation-independent-reconciliation.json
+

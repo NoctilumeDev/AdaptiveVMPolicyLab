@@ -1,0 +1,51 @@
+{
+  "schema_version": "c0-foundation-e0-report/0.1",
+  "run_class": "DEVELOPMENT_ONLY",
+  "contract_source_sha256": "9d593e76e86f39f549235c97b9c89e3cb9023610c362c47c60ad0be2a01ca53a",
+  "config_sha256": "6ff4819bc2dbde75c5fe25f6f20d23264e32621cb6db3c7f7bd05d7f08115d0c",
+  "overall_pass": true,
+  "gates_passed": 8,
+  "gates_failed": 0,
+  "gates": [
+    {
+      "gate_id": "C0-E0-CONTRACT-IDENTITY",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0-E0-DETERMINISTIC-DATASET",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0-E0-PAGE-INTEGRITY",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0-E0-ORACLE-RECONCILIATION",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0-E0-FUTURE-ISOLATION",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0-E0-PER-QUERY-TRANSITIONS",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0-E0-SCHEDULE-ACCOUNTING",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0-E0-REFERENCE-AND-REGRESSION",
+      "passed": true,
+      "detail": "PASS"
+    }
+  ]
+}

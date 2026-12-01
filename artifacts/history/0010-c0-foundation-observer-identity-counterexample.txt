@@ -1,0 +1,25 @@
+C0 foundation observer identity counterexample
+
+Observed after the v3 foundation qualification and before branch publication.
+
+Counterexample:
+- STABLE_LOCALITY and FROZEN_PHASE_SHIFT both use numeric request IDs beginning at 1.
+- The observer message carried run_id, world_id, and query_id.
+- C0ObserverTracker keyed predecessor state only by numeric query_id.
+- A long-lived sidecar could therefore join accesses from different runs or Worlds into a false transition.
+
+Classification:
+- The previously retained v3 evidence remains an accurate result for its exact source/config.
+- It must not qualify the corrected source.
+- The affected boundary is observer identity and its E0 witness, not dataset layout, Oracle semantics, or Linux execution.
+
+Minimal correction:
+- Key predecessor state by the full (run_id, world_id, query_id) identity.
+- Remove completion state using the same full identity.
+- Add an E0 counterexample with equal numeric query IDs across distinct runs and Worlds.
+- Re-run exact-source qualification before promotion.
+
+Additional Oracle strengthening discovered in the same pre-publication audit:
+- Reconcile all 64 possible selector paths, not only the declared request schedule.
+
+No Linux performance or capability claim is made by this correction.

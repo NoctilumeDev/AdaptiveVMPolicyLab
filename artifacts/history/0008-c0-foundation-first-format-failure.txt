@@ -1,0 +1,16 @@
+C0 foundation first gate failure
+
+Source candidate: 2e191f45f1c40a74481499f098c2088d36eb5e86
+Plan commit: 1a3aefb
+Command: cargo fmt --check
+Exit code: 1
+
+rustfmt reported formatting-only diffs in:
+
+- src/c0.rs
+- src/c0_e0.rs
+- src/c0_model.rs
+
+No config, workload, observer, Oracle, or qualification semantics were executed
+or interpreted before this failure. The original candidate remains in Git history.
+The next attempt applies only `cargo fmt` and reacquires the full gate chain.

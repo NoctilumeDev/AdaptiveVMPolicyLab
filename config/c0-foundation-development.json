@@ -1,0 +1,74 @@
+{
+  "schema_version": "c0-foundation-development/0.1",
+  "run_class": "DEVELOPMENT_ONLY",
+  "contract_status": "FOUNDATION_DEVELOPMENT_CANDIDATE",
+  "contract_source_sha256": "9d593e76e86f39f549235c97b9c89e3cb9023610c362c47c60ad0be2a01ca53a",
+  "capability_certificate_allowed": false,
+  "environment_binding": "UNBOUND",
+  "platform_execution_status": "NOT_IMPLEMENTED",
+  "dataset": {
+    "page_size": 4096,
+    "branching_factor": 4,
+    "routing_levels": 3,
+    "page_count": 85,
+    "format_version": 1
+  },
+  "fixed_policy": {
+    "predictor": "FIRST_ORDER_TRANSITION",
+    "abstention": true,
+    "feedback_retention": "CUMULATIVE",
+    "future_action": "LINUX_READAHEAD_ONE_PAGE"
+  },
+  "observer": {
+    "mode": "APPLICATION_COOPERATIVE_PREFIX_ONLY",
+    "transition_scope": "PER_QUERY_SHARED_GRID",
+    "delivery": "NONBLOCKING_DROP_ON_FAILURE",
+    "gap_rule": "BREAK_PREDECESSOR_ON_NONCONTIGUOUS_ORDINAL"
+  },
+  "worlds": [
+    {
+      "world_id": "C0-STABLE-LOCALITY-FIXTURE-V1",
+      "world_kind": "STABLE_LOCALITY",
+      "requests": [
+        {"request_id": 1, "planned_offset_us": 0, "query_key_hex": "0000000000000001"},
+        {"request_id": 2, "planned_offset_us": 1000, "query_key_hex": "1000000000000002"},
+        {"request_id": 3, "planned_offset_us": 2000, "query_key_hex": "2000000000000003"},
+        {"request_id": 4, "planned_offset_us": 3000, "query_key_hex": "3000000000000004"},
+        {"request_id": 5, "planned_offset_us": 4000, "query_key_hex": "0100000000000005"},
+        {"request_id": 6, "planned_offset_us": 5000, "query_key_hex": "1100000000000006"},
+        {"request_id": 7, "planned_offset_us": 6000, "query_key_hex": "2100000000000007"},
+        {"request_id": 8, "planned_offset_us": 7000, "query_key_hex": "3100000000000008"},
+        {"request_id": 9, "planned_offset_us": 8000, "query_key_hex": "0200000000000009"},
+        {"request_id": 10, "planned_offset_us": 9000, "query_key_hex": "120000000000000a"},
+        {"request_id": 11, "planned_offset_us": 10000, "query_key_hex": "220000000000000b"},
+        {"request_id": 12, "planned_offset_us": 11000, "query_key_hex": "320000000000000c"},
+        {"request_id": 13, "planned_offset_us": 12000, "query_key_hex": "030000000000000d"},
+        {"request_id": 14, "planned_offset_us": 13000, "query_key_hex": "130000000000000e"},
+        {"request_id": 15, "planned_offset_us": 14000, "query_key_hex": "230000000000000f"},
+        {"request_id": 16, "planned_offset_us": 15000, "query_key_hex": "3300000000000010"}
+      ]
+    },
+    {
+      "world_id": "C0-FROZEN-PHASE-SHIFT-FIXTURE-V1",
+      "world_kind": "FROZEN_PHASE_SHIFT",
+      "requests": [
+        {"request_id": 1, "planned_offset_us": 0, "query_key_hex": "0000000000000101"},
+        {"request_id": 2, "planned_offset_us": 1000, "query_key_hex": "1000000000000102"},
+        {"request_id": 3, "planned_offset_us": 2000, "query_key_hex": "2000000000000103"},
+        {"request_id": 4, "planned_offset_us": 3000, "query_key_hex": "3000000000000104"},
+        {"request_id": 5, "planned_offset_us": 4000, "query_key_hex": "0100000000000105"},
+        {"request_id": 6, "planned_offset_us": 5000, "query_key_hex": "1100000000000106"},
+        {"request_id": 7, "planned_offset_us": 6000, "query_key_hex": "2100000000000107"},
+        {"request_id": 8, "planned_offset_us": 7000, "query_key_hex": "3100000000000108"},
+        {"request_id": 9, "planned_offset_us": 8000, "query_key_hex": "c000000000000109"},
+        {"request_id": 10, "planned_offset_us": 9000, "query_key_hex": "d00000000000010a"},
+        {"request_id": 11, "planned_offset_us": 10000, "query_key_hex": "e00000000000010b"},
+        {"request_id": 12, "planned_offset_us": 11000, "query_key_hex": "f00000000000010c"},
+        {"request_id": 13, "planned_offset_us": 12000, "query_key_hex": "c10000000000010d"},
+        {"request_id": 14, "planned_offset_us": 13000, "query_key_hex": "d10000000000010e"},
+        {"request_id": 15, "planned_offset_us": 14000, "query_key_hex": "e10000000000010f"},
+        {"request_id": 16, "planned_offset_us": 15000, "query_key_hex": "f100000000000110"}
+      ]
+    }
+  ]
+}

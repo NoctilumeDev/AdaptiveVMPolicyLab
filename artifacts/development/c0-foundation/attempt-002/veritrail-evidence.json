@@ -1,0 +1,32 @@
+{
+  "captured_at": "2026-12-01T08:49:25Z",
+  "evidence_type": "automated.test-summary",
+  "facts": {
+    "contract_identity": true,
+    "deterministic_dataset": true,
+    "failures": 0,
+    "future_isolation": true,
+    "gates_passed": 8,
+    "oracle_reconciliation": true,
+    "page_integrity": true,
+    "per_query_transitions": true,
+    "reference_and_regression": true,
+    "schedule_accounting": true,
+    "suite_passed": true,
+    "tests": 8
+  },
+  "metadata": {
+    "capability_certificate_allowed": false,
+    "contract_source_sha256": "9d593e76e86f39f549235c97b9c89e3cb9023610c362c47c60ad0be2a01ca53a",
+    "effect_interpretation": "FORBIDDEN_FOUNDATION_ONLY"
+  },
+  "observed_variables": {
+    "config_sha256": "6ff4819bc2dbde75c5fe25f6f20d23264e32621cb6db3c7f7bd05d7f08115d0c",
+    "dataset_sha256": "2755fac96ea89add7ac9a364e0710d50f841c986f6da743441092a4df0a06480",
+    "environment_binding": "UNBOUND",
+    "platform_execution_status": "NOT_IMPLEMENTED",
+    "run_class": "DEVELOPMENT_ONLY"
+  },
+  "schema_version": "0.1",
+  "source": "AdaptiveVMPolicyLab C0 foundation qualification runner"
+}
