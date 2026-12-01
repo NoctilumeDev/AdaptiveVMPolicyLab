@@ -24,6 +24,7 @@ Current state:
 - M1 counterexample Worlds: qualified only for source `3b93c4dafa607ea96452cc24ae45c04863a4bdd6`, each exact S1/S2 config, and the version 2 sealed plans; version 1 is retained as `INCONCLUSIVE` because `run_class` was undeclared
 - M3 Feedback path: `HARNESS_QUALIFIED` only for source `9de4462ed850de4c86568ce2aa11b6a451c148df`, config `b48230a7652ef99ef93d7a03386dd2b66a8f48583003795c3074379583833a52`, and the retained M3 E0 gates
 - Development M3: attempt-001 completed; interpretation remains `DEVELOPMENT_OBSERVATION_ONLY`; M2 is deferred rather than treated as a prerequisite KPI
+- M3 B1 counterexample: qualified only for source `4eca0dc13fd6e53379ed16bb764e723b4265db2c`, config `635185aaad228fd3790520dfd0d37c414c5fd98ff5e34ec8d6bb461555e38723`, and the version 2 sealed plan; attempt-001 is retained with an inaccurate report-boundary label, while attempt-002 is VeriTrail `COMPLETED / PASS` plus independent reconciliation
 - confirmation or universal strategy effect claims: forbidden
 
 The M0 composition slice implements P0 and F0-F3. M1 adds one isolated P1-versus-P2 capability witness. The repository does not provide a generic Predictor platform, model asynchronous I/O, select a system-level winner, or perform confirmation statistics.
@@ -115,6 +116,16 @@ M3 held P1, Abstention, Qualification, LRU, and execution fixed while changing o
 | ROW_WINDOW_4 | `37/40` | `35/5` | `42/7/42` | `35` | `33/2` |
 
 In this phase shift, the window shortened page 0's transition from the old direction to the new direction from fifteen UNKNOWN decisions to one. It reduced faults sharply but issued fourteen more prefetches than CUMULATIVE and still used two more physical reads than P0. This does not identify an optimal window or establish robustness to bursty/noisy traces.
+
+One frozen counterexample World then replaced the single phase shift with balanced three-access bursts that reverse repeatedly:
+
+| B1 arm | Top1 | KNOWN / UNKNOWN | Reads / Faults / Evictions | Prefetches | Useful / wasted |
+| --- | --- | --- | --- | --- | --- |
+| P0 | not applicable | not applicable | `48/48/48` | `0` | `0/0` |
+| CUMULATIVE | `36/48` | `24/24` | `48/24/48` | `24` | `24/0` |
+| ROW_WINDOW_4 | `30/48` | `38/10` | `62/24/62` | `38` | `24/14` |
+
+Both Feedback arms make the same 24 useful control prefetches and incur the same 24 Demand Faults. The short window additionally acts fourteen times on recent burst direction; every additional prefetch is evicted unused at a reversal, adding fourteen reads and evictions. Thus the phase-shift advantage is not monotonic: faster forgetting helps sustained drift but harms this burst-reversal World. This is a retained development counterexample, not a general claim that cumulative retention is better.
 
 ## Method
 

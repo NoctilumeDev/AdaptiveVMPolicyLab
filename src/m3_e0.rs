@@ -211,4 +211,13 @@ mod tests {
         assert!(report.overall_pass, "{:#?}", report.gates);
         assert_eq!(report.gates_passed, 8);
     }
+
+    #[test]
+    fn m3_burst_counterexample_e0_suite_passes() {
+        let bytes = include_bytes!("../config/m3-world-b1-burst-reversal.json");
+        let config = M3Config::from_bytes(bytes).unwrap();
+        let report = run_m3_e0_suite(&config, &sha256_hex(bytes));
+        assert!(report.overall_pass, "{:#?}", report.gates);
+        assert_eq!(report.gates_passed, 8);
+    }
 }

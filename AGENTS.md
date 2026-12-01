@@ -33,6 +33,7 @@ The user authorizes autonomous, evidence-driven progress through M5. Stop and re
 - M3 keeps P1, Abstention, Qualification, LRU, and atomic execution fixed; only Feedback retention changes.
 - CUMULATIVE inherits the qualified M0 path. ROW_WINDOW_4 retains the last four observations per current-page row.
 - Window size four is a frozen development stress bound tied to `MIN_ROW_SUPPORT`, not a tuned optimum.
+- B1 is the single bounded M3 counterexample World: a balanced warmup followed by repeated three-access burst reversals. Do not extend the Trace after observing results.
 - M3 does not authorize adaptive window tuning, decay families, noisy-workload robustness claims, or production use.
 - The new window production and reference paths may share data contracts only.
 

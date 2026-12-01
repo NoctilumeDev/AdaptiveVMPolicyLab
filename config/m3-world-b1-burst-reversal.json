@@ -1,0 +1,37 @@
+{
+  "schema_version": "m3-feedback-retention-development/0.1",
+  "run_class": "DEVELOPMENT_ONLY",
+  "contract_status": "DEVELOPMENT_CANDIDATE",
+  "contract_source_sha256": "de7abaecaf5caa3056503f2bec5e75add664c5ff04f02561c69d1ad7f14da58d",
+  "harness_status": "REQUALIFICATION_REQUIRED",
+  "strategy_effect_claims_allowed": false,
+  "window_size": 4,
+  "maximum_generation": 48,
+  "world": {
+    "world_id": "dev-m3-b1-burst-reversal-v1",
+    "page_universe": [0, 1, 2],
+    "capacity": 1,
+    "initial_resident": [],
+    "initial_lru_oldest_to_newest": [],
+    "trace": [
+      0,
+      1, 0, 1, 0, 2, 0, 2, 0,
+      1, 0, 1, 0, 2, 0, 2, 0,
+      1, 0, 1, 0, 2, 0, 2, 0,
+      1, 0, 1, 0, 2, 0, 2, 0,
+      1, 0, 1, 0, 1, 0, 2, 0, 2, 0, 2, 0,
+      1, 0, 1, 0, 1, 0, 2, 0, 2, 0, 2, 0,
+      1, 0, 1, 0, 1, 0, 2, 0, 2, 0, 2, 0,
+      1, 0, 1, 0, 1, 0, 2, 0, 2, 0, 2, 0
+    ],
+    "warmup_boundary": 33,
+    "evaluation_end": 81
+  },
+  "qualification": {
+    "min_row_support": 4,
+    "min_candidate_support": 3,
+    "min_empirical_frequency": 0.75,
+    "min_actionable_margin": 0.5
+  },
+  "arms": ["P0", "CUMULATIVE", "ROW_WINDOW_4"]
+}

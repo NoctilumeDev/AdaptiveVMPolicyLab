@@ -114,3 +114,12 @@ jobs:
           config/m3-feedback-retention-development.json
           artifacts/ci-m3-e0-independent-reconciliation.json
 
+      - name: Reconcile retained M3 counterexample World independently
+        shell: pwsh
+        run: >-
+          python tools/reconcile_e0_bundle.py
+          artifacts/development/m3-worlds/attempt-002/b1/veritrail-run-001
+          artifacts/development/m3-worlds/attempt-002/b1/e0/m3-e0-result.json
+          config/m3-world-b1-burst-reversal.json
+          artifacts/ci-m3-world-b1-e0-independent-reconciliation.json
+
