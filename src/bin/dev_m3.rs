@@ -89,7 +89,7 @@ fn run() -> Result<(), String> {
             "ROW_WINDOW_4": results[2].metrics
         },
         "controlled_comparison": "CUMULATIVE versus ROW_WINDOW_4 changes only per-row Feedback retention.",
-        "boundary": "One deterministic phase-shift World; no optimal-window, noise-robustness, or confirmation verdict."
+        "boundary": "One deterministic World; no optimal-window, noise-robustness, or confirmation verdict."
     });
     write_json(&output_dir.join("development-m3-result.json"), &report)?;
     println!("Development M3 artifacts: {}", output_dir.display());
