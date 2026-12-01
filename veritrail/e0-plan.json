@@ -1,11 +1,11 @@
 {
   "schema_version": "0.1",
   "plan_id": "adaptive-vm-policy-lab-m0-e0",
-  "version": 1,
+  "version": 2,
   "subject": {
     "id": "adaptive-vm-policy-lab-m0-harness",
     "version": "0.1.0-development",
-    "source_ref": "c9c596e0de27736fc8e65cd484c7b50a414da5dd"
+    "source_ref": "27f1b2d33dbb0ddca8b1f17b10b72da5d19ba8cb"
   },
   "question": "Does the exact M0 development harness satisfy its declared E0 qualification gates?",
   "baseline": {
@@ -21,7 +21,7 @@
     {
       "name": "qualification_candidate",
       "role": "PRIMARY",
-      "value": "m0-harness-0.1",
+      "value": "m0-harness-0.1-attempt-002",
       "source": "sealed E0 plan"
     },
     {

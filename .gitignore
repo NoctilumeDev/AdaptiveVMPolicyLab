@@ -1,5 +1,7 @@
 /target/
 /.venv/
 /.veritrail/
+__pycache__/
+*.pyc
 *.tmp
 

@@ -2,7 +2,7 @@
 
 ## Current state
 
-This repository is in `M0 DEVELOPMENT`. The source contract is a design candidate, the harness is not qualified until the retained E0 evidence closes, and strategy-effect claims are forbidden until then.
+This repository is in `M0 DEVELOPMENT`. The source contract remains a design candidate. The harness is qualified only for the exact source/config/E0 coordinates published in `README.md`; this does not authorize confirmation or universal strategy-effect claims.
 
 The user authorizes autonomous, evidence-driven progress through M5. Stop and return to the user only when a concrete counterexample breaks the research question or a core invariant, when the next step requires an ungranted risk/resource boundary, or when system-level value trade-offs cannot be mechanically decided. Ordinary implementation failures and negative experimental results are retained and handled inside the loop.
 
