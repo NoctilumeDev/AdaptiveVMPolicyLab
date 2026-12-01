@@ -1,4 +1,5 @@
 use adaptive_vm_policy_lab::c0d_preflight::{C0dPreflightConfig, run_c0d_preflight};
+use serde_json::json;
 use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -32,6 +33,40 @@ fn run() -> Result<(), String> {
     let config = C0dPreflightConfig::from_bytes(&config_bytes)?;
     let report = run_c0d_preflight(&config, &config_bytes, &output_dir, captured_at)?;
     write_json(&output_dir.join("c0d-linux-preflight-report.json"), &report)?;
+    let evidence = json!({
+        "schema_version": "0.1",
+        "evidence_type": "automated.test-summary",
+        "source": "AdaptiveVMPolicyLab C0-D Linux environment preflight runner",
+        "captured_at": captured_at,
+        "facts": {
+            "suite_passed": report.overall_pass,
+            "failures": report.gates_failed,
+            "gates_passed": report.gates_passed,
+            "contract_identity": gate_passed(&report, "C0D-PREFLIGHT-CONTRACT-IDENTITY"),
+            "platform_identity": gate_passed(&report, "C0D-PREFLIGHT-PLATFORM-IDENTITY"),
+            "cgroup_controllers": gate_passed(&report, "C0D-PREFLIGHT-CGROUP-CONTROLLERS"),
+            "effective_limits": gate_passed(&report, "C0D-PREFLIGHT-EFFECTIVE-LIMITS"),
+            "io_boundary": gate_passed(&report, "C0D-PREFLIGHT-IO-BOUNDARY"),
+            "monotonic_raw": gate_passed(&report, "C0D-PREFLIGHT-MONOTONIC-RAW"),
+            "file_cache_reset": gate_passed(&report, "C0D-PREFLIGHT-FILE-CACHE-RESET"),
+            "readahead_issue": gate_passed(&report, "C0D-PREFLIGHT-READAHEAD-ISSUE"),
+            "readahead_residency": gate_passed(&report, "C0D-PREFLIGHT-READAHEAD-RESIDENCY")
+        },
+        "observed_variables": {
+            "run_class": report.run_class,
+            "environment_class": report.environment_class,
+            "config_sha256": report.config_sha256,
+            "contract_source_sha256": report.contract_source_sha256,
+            "kernel_release": report.kernel_release,
+            "page_size": report.page_size,
+            "io_control_mode": config.expected.io_control_mode
+        },
+        "metadata": {
+            "capability_certificate_allowed": false,
+            "effect_interpretation": "FORBIDDEN_ENVIRONMENT_PREFLIGHT_ONLY"
+        }
+    });
+    write_json(&output_dir.join("veritrail-evidence.json"), &evidence)?;
     if !report.overall_pass {
         return Err(format!(
             "{} C0-D preflight gate(s) failed; artifacts retained at {}",
@@ -45,6 +80,16 @@ fn run() -> Result<(), String> {
         output_dir.display()
     );
     Ok(())
+}
+
+fn gate_passed(
+    report: &adaptive_vm_policy_lab::c0d_preflight::C0dPreflightReport,
+    id: &str,
+) -> bool {
+    report
+        .gates
+        .iter()
+        .any(|gate| gate.gate_id == id && gate.passed)
 }
 
 fn is_narrow_rfc3339(value: &str) -> bool {
