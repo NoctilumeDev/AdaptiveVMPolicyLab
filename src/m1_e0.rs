@@ -108,8 +108,22 @@ fn reference_reconciliation(config: &M1Config, digest: &str) -> Result<(), Strin
 }
 
 fn representation_witness(config: &M1Config, _: &str) -> Result<(), String> {
-    let first = initial_qualification(config, M1Arm::P1)?.ok_or("P1 missing qualification")?;
-    let second = initial_qualification(config, M1Arm::P2)?.ok_or("P2 missing qualification")?;
+    // Qualify the fixed representation property in its own micro-world. A candidate World may
+    // legitimately start with both Predictors KNOWN (S1) or with stale evidence (S2).
+    let mut witness = config.clone();
+    witness.world.world_id = "m1-e0-context-representation-witness".into();
+    witness.world.page_universe = vec![0, 1, 2];
+    witness.world.capacity = 1;
+    witness.world.initial_resident.clear();
+    witness.world.initial_lru_oldest_to_newest.clear();
+    witness.world.trace = vec![
+        0, 1, 0, 2, 0, 1, 0, 2, 0, 1, 0, 2, 0, 1, 0, 2, 0, 1, 0, 2, 0, 1, 0, 2, 0, 1,
+    ];
+    witness.world.warmup_boundary = 25;
+    witness.world.evaluation_end = 26;
+    witness.validate()?;
+    let first = initial_qualification(&witness, M1Arm::P1)?.ok_or("P1 missing qualification")?;
+    let second = initial_qualification(&witness, M1Arm::P2)?.ok_or("P2 missing qualification")?;
     if first.state != QualificationState::Unknown
         || first.global_margin != Some(0.0)
         || second.state != QualificationState::Known
@@ -160,5 +174,18 @@ mod tests {
         let report = run_m1_e0_suite(&config, &sha256_hex(bytes));
         assert!(report.overall_pass, "{:#?}", report.gates);
         assert_eq!(report.gates_passed, 7);
+    }
+
+    #[test]
+    fn m1_e0_suite_qualifies_counterexample_worlds() {
+        for bytes in [
+            include_bytes!("../config/m1-world-s1-first-order-sufficient.json").as_slice(),
+            include_bytes!("../config/m1-world-s2-frozen-phase-shift.json").as_slice(),
+        ] {
+            let config = M1Config::from_bytes(bytes).unwrap();
+            let report = run_m1_e0_suite(&config, &sha256_hex(bytes));
+            assert!(report.overall_pass, "{:#?}", report.gates);
+            assert_eq!(report.gates_passed, 7);
+        }
     }
 }
