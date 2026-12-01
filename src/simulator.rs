@@ -24,7 +24,7 @@ struct Residency {
 }
 
 #[derive(Clone, Debug)]
-struct LruMemory {
+pub(crate) struct LruMemory {
     capacity: usize,
     oldest_to_newest: VecDeque<PageId>,
     residencies: BTreeMap<PageId, Residency>,
@@ -32,7 +32,7 @@ struct LruMemory {
 }
 
 impl LruMemory {
-    fn new(
+    pub(crate) fn new(
         capacity: usize,
         initial_resident: &[PageId],
         initial_lru: &[PageId],
@@ -60,11 +60,11 @@ impl LruMemory {
         Ok(memory)
     }
 
-    fn resident_pages(&self) -> BTreeSet<PageId> {
+    pub(crate) fn resident_pages(&self) -> BTreeSet<PageId> {
         self.residencies.keys().copied().collect()
     }
 
-    fn lru(&self) -> Vec<PageId> {
+    pub(crate) fn lru(&self) -> Vec<PageId> {
         self.oldest_to_newest.iter().copied().collect()
     }
 
@@ -153,7 +153,7 @@ impl LruMemory {
         Ok(residency_id)
     }
 
-    fn demand(
+    pub(crate) fn demand(
         &mut self,
         page: PageId,
         step: usize,
@@ -222,7 +222,7 @@ impl LruMemory {
         self.validate()
     }
 
-    fn prefetch(
+    pub(crate) fn prefetch(
         &mut self,
         page: PageId,
         step: usize,
@@ -240,7 +240,12 @@ impl LruMemory {
         Ok(())
     }
 
-    fn close_open_prefetches(&self, step: usize, ledger: &mut Ledger, metrics: &mut Metrics) {
+    pub(crate) fn close_open_prefetches(
+        &self,
+        step: usize,
+        ledger: &mut Ledger,
+        metrics: &mut Metrics,
+    ) {
         for (page, residency) in &self.residencies {
             if residency.source == LoadCause::Prefetch && !residency.used_by_demand {
                 ledger.push(Event::PrefetchLifecycleClosed {
@@ -256,25 +261,29 @@ impl LruMemory {
 }
 
 #[derive(Clone, Debug)]
-struct Ledger {
+pub(crate) struct Ledger {
     run_id: String,
     events: Vec<LedgerEvent>,
 }
 
 impl Ledger {
-    fn new(run_id: String) -> Self {
+    pub(crate) fn new(run_id: String) -> Self {
         Self {
             run_id,
             events: Vec::new(),
         }
     }
 
-    fn push(&mut self, event: Event) {
+    pub(crate) fn push(&mut self, event: Event) {
         self.events.push(LedgerEvent {
             sequence: self.events.len() as u64,
             run_id: self.run_id.clone(),
             event,
         });
+    }
+
+    pub(crate) fn into_events(self) -> Vec<LedgerEvent> {
+        self.events
     }
 }
 

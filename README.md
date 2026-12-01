@@ -19,9 +19,11 @@ Current state:
 - Development E3: attempt-001 completed; interpretation remains `DEVELOPMENT_OBSERVATION_ONLY`
 - World Matrix path: `HARNESS_QUALIFIED` only for source `cbff01a0c5d866c468de114e03c4c5af1ce011cf`, the four exact T1-B/T3/T4/T5 config hashes in their sealed plans, and each World's retained Composition E0 gates
 - Development World Matrix: attempt-001 completed; all four VeriTrail runs are `COMPLETED / PASS` and all four bundles passed independent reconciliation
+- M1 Predictor path: `HARNESS_QUALIFIED` only for source `1a7ce1b7d0f9b693b5eef4bbfbfdec6ed14336e8`, config `ac444d04e9ac58272970c8904ca5ea792105569fb26ce1d5fa982bc9b688c231`, and the retained M1 E0 gates
+- Development M1: attempt-001 completed; interpretation remains `DEVELOPMENT_OBSERVATION_ONLY`
 - confirmation or universal strategy effect claims: forbidden
 
-The M0 composition slice implements P0 and F0-F3. It does not compare predictor families, model asynchronous I/O, select a system-level winner, or perform confirmation statistics.
+The M0 composition slice implements P0 and F0-F3. M1 adds one isolated P1-versus-P2 capability witness. The repository does not provide a generic Predictor platform, model asynchronous I/O, select a system-level winner, or perform confirmation statistics.
 
 ## Local workflow
 
@@ -75,6 +77,18 @@ Attempt-001 then held Predictor, Qualification thresholds, Feedback rules, and e
 T1-B shows that forced action can be entirely useful even while evidence remains below the frozen qualification threshold. T3 shows that Abstention can remove ambiguous-row pollution while stable rows still qualify. T4 shows that Abstention does not protect against a stale action that remains `KNOWN`. In T5, F3's decisions from page 0 moved through three old-direction `KNOWN` decisions, fifteen `UNKNOWN` decisions, and two new-direction `KNOWN` decisions. The cumulative Grid adapts, but with measurable lag.
 
 These Worlds refute a universal ranking. They do not authorize threshold tuning, a pooled winner, a wall-clock claim, or Predictor replacement without a separately qualified comparison.
+
+## M1 development observation
+
+M1 opened a separate contract for one controlled Predictor comparison. In the context-resolvable sequence `0,1,0,2,...`, P1 used `current_page`; P2 used `(previous_demand_page,current_page)`. Abstention remained ON, Feedback remained OFF, and every other declared input stayed fixed.
+
+| Arm | Top1 | KNOWN / UNKNOWN | Reads / Faults / Evictions | Useful prefetches | Cells / context width |
+| --- | --- | --- | --- | --- | --- |
+| P0 | not applicable | not applicable | `24/24/24` | `0` | `0/0` |
+| P1 | `18/24` | `12/12` | `24/12/24` | `12` | `4/1` |
+| P2 | `24/24` | `24/0` | `24/0/24` | `24` | `4/2` |
+
+P2 resolved this declared first-order ambiguity and moved all 24 reads before demand. It did not reduce physical reads or evictions. Equal non-zero cell counts are a property of this small fixture, not a general state-cost result; P2 still uses a wider context key. No general P2 ranking or production value claim follows.
 
 ## Method
 

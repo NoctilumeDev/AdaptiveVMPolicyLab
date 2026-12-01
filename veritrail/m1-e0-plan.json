@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1",
+  "plan_id": "adaptive-vm-policy-lab-m1-predictor-e0",
+  "version": 1,
+  "subject": {
+    "id": "adaptive-vm-policy-lab-m1-predictor-harness",
+    "version": "0.1.0-development",
+    "source_ref": "1a7ce1b7d0f9b693b5eef4bbfbfdec6ed14336e8"
+  },
+  "question": "Does the exact M1 harness isolate and reconcile the P1 versus P2 context-key comparison?",
+  "baseline": {
+    "id": "m1-context-resolvable-ambiguity-v1",
+    "status": "VALID",
+    "fingerprint": "ac444d04e9ac58272970c8904ca5ea792105569fb26ce1d5fa982bc9b688c231",
+    "tolerances": {"gate_failures": 0}
+  },
+  "experiment_type": "SINGLE_VARIABLE",
+  "variables": [
+    {"name": "qualification_candidate", "role": "PRIMARY", "value": "m1-predictor-harness-0.1", "source": "sealed M1 E0 plan"},
+    {"name": "predictor_difference", "role": "CONTROLLED", "value": "P1_CURRENT_PAGE_VS_P2_PREVIOUS_CURRENT", "source": "M1 development contract 0.1"},
+    {"name": "run_class", "role": "CONTROLLED", "value": "DEVELOPMENT_ONLY", "source": "M1 config"},
+    {"name": "config_sha256", "role": "CONTROLLED", "value": "ac444d04e9ac58272970c8904ca5ea792105569fb26ce1d5fa982bc9b688c231", "source": "M1 config bytes"}
+  ],
+  "required_evidence": ["automated.test-summary"],
+  "assertions": [
+    {"id": "m1-suite-passed", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/suite_passed", "operator": "eq", "expected": true},
+    {"id": "m1-zero-failures", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/failures", "operator": "eq", "expected": 0},
+    {"id": "m1-seven-gates", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/gates_passed", "operator": "eq", "expected": 7},
+    {"id": "m1-m0-regression", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/m0_regression", "operator": "eq", "expected": true},
+    {"id": "m1-deterministic-replay", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/deterministic_replay", "operator": "eq", "expected": true},
+    {"id": "m1-future-isolation", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/future_isolation", "operator": "eq", "expected": true},
+    {"id": "m1-independent-reconciliation", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/independent_reconciliation", "operator": "eq", "expected": true},
+    {"id": "m1-representation-witness", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/representation_witness", "operator": "eq", "expected": true},
+    {"id": "m1-ledger-integrity", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/ledger_integrity", "operator": "eq", "expected": true},
+    {"id": "m1-reference-boundary", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/reference_import_boundary", "operator": "eq", "expected": true}
+  ],
+  "random_seed": 0,
+  "resource_budget": {"memory_soft_mb": 1024, "memory_hard_mb": 2048, "max_artifact_bytes": 5242880},
+  "load_model": {"total_requests": 1, "duration_seconds": 60},
+  "change_scope": {
+    "level": "L2_CONTRACT",
+    "owner": "AdaptiveVMPolicyLab",
+    "expected_blast_radius": "M1 P1-versus-P2 development witness and affected qualification only",
+    "consumers": ["M1 E0 runner", "Development M1 gate", "VeriTrail Core 0.13.0"]
+  },
+  "reproduction_steps": ["Check out source_ref.", "Run Rust gates.", "Run m1_e0_qualify against the exact config.", "Seal this plan and evaluate the generated evidence."],
+  "cleanup_steps": ["Do not overwrite retained M1 outputs.", "Preserve failed attempts."]
+}

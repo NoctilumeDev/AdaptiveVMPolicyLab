@@ -1,0 +1,10 @@
+M1 protected-merge publication, first observed push failure
+
+local branch: experiment/m1-second-order-witness
+local head: f999c3f
+command: git push --set-upstream origin experiment/m1-second-order-witness
+result: FAILED before any remote branch or pull request was created
+error: Failed to connect to github.com:443 after 21105 ms: Could not connect to server
+
+Classification: external transport failure. The local source, retained experiment artifacts,
+VeriTrail PASS bundle, and independent reconciliation remained unchanged.

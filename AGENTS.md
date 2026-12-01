@@ -2,7 +2,7 @@
 
 ## Current state
 
-This repository is in `M0 DEVELOPMENT`. The source contract remains a design candidate. The harness is qualified only for the exact source/config/E0 coordinates published in `README.md`; this does not authorize confirmation or universal strategy-effect claims.
+This repository has a qualified `M0 DEVELOPMENT` baseline and an isolated `M1 DEVELOPMENT` Predictor witness. Both contracts remain candidates. Each harness is qualified only for the exact source/config/E0 coordinates published in `README.md`; this does not authorize confirmation or universal strategy-effect claims.
 
 The user authorizes autonomous, evidence-driven progress through M5. Stop and return to the user only when a concrete counterexample breaks the research question or a core invariant, when the next step requires an ungranted risk/resource boundary, or when system-level value trade-offs cannot be mechanically decided. Ordinary implementation failures and negative experimental results are retained and handled inside the loop.
 
@@ -21,7 +21,14 @@ The user authorizes autonomous, evidence-driven progress through M5. Stop and re
 - Do not add E2/E3, confirmation statistics, asynchronous I/O, alternate predictors, RL, LLM, or a generic plugin framework without a new explicit decision.
 - Production and reference paths must not share simulator, grid, ranking, or qualification helpers.
 
+## M1 boundary
+
+- M1 changes only the Predictor context key: P1 `current_page` versus P2 `(previous_demand_page, current_page)`.
+- Abstention stays ON, Feedback stays OFF, and the World, LRU, thresholds, execution timing, and target remain fixed.
+- The P2 implementation is a dedicated comparison path, not authorization for a generic Predictor framework or additional Predictor families.
+- M1 production and reference paths may share data contracts only; they must not share Predictor, ranking, qualification, memory, or runner helpers.
+
 ## Read order
 
-Read `README.md`, `config/m0-development.json`, and `docs/m0-development-contract.md` before changing experiment semantics.
+Read `README.md` and the relevant config/contract pair under `config/` and `docs/` before changing experiment semantics.
 
