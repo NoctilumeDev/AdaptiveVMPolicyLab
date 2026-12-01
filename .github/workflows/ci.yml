@@ -105,3 +105,12 @@ jobs:
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
 
+      - name: Reconcile retained M3 E0 bundle independently
+        shell: pwsh
+        run: >-
+          python tools/reconcile_e0_bundle.py
+          artifacts/development/m3-e0/veritrail-run-001
+          artifacts/development/m3-e0/attempt-001/m3-e0-result.json
+          config/m3-feedback-retention-development.json
+          artifacts/ci-m3-e0-independent-reconciliation.json
+
