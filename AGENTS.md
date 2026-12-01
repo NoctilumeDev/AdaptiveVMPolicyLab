@@ -41,7 +41,7 @@ The user authorizes autonomous, evidence-driven progress through M5. Stop and re
 
 - The qualified C0 slice is platform-neutral foundation evidence only: deterministic 4096-byte index pages, explicit request schedules, an independent Oracle, and prefix-only observer messages.
 - It does not authorize claims about Linux execution, `mmap`, `readahead`, cgroup pressure, page-cache state, latency, throughput, net utility, a CapabilityCertificate, A0, or an AuthorityLease.
-- Observer predecessors are per query. Only consecutive ordinals form transitions; gaps, duplicates, reordering, and query completion break continuity.
+- Observer predecessors are keyed by the full `(run_id, world_id, query_id)` identity. Only consecutive ordinals form transitions; gaps, duplicates, reordering, and query completion break continuity.
 - Future timing must distinguish observation opportunity from `readahead` issue lead. The next-demand timestamp is captured before first page touch, issue lead may be negative, and syscall return is not page readiness.
 - Windows, WSL2, VM, cloud, and bare-metal results are distinct environment coordinates and require separate qualification.
 

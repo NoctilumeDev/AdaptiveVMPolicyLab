@@ -1,0 +1,365 @@
+{
+  "schema_version": "c0-foundation-dataset-manifest/0.1",
+  "dataset_sha256": "2755fac96ea89add7ac9a364e0710d50f841c986f6da743441092a4df0a06480",
+  "page_size": 4096,
+  "page_count": 85,
+  "byte_length": 348160,
+  "world_results": {
+    "C0-FROZEN-PHASE-SHIFT-FIXTURE-V1": [
+      {
+        "query_id": 1,
+        "query_key_hex": "0000000000000101",
+        "page_chain": [
+          0,
+          1,
+          5,
+          21
+        ],
+        "result_sha256": "bd3e66f551acf20ab9d60f849f56a08067026eef94a7e587e113d4aff9f9d374"
+      },
+      {
+        "query_id": 2,
+        "query_key_hex": "1000000000000102",
+        "page_chain": [
+          0,
+          1,
+          6,
+          25
+        ],
+        "result_sha256": "d459142be3efb433e315034a39dd336d028154fa0749b40d81511282c15a37eb"
+      },
+      {
+        "query_id": 3,
+        "query_key_hex": "2000000000000103",
+        "page_chain": [
+          0,
+          1,
+          7,
+          29
+        ],
+        "result_sha256": "6e4a4ab3992e64dc8e4723707315a4e3aa1c19eae0cc823b781913cbddca3988"
+      },
+      {
+        "query_id": 4,
+        "query_key_hex": "3000000000000104",
+        "page_chain": [
+          0,
+          1,
+          8,
+          33
+        ],
+        "result_sha256": "f91a77deb78f11769e4d8cdd4ee9eebc4a412d6f33361a59116f75378384909b"
+      },
+      {
+        "query_id": 5,
+        "query_key_hex": "0100000000000105",
+        "page_chain": [
+          0,
+          1,
+          5,
+          21
+        ],
+        "result_sha256": "fb4b3494fb33499beaba8a208a0e7ba68429f294e8e6a4404026969a71742091"
+      },
+      {
+        "query_id": 6,
+        "query_key_hex": "1100000000000106",
+        "page_chain": [
+          0,
+          1,
+          6,
+          25
+        ],
+        "result_sha256": "346df501438f6f31bc072d79ea83688961246f3e066e464b598a2f9714be3452"
+      },
+      {
+        "query_id": 7,
+        "query_key_hex": "2100000000000107",
+        "page_chain": [
+          0,
+          1,
+          7,
+          29
+        ],
+        "result_sha256": "83c583b1a486db6bddd281a98563e02096bff6bee09d39ee867fe5ce9ac76360"
+      },
+      {
+        "query_id": 8,
+        "query_key_hex": "3100000000000108",
+        "page_chain": [
+          0,
+          1,
+          8,
+          33
+        ],
+        "result_sha256": "468f213adcd3fa39eceb8526ebf61fbd3b3638a4405fc9826733f6523a8a46bd"
+      },
+      {
+        "query_id": 9,
+        "query_key_hex": "c000000000000109",
+        "page_chain": [
+          0,
+          4,
+          17,
+          69
+        ],
+        "result_sha256": "eddb5bd74fae702ad988331636117f6091281ffc412c7efebdbd4e60a1671d28"
+      },
+      {
+        "query_id": 10,
+        "query_key_hex": "d00000000000010a",
+        "page_chain": [
+          0,
+          4,
+          18,
+          73
+        ],
+        "result_sha256": "77cf43bfe7ccfe477998f65265a8e0a8b4b20a9e293e5941d457ec34ce654178"
+      },
+      {
+        "query_id": 11,
+        "query_key_hex": "e00000000000010b",
+        "page_chain": [
+          0,
+          4,
+          19,
+          77
+        ],
+        "result_sha256": "03b260c1eae97026e0e74e588e650456ad527422fadc72ec626832424916c84a"
+      },
+      {
+        "query_id": 12,
+        "query_key_hex": "f00000000000010c",
+        "page_chain": [
+          0,
+          4,
+          20,
+          81
+        ],
+        "result_sha256": "4317540ff7ece7759885a53db0c42e90a75e0487ef66201461aa731f08829674"
+      },
+      {
+        "query_id": 13,
+        "query_key_hex": "c10000000000010d",
+        "page_chain": [
+          0,
+          4,
+          17,
+          69
+        ],
+        "result_sha256": "ab26fb296cf9375e031fa5193368f27ec34b8229fc72a325e426be7187ac836c"
+      },
+      {
+        "query_id": 14,
+        "query_key_hex": "d10000000000010e",
+        "page_chain": [
+          0,
+          4,
+          18,
+          73
+        ],
+        "result_sha256": "1033d1280a79b26cd11dd252af85ef5e0d70729899ac02b13601acd42a9fb9a8"
+      },
+      {
+        "query_id": 15,
+        "query_key_hex": "e10000000000010f",
+        "page_chain": [
+          0,
+          4,
+          19,
+          77
+        ],
+        "result_sha256": "a7b5644517570c50473f2d8b46850f17e015b666876fee177cc07c320171a6a3"
+      },
+      {
+        "query_id": 16,
+        "query_key_hex": "f100000000000110",
+        "page_chain": [
+          0,
+          4,
+          20,
+          81
+        ],
+        "result_sha256": "7713dc80789e8395e18a1bbd5bfa33589628ac992bcaa5e138456bf70c175c74"
+      }
+    ],
+    "C0-STABLE-LOCALITY-FIXTURE-V1": [
+      {
+        "query_id": 1,
+        "query_key_hex": "0000000000000001",
+        "page_chain": [
+          0,
+          1,
+          5,
+          21
+        ],
+        "result_sha256": "1e78f0dc1185c903560e188e617ad64afac67e97fc92e950e406634b541f0059"
+      },
+      {
+        "query_id": 2,
+        "query_key_hex": "1000000000000002",
+        "page_chain": [
+          0,
+          1,
+          6,
+          25
+        ],
+        "result_sha256": "76d667d90aa4ad55f34c0018c6dd4562766fa6cb3608b319d9cd16665acc5557"
+      },
+      {
+        "query_id": 3,
+        "query_key_hex": "2000000000000003",
+        "page_chain": [
+          0,
+          1,
+          7,
+          29
+        ],
+        "result_sha256": "6d08e5e940da723120132a74c035d2476d1f25ac04dc334721b76bd5722ede6c"
+      },
+      {
+        "query_id": 4,
+        "query_key_hex": "3000000000000004",
+        "page_chain": [
+          0,
+          1,
+          8,
+          33
+        ],
+        "result_sha256": "0370224e62049bea7d5ee63e74023fcbc7fe8fa2eb9cdd8d2ff34e56f8f63757"
+      },
+      {
+        "query_id": 5,
+        "query_key_hex": "0100000000000005",
+        "page_chain": [
+          0,
+          1,
+          5,
+          21
+        ],
+        "result_sha256": "f6a22905a68367ae382bbd9794c4f5cf6bc804e934e1ecb573ef8a5fa75c320b"
+      },
+      {
+        "query_id": 6,
+        "query_key_hex": "1100000000000006",
+        "page_chain": [
+          0,
+          1,
+          6,
+          25
+        ],
+        "result_sha256": "05fe59cb932e2bf3294c58ba192fb904ad13b5dbcb16e137fe4cdb963d81534c"
+      },
+      {
+        "query_id": 7,
+        "query_key_hex": "2100000000000007",
+        "page_chain": [
+          0,
+          1,
+          7,
+          29
+        ],
+        "result_sha256": "c52fa1e113cd41816d86ef04049079a29c292730a7f498b3670fcf4829953900"
+      },
+      {
+        "query_id": 8,
+        "query_key_hex": "3100000000000008",
+        "page_chain": [
+          0,
+          1,
+          8,
+          33
+        ],
+        "result_sha256": "c467befaee0effec5612dc7b82f399a51bfa747f8cf2dca0e06e1f84b856bafd"
+      },
+      {
+        "query_id": 9,
+        "query_key_hex": "0200000000000009",
+        "page_chain": [
+          0,
+          1,
+          5,
+          21
+        ],
+        "result_sha256": "d066cd333af8c93dd0945376f14001a6816f7b42a4a12282ac60212711831941"
+      },
+      {
+        "query_id": 10,
+        "query_key_hex": "120000000000000a",
+        "page_chain": [
+          0,
+          1,
+          6,
+          25
+        ],
+        "result_sha256": "4dcd6d698e7595151199a42f66f19b4e5504ec21b7b341b8e8ac4e62ffb39896"
+      },
+      {
+        "query_id": 11,
+        "query_key_hex": "220000000000000b",
+        "page_chain": [
+          0,
+          1,
+          7,
+          29
+        ],
+        "result_sha256": "e09ead9aeebc007c33e339ac2c08febea8a25c9541235bab9dde395e69dadb4a"
+      },
+      {
+        "query_id": 12,
+        "query_key_hex": "320000000000000c",
+        "page_chain": [
+          0,
+          1,
+          8,
+          33
+        ],
+        "result_sha256": "77aada41fc4c229bac20fbfd4c4dbce2e8ccece384d589ac10e36d08803863ee"
+      },
+      {
+        "query_id": 13,
+        "query_key_hex": "030000000000000d",
+        "page_chain": [
+          0,
+          1,
+          5,
+          21
+        ],
+        "result_sha256": "4cdc6a7c71f3972f4869353ca64d3545df474eb6e1fb01240cf8d2e69413f1e5"
+      },
+      {
+        "query_id": 14,
+        "query_key_hex": "130000000000000e",
+        "page_chain": [
+          0,
+          1,
+          6,
+          25
+        ],
+        "result_sha256": "184ab9176606781f915d51165a5abcfd8ac8428e2020fb80e32ecf7ae31cb068"
+      },
+      {
+        "query_id": 15,
+        "query_key_hex": "230000000000000f",
+        "page_chain": [
+          0,
+          1,
+          7,
+          29
+        ],
+        "result_sha256": "3c4eeaaa3404da32db4d33285d2fd46127358085db319a773a076df7ef326a12"
+      },
+      {
+        "query_id": 16,
+        "query_key_hex": "3300000000000010",
+        "page_chain": [
+          0,
+          1,
+          8,
+          33
+        ],
+        "result_sha256": "68b3d182275f56ae02fafa8f1663097dc277023d53832f891b8c0596fa082ddf"
+      }
+    ]
+  }
+}

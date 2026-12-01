@@ -1,0 +1,51 @@
+{
+  "assertions_passed": 11,
+  "assertions_total": 11,
+  "boundary": "Reconciles retained bytes, exact source/config/dataset identities, observer-scope E0 evidence, and forbidden effect interpretation; does not extend Linux execution or strategy-effect claims.",
+  "bundle_run_id": "c0-foundation-e0-run-003",
+  "checked_bundle_files": [
+    {
+      "manifest_match": true,
+      "path": "evidence/001-automated.test-summary-e9dc5e202c86.json",
+      "sha256": "e9dc5e202c86253d85a2a63aa130e18f66260fb04eab5e7fd0e0325a5bca7c46",
+      "size": 950
+    },
+    {
+      "manifest_match": true,
+      "path": "evidence-manifest.json",
+      "sha256": "ec487048afc660c5de956cb9688c73a14b711d619c25fa56a04960c4d6701918",
+      "size": 599
+    },
+    {
+      "manifest_match": true,
+      "path": "report.json",
+      "sha256": "edd49ad0d89e883798459bdae6e2e711ce6da0bbb7786551a5c7055707182ae4",
+      "size": 5692
+    },
+    {
+      "manifest_match": true,
+      "path": "report.md",
+      "sha256": "65a6c889c2bc5b81c2ad26007a1df5a59a64eb655a77b195c61899934c3af9d5",
+      "size": 2375
+    },
+    {
+      "manifest_match": true,
+      "path": "sealed-plan.json",
+      "sha256": "276d937208570825789cc76ffb54c4f8986a9898dbeedda30475f38a7dbcfdeb",
+      "size": 3961
+    }
+  ],
+  "config_identity_match": true,
+  "config_sha256": "6ff4819bc2dbde75c5fe25f6f20d23264e32621cb6db3c7f7bd05d7f08115d0c",
+  "dataset_identity_match": true,
+  "dataset_sha256": "2755fac96ea89add7ac9a364e0710d50f841c986f6da743441092a4df0a06480",
+  "evidence_sha256": "e9dc5e202c86253d85a2a63aa130e18f66260fb04eab5e7fd0e0325a5bca7c46",
+  "no_capability_or_effect_claim": true,
+  "plan_sha256": "e4b78aaf0fd985132355e26382f385bff777b1755de9f0d9c03e553e961b672f",
+  "rust_e0_gates_passed": 8,
+  "schema_version": "e0-independent-reconciliation/0.1",
+  "source_ref": "a28ca80946664074da0bb425a7e6bada4afedc60",
+  "source_ref_match": true,
+  "status": "PASS",
+  "verdict": "PASS"
+}
