@@ -1,0 +1,88 @@
+{
+  "arms": {
+    "P0": {
+      "context_width": 0,
+      "metrics": {
+        "backing_store_reads": 24,
+        "demand_faults": 24,
+        "demand_page_loads": 24,
+        "evaluation_demand_accesses": 24,
+        "evicted_unused_prefetches": 0,
+        "feedback_skipped_max_generation": 0,
+        "feedback_updates": 0,
+        "global_top1_correct": 0,
+        "global_top1_predictions": 0,
+        "known_decisions": 0,
+        "no_candidate_decisions": 0,
+        "page_evictions": 24,
+        "prefetch_abstentions": 0,
+        "prefetch_page_loads": 0,
+        "prefetch_requests": 0,
+        "resident_page_steps": 24,
+        "resident_unused_prefetches_at_end": 0,
+        "unknown_decisions": 0,
+        "useful_prefetches": 0
+      },
+      "predictor_cells": 0
+    },
+    "P1": {
+      "context_width": 1,
+      "metrics": {
+        "backing_store_reads": 24,
+        "demand_faults": 12,
+        "demand_page_loads": 12,
+        "evaluation_demand_accesses": 24,
+        "evicted_unused_prefetches": 0,
+        "feedback_skipped_max_generation": 0,
+        "feedback_updates": 0,
+        "global_top1_correct": 18,
+        "global_top1_predictions": 24,
+        "known_decisions": 12,
+        "no_candidate_decisions": 0,
+        "page_evictions": 24,
+        "prefetch_abstentions": 12,
+        "prefetch_page_loads": 12,
+        "prefetch_requests": 12,
+        "resident_page_steps": 24,
+        "resident_unused_prefetches_at_end": 0,
+        "unknown_decisions": 12,
+        "useful_prefetches": 12
+      },
+      "predictor_cells": 4
+    },
+    "P2": {
+      "context_width": 2,
+      "metrics": {
+        "backing_store_reads": 24,
+        "demand_faults": 0,
+        "demand_page_loads": 0,
+        "evaluation_demand_accesses": 24,
+        "evicted_unused_prefetches": 0,
+        "feedback_skipped_max_generation": 0,
+        "feedback_updates": 0,
+        "global_top1_correct": 24,
+        "global_top1_predictions": 24,
+        "known_decisions": 24,
+        "no_candidate_decisions": 0,
+        "page_evictions": 24,
+        "prefetch_abstentions": 0,
+        "prefetch_page_loads": 24,
+        "prefetch_requests": 24,
+        "resident_page_steps": 24,
+        "resident_unused_prefetches_at_end": 0,
+        "unknown_decisions": 0,
+        "useful_prefetches": 24
+      },
+      "predictor_cells": 4
+    }
+  },
+  "boundary": "One deterministic capability World; no general Predictor ranking, state-cost valuation, or confirmation verdict.",
+  "config_sha256": "ac444d04e9ac58272970c8904ca5ea792105569fb26ce1d5fa982bc9b688c231",
+  "confirmation_claim_allowed": false,
+  "controlled_comparison": "P1 versus P2 changes only the frozen Predictor context key in this declared World.",
+  "interpretation_status": "DEVELOPMENT_OBSERVATION_ONLY",
+  "m1_e0_report_sha256": "04e4340de37260bd0621a04a0615c336b5114b0307e2c53c400907414d543bc6",
+  "run_class": "DEVELOPMENT_ONLY",
+  "schema_version": "development-m1-result/0.1",
+  "world_id": "dev-m1-context-resolvable-ambiguity-v1"
+}
