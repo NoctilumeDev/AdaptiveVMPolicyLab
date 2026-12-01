@@ -329,6 +329,7 @@ pub enum Event {
         step: usize,
         generation: u64,
         training_prefix_end: usize,
+        grid_content_sha256: String,
     },
     PrefetchLifecycleClosed {
         step: usize,
