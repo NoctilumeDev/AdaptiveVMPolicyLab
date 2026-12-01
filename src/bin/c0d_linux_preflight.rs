@@ -59,7 +59,8 @@ fn run() -> Result<(), String> {
             "contract_source_sha256": report.contract_source_sha256,
             "kernel_release": report.kernel_release,
             "page_size": report.page_size,
-            "io_control_mode": config.expected.io_control_mode
+            "io_control_mode": config.expected.io_control_mode,
+            "cache_probe_sha256": report.cache_probe.file_sha256
         },
         "metadata": {
             "capability_certificate_allowed": false,

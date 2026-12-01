@@ -103,6 +103,7 @@ pub struct C0dGateResult {
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq, Eq)]
 pub struct C0dCacheProbeResult {
     pub file_bytes: usize,
+    pub file_sha256: String,
     pub issue_offset: u64,
     pub issue_bytes: usize,
     pub resident_pages_after_dontneed: usize,
@@ -358,6 +359,10 @@ fn run_cache_probe(
     }
     file.sync_all()
         .map_err(|error| format!("cannot sync cache probe: {error}"))?;
+    let file_sha256 = sha256_hex(
+        &fs::read(&probe_path)
+            .map_err(|error| format!("cannot hash {}: {error}", probe_path.display()))?,
+    );
     // SAFETY: file descriptor is valid; offset 0 and length 0 mean the entire file.
     let dontneed =
         unsafe { libc::posix_fadvise(file.as_raw_fd(), 0, 0, libc::POSIX_FADV_DONTNEED) };
@@ -393,6 +398,7 @@ fn run_cache_probe(
     };
     Ok(C0dCacheProbeResult {
         file_bytes,
+        file_sha256,
         issue_offset: issue_offset as u64,
         issue_bytes: config.cache_probe.issue_bytes,
         resident_pages_after_dontneed: after_dontneed.iter().filter(|resident| **resident).count(),
