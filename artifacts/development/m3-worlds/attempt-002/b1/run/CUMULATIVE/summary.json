@@ -1,0 +1,5031 @@
+{
+  "schema_version": "simulation-result/0.2",
+  "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+  "arm": "F3",
+  "world_id": "dev-m3-b1-burst-reversal-v1",
+  "config_sha256": "635185aaad228fd3790520dfd0d37c414c5fd98ff5e34ec8d6bb461555e38723",
+  "metrics": {
+    "evaluation_demand_accesses": 48,
+    "demand_faults": 24,
+    "demand_page_loads": 24,
+    "prefetch_page_loads": 24,
+    "backing_store_reads": 48,
+    "page_evictions": 48,
+    "prefetch_requests": 24,
+    "prefetch_abstentions": 24,
+    "useful_prefetches": 24,
+    "evicted_unused_prefetches": 0,
+    "resident_unused_prefetches_at_end": 0,
+    "feedback_updates": 48,
+    "feedback_skipped_max_generation": 0,
+    "known_decisions": 24,
+    "unknown_decisions": 24,
+    "no_candidate_decisions": 0,
+    "resident_page_steps": 48,
+    "global_top1_correct": 36,
+    "global_top1_predictions": 48
+  },
+  "warmup_grid": {
+    "counts": {
+      "0->1": 8,
+      "0->2": 8,
+      "1->0": 8,
+      "2->0": 8
+    },
+    "row_supports": {
+      "0": 16,
+      "1": 8,
+      "2": 8
+    }
+  },
+  "final_grid": {
+    "counts": {
+      "0->1": 20,
+      "0->2": 20,
+      "1->0": 20,
+      "2->0": 20
+    },
+    "row_supports": {
+      "0": 40,
+      "1": 20,
+      "2": 20
+    }
+  },
+  "final_generation": 48,
+  "final_resident_lru_oldest_to_newest": [
+    0
+  ],
+  "ledger": [
+    {
+      "sequence": 0,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 0,
+      "page": 0,
+      "residency_id": 1,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 1,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 0,
+      "page": 0,
+      "hit": false,
+      "residency_id": 1,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 2,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 1,
+      "page": 0,
+      "residency_id": 1,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 3,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 1,
+      "page": 1,
+      "residency_id": 2,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 4,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 1,
+      "page": 1,
+      "hit": false,
+      "residency_id": 2,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 5,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 1,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 6,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 2,
+      "page": 1,
+      "residency_id": 2,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 7,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 2,
+      "page": 0,
+      "residency_id": 3,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 8,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 2,
+      "page": 0,
+      "hit": false,
+      "residency_id": 3,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 9,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 2,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 10,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 3,
+      "page": 0,
+      "residency_id": 3,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 11,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 3,
+      "page": 1,
+      "residency_id": 4,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 12,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 3,
+      "page": 1,
+      "hit": false,
+      "residency_id": 4,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 13,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 3,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 14,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 4,
+      "page": 1,
+      "residency_id": 4,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 15,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 4,
+      "page": 0,
+      "residency_id": 5,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 16,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 4,
+      "page": 0,
+      "hit": false,
+      "residency_id": 5,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 17,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 4,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 18,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 5,
+      "page": 0,
+      "residency_id": 5,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 19,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 5,
+      "page": 2,
+      "residency_id": 6,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 20,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 5,
+      "page": 2,
+      "hit": false,
+      "residency_id": 6,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 21,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 5,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 22,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 6,
+      "page": 2,
+      "residency_id": 6,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 23,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 6,
+      "page": 0,
+      "residency_id": 7,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 24,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 6,
+      "page": 0,
+      "hit": false,
+      "residency_id": 7,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 25,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 6,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 26,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 7,
+      "page": 0,
+      "residency_id": 7,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 27,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 7,
+      "page": 2,
+      "residency_id": 8,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 28,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 7,
+      "page": 2,
+      "hit": false,
+      "residency_id": 8,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 29,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 7,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 30,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 8,
+      "page": 2,
+      "residency_id": 8,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 31,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 8,
+      "page": 0,
+      "residency_id": 9,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 32,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 8,
+      "page": 0,
+      "hit": false,
+      "residency_id": 9,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 33,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 8,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 34,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 9,
+      "page": 0,
+      "residency_id": 9,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 35,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 9,
+      "page": 1,
+      "residency_id": 10,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 36,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 9,
+      "page": 1,
+      "hit": false,
+      "residency_id": 10,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 37,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 9,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 38,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 10,
+      "page": 1,
+      "residency_id": 10,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 39,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 10,
+      "page": 0,
+      "residency_id": 11,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 40,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 10,
+      "page": 0,
+      "hit": false,
+      "residency_id": 11,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 41,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 10,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 42,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 11,
+      "page": 0,
+      "residency_id": 11,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 43,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 11,
+      "page": 1,
+      "residency_id": 12,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 44,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 11,
+      "page": 1,
+      "hit": false,
+      "residency_id": 12,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 45,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 11,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 46,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 12,
+      "page": 1,
+      "residency_id": 12,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 47,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 12,
+      "page": 0,
+      "residency_id": 13,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 48,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 12,
+      "page": 0,
+      "hit": false,
+      "residency_id": 13,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 49,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 12,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 50,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 13,
+      "page": 0,
+      "residency_id": 13,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 51,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 13,
+      "page": 2,
+      "residency_id": 14,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 52,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 13,
+      "page": 2,
+      "hit": false,
+      "residency_id": 14,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 53,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 13,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 54,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 14,
+      "page": 2,
+      "residency_id": 14,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 55,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 14,
+      "page": 0,
+      "residency_id": 15,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 56,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 14,
+      "page": 0,
+      "hit": false,
+      "residency_id": 15,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 57,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 14,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 58,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 15,
+      "page": 0,
+      "residency_id": 15,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 59,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 15,
+      "page": 2,
+      "residency_id": 16,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 60,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 15,
+      "page": 2,
+      "hit": false,
+      "residency_id": 16,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 61,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 15,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 62,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 16,
+      "page": 2,
+      "residency_id": 16,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 63,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 16,
+      "page": 0,
+      "residency_id": 17,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 64,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 16,
+      "page": 0,
+      "hit": false,
+      "residency_id": 17,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 65,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 16,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 66,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 17,
+      "page": 0,
+      "residency_id": 17,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 67,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 17,
+      "page": 1,
+      "residency_id": 18,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 68,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 17,
+      "page": 1,
+      "hit": false,
+      "residency_id": 18,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 69,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 17,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 70,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 18,
+      "page": 1,
+      "residency_id": 18,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 71,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 18,
+      "page": 0,
+      "residency_id": 19,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 72,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 18,
+      "page": 0,
+      "hit": false,
+      "residency_id": 19,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 73,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 18,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 74,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 19,
+      "page": 0,
+      "residency_id": 19,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 75,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 19,
+      "page": 1,
+      "residency_id": 20,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 76,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 19,
+      "page": 1,
+      "hit": false,
+      "residency_id": 20,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 77,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 19,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 78,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 20,
+      "page": 1,
+      "residency_id": 20,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 79,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 20,
+      "page": 0,
+      "residency_id": 21,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 80,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 20,
+      "page": 0,
+      "hit": false,
+      "residency_id": 21,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 81,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 20,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 82,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 21,
+      "page": 0,
+      "residency_id": 21,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 83,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 21,
+      "page": 2,
+      "residency_id": 22,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 84,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 21,
+      "page": 2,
+      "hit": false,
+      "residency_id": 22,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 85,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 21,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 86,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 22,
+      "page": 2,
+      "residency_id": 22,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 87,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 22,
+      "page": 0,
+      "residency_id": 23,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 88,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 22,
+      "page": 0,
+      "hit": false,
+      "residency_id": 23,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 89,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 22,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 90,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 23,
+      "page": 0,
+      "residency_id": 23,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 91,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 23,
+      "page": 2,
+      "residency_id": 24,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 92,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 23,
+      "page": 2,
+      "hit": false,
+      "residency_id": 24,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 93,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 23,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 94,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 24,
+      "page": 2,
+      "residency_id": 24,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 95,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 24,
+      "page": 0,
+      "residency_id": 25,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 96,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 24,
+      "page": 0,
+      "hit": false,
+      "residency_id": 25,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 97,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 24,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 98,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 25,
+      "page": 0,
+      "residency_id": 25,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 99,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 25,
+      "page": 1,
+      "residency_id": 26,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 100,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 25,
+      "page": 1,
+      "hit": false,
+      "residency_id": 26,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 101,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 25,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 102,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 26,
+      "page": 1,
+      "residency_id": 26,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 103,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 26,
+      "page": 0,
+      "residency_id": 27,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 104,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 26,
+      "page": 0,
+      "hit": false,
+      "residency_id": 27,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 105,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 26,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 106,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 27,
+      "page": 0,
+      "residency_id": 27,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 107,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 27,
+      "page": 1,
+      "residency_id": 28,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 108,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 27,
+      "page": 1,
+      "hit": false,
+      "residency_id": 28,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 109,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 27,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 110,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 28,
+      "page": 1,
+      "residency_id": 28,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 111,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 28,
+      "page": 0,
+      "residency_id": 29,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 112,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 28,
+      "page": 0,
+      "hit": false,
+      "residency_id": 29,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 113,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 28,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 114,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 29,
+      "page": 0,
+      "residency_id": 29,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 115,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 29,
+      "page": 2,
+      "residency_id": 30,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 116,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 29,
+      "page": 2,
+      "hit": false,
+      "residency_id": 30,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 117,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 29,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 118,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 30,
+      "page": 2,
+      "residency_id": 30,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 119,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 30,
+      "page": 0,
+      "residency_id": 31,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 120,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 30,
+      "page": 0,
+      "hit": false,
+      "residency_id": 31,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 121,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 30,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 122,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 31,
+      "page": 0,
+      "residency_id": 31,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 123,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 31,
+      "page": 2,
+      "residency_id": 32,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 124,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 31,
+      "page": 2,
+      "hit": false,
+      "residency_id": 32,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 125,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 31,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 126,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 32,
+      "page": 2,
+      "residency_id": 32,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 127,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 32,
+      "page": 0,
+      "residency_id": 33,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 128,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 32,
+      "page": 0,
+      "hit": false,
+      "residency_id": 33,
+      "in_evaluation": false
+    },
+    {
+      "sequence": 129,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 32,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 130,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 32,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 131,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 32,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 132,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 32,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 133,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 33,
+      "page": 0,
+      "residency_id": 33,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 134,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 33,
+      "page": 1,
+      "residency_id": 34,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 135,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 33,
+      "page": 1,
+      "hit": false,
+      "residency_id": 34,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 136,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 33,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 137,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 33,
+      "generation": 1,
+      "training_prefix_end": 33,
+      "grid_content_sha256": "2760fe1c734d91bad1a9d53a57dcfdc62edcf52c192163bb2eeb3f692116990c"
+    },
+    {
+      "sequence": 138,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 33,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 139,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 33,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 140,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 33,
+      "page": 0
+    },
+    {
+      "sequence": 141,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 33,
+      "page": 1,
+      "residency_id": 34,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 142,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 33,
+      "page": 0,
+      "residency_id": 35,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 143,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 34,
+      "page": 0,
+      "residency_id": 35,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 144,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 34,
+      "page": 0,
+      "hit": true,
+      "residency_id": 35,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 145,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 34,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 146,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 34,
+      "generation": 2,
+      "training_prefix_end": 34,
+      "grid_content_sha256": "1d9f6038c40448f25e6499436de3cccb88c5925be06a80fefa6b6c7a6dc45c55"
+    },
+    {
+      "sequence": 147,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 34,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 148,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 34,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 149,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 34,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 150,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 35,
+      "page": 0,
+      "residency_id": 35,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 151,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 35,
+      "page": 1,
+      "residency_id": 36,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 152,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 35,
+      "page": 1,
+      "hit": false,
+      "residency_id": 36,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 153,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 35,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 154,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 35,
+      "generation": 3,
+      "training_prefix_end": 35,
+      "grid_content_sha256": "8edb31af92b6a99dae6aad428ac5da1ac3656829abb12b42fa3b4d03ada4ce15"
+    },
+    {
+      "sequence": 155,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 35,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 156,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 35,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 157,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 35,
+      "page": 0
+    },
+    {
+      "sequence": 158,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 35,
+      "page": 1,
+      "residency_id": 36,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 159,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 35,
+      "page": 0,
+      "residency_id": 37,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 160,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 36,
+      "page": 0,
+      "residency_id": 37,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 161,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 36,
+      "page": 0,
+      "hit": true,
+      "residency_id": 37,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 162,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 36,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 163,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 36,
+      "generation": 4,
+      "training_prefix_end": 36,
+      "grid_content_sha256": "e9a36e657926953b67973848ae15facb0466c8763cbfd43f1f6424ee7a9b8eaa"
+    },
+    {
+      "sequence": 164,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 36,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 165,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 36,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 166,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 36,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 167,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 37,
+      "page": 0,
+      "residency_id": 37,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 168,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 37,
+      "page": 1,
+      "residency_id": 38,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 169,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 37,
+      "page": 1,
+      "hit": false,
+      "residency_id": 38,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 170,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 37,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 171,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 37,
+      "generation": 5,
+      "training_prefix_end": 37,
+      "grid_content_sha256": "d47dd57fc22e1858fe9ba2b58923a4b46bce4a1293a4502516b835cea1badad6"
+    },
+    {
+      "sequence": 172,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 37,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 173,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 37,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 174,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 37,
+      "page": 0
+    },
+    {
+      "sequence": 175,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 37,
+      "page": 1,
+      "residency_id": 38,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 176,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 37,
+      "page": 0,
+      "residency_id": 39,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 177,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 38,
+      "page": 0,
+      "residency_id": 39,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 178,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 38,
+      "page": 0,
+      "hit": true,
+      "residency_id": 39,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 179,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 38,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 180,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 38,
+      "generation": 6,
+      "training_prefix_end": 38,
+      "grid_content_sha256": "6dd4ddb0893d96ecb9f27274dc6833664b06ea3d9b63150477b3c720f22916a4"
+    },
+    {
+      "sequence": 181,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 38,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 182,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 38,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 183,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 38,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 184,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 39,
+      "page": 0,
+      "residency_id": 39,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 185,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 39,
+      "page": 2,
+      "residency_id": 40,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 186,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 39,
+      "page": 2,
+      "hit": false,
+      "residency_id": 40,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 187,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 39,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 188,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 39,
+      "generation": 7,
+      "training_prefix_end": 39,
+      "grid_content_sha256": "44876247d5864e1f7f9c47d74e507cf26a6328422d4c4de5064a17799fc646d4"
+    },
+    {
+      "sequence": 189,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 39,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 190,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 39,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 191,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 39,
+      "page": 0
+    },
+    {
+      "sequence": 192,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 39,
+      "page": 2,
+      "residency_id": 40,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 193,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 39,
+      "page": 0,
+      "residency_id": 41,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 194,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 40,
+      "page": 0,
+      "residency_id": 41,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 195,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 40,
+      "page": 0,
+      "hit": true,
+      "residency_id": 41,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 196,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 40,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 197,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 40,
+      "generation": 8,
+      "training_prefix_end": 40,
+      "grid_content_sha256": "e6b59b4885b1c955f4c2b42dc29c95c18f948eb8c623cf451355be214f653add"
+    },
+    {
+      "sequence": 198,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 40,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 199,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 40,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 200,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 40,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 201,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 41,
+      "page": 0,
+      "residency_id": 41,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 202,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 41,
+      "page": 2,
+      "residency_id": 42,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 203,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 41,
+      "page": 2,
+      "hit": false,
+      "residency_id": 42,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 204,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 41,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 205,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 41,
+      "generation": 9,
+      "training_prefix_end": 41,
+      "grid_content_sha256": "ed382ceb4e8d00ab7ef7e93f89f5fc41e29beb5088bbdd785bde13097c93fe80"
+    },
+    {
+      "sequence": 206,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 41,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 207,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 41,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 208,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 41,
+      "page": 0
+    },
+    {
+      "sequence": 209,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 41,
+      "page": 2,
+      "residency_id": 42,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 210,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 41,
+      "page": 0,
+      "residency_id": 43,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 211,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 42,
+      "page": 0,
+      "residency_id": 43,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 212,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 42,
+      "page": 0,
+      "hit": true,
+      "residency_id": 43,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 213,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 42,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 214,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 42,
+      "generation": 10,
+      "training_prefix_end": 42,
+      "grid_content_sha256": "21ff495362baffaf296e8798614b958b13c3287a00b3d19cd9579b6ef7380dc1"
+    },
+    {
+      "sequence": 215,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 42,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 216,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 42,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 217,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 42,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 218,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 43,
+      "page": 0,
+      "residency_id": 43,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 219,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 43,
+      "page": 2,
+      "residency_id": 44,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 220,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 43,
+      "page": 2,
+      "hit": false,
+      "residency_id": 44,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 221,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 43,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 222,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 43,
+      "generation": 11,
+      "training_prefix_end": 43,
+      "grid_content_sha256": "e4cc51e4415dd6f03de3610e620cf189315a5efbe1beb4f546410d75fef472e2"
+    },
+    {
+      "sequence": 223,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 43,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 224,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 43,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 225,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 43,
+      "page": 0
+    },
+    {
+      "sequence": 226,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 43,
+      "page": 2,
+      "residency_id": 44,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 227,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 43,
+      "page": 0,
+      "residency_id": 45,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 228,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 44,
+      "page": 0,
+      "residency_id": 45,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 229,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 44,
+      "page": 0,
+      "hit": true,
+      "residency_id": 45,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 230,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 44,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 231,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 44,
+      "generation": 12,
+      "training_prefix_end": 44,
+      "grid_content_sha256": "db4f52cb09aef02d1c9ef4916a871b8aa43bf5cc1746423bfe88008ab6d21ed8"
+    },
+    {
+      "sequence": 232,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 44,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 233,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 44,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 234,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 44,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 235,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 45,
+      "page": 0,
+      "residency_id": 45,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 236,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 45,
+      "page": 1,
+      "residency_id": 46,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 237,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 45,
+      "page": 1,
+      "hit": false,
+      "residency_id": 46,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 238,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 45,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 239,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 45,
+      "generation": 13,
+      "training_prefix_end": 45,
+      "grid_content_sha256": "5f56d9b6b4eda17759511ce78de8791da2a705646e78b630fa2a2f3a6e4d47ca"
+    },
+    {
+      "sequence": 240,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 45,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 241,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 45,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 242,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 45,
+      "page": 0
+    },
+    {
+      "sequence": 243,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 45,
+      "page": 1,
+      "residency_id": 46,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 244,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 45,
+      "page": 0,
+      "residency_id": 47,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 245,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 46,
+      "page": 0,
+      "residency_id": 47,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 246,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 46,
+      "page": 0,
+      "hit": true,
+      "residency_id": 47,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 247,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 46,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 248,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 46,
+      "generation": 14,
+      "training_prefix_end": 46,
+      "grid_content_sha256": "dfc197110ac72e9b625ef782add96e350ef93bdf8b6c5387e247d306e0f85246"
+    },
+    {
+      "sequence": 249,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 46,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 250,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 46,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 251,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 46,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 252,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 47,
+      "page": 0,
+      "residency_id": 47,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 253,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 47,
+      "page": 1,
+      "residency_id": 48,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 254,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 47,
+      "page": 1,
+      "hit": false,
+      "residency_id": 48,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 255,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 47,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 256,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 47,
+      "generation": 15,
+      "training_prefix_end": 47,
+      "grid_content_sha256": "45c10189bb9bdb62484de725b2d29d271677ef9bdcefa9bf90f372c2bc7d7156"
+    },
+    {
+      "sequence": 257,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 47,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 258,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 47,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 259,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 47,
+      "page": 0
+    },
+    {
+      "sequence": 260,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 47,
+      "page": 1,
+      "residency_id": 48,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 261,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 47,
+      "page": 0,
+      "residency_id": 49,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 262,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 48,
+      "page": 0,
+      "residency_id": 49,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 263,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 48,
+      "page": 0,
+      "hit": true,
+      "residency_id": 49,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 264,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 48,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 265,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 48,
+      "generation": 16,
+      "training_prefix_end": 48,
+      "grid_content_sha256": "69e9dc512ec41c849b4151da540bfc63258647894f690800aa712d7293b22086"
+    },
+    {
+      "sequence": 266,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 48,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 267,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 48,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 268,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 48,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 269,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 49,
+      "page": 0,
+      "residency_id": 49,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 270,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 49,
+      "page": 1,
+      "residency_id": 50,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 271,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 49,
+      "page": 1,
+      "hit": false,
+      "residency_id": 50,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 272,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 49,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 273,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 49,
+      "generation": 17,
+      "training_prefix_end": 49,
+      "grid_content_sha256": "64a09c60722266ad0f7f5f79f502e8e7edef01de1ca09b65801532d766dc3c18"
+    },
+    {
+      "sequence": 274,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 49,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 275,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 49,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 276,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 49,
+      "page": 0
+    },
+    {
+      "sequence": 277,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 49,
+      "page": 1,
+      "residency_id": 50,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 278,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 49,
+      "page": 0,
+      "residency_id": 51,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 279,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 50,
+      "page": 0,
+      "residency_id": 51,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 280,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 50,
+      "page": 0,
+      "hit": true,
+      "residency_id": 51,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 281,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 50,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 282,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 50,
+      "generation": 18,
+      "training_prefix_end": 50,
+      "grid_content_sha256": "c652996035dbc37bddc1e2de1df60f5c6fb1266b512a4fbd65e50c80f696d0f1"
+    },
+    {
+      "sequence": 283,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 50,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 284,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 50,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 285,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 50,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 286,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 51,
+      "page": 0,
+      "residency_id": 51,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 287,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 51,
+      "page": 2,
+      "residency_id": 52,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 288,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 51,
+      "page": 2,
+      "hit": false,
+      "residency_id": 52,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 289,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 51,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 290,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 51,
+      "generation": 19,
+      "training_prefix_end": 51,
+      "grid_content_sha256": "dd09c32995aea708b8df1a2a6c55b2c59e65f71ad362732e22ef5a1943528e97"
+    },
+    {
+      "sequence": 291,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 51,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 292,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 51,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 293,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 51,
+      "page": 0
+    },
+    {
+      "sequence": 294,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 51,
+      "page": 2,
+      "residency_id": 52,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 295,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 51,
+      "page": 0,
+      "residency_id": 53,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 296,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 52,
+      "page": 0,
+      "residency_id": 53,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 297,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 52,
+      "page": 0,
+      "hit": true,
+      "residency_id": 53,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 298,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 52,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 299,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 52,
+      "generation": 20,
+      "training_prefix_end": 52,
+      "grid_content_sha256": "5ececbcc555fe7645336901df7dbdf0a863b0567f65b9cc7c3002d8ef8c6b44b"
+    },
+    {
+      "sequence": 300,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 52,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 301,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 52,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 302,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 52,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 303,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 53,
+      "page": 0,
+      "residency_id": 53,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 304,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 53,
+      "page": 2,
+      "residency_id": 54,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 305,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 53,
+      "page": 2,
+      "hit": false,
+      "residency_id": 54,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 306,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 53,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 307,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 53,
+      "generation": 21,
+      "training_prefix_end": 53,
+      "grid_content_sha256": "f1a9a1c57d77219d05297b687014ea7a30c698b1f29c3fc6d4c69f03fcf28c4d"
+    },
+    {
+      "sequence": 308,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 53,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 309,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 53,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 310,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 53,
+      "page": 0
+    },
+    {
+      "sequence": 311,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 53,
+      "page": 2,
+      "residency_id": 54,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 312,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 53,
+      "page": 0,
+      "residency_id": 55,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 313,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 54,
+      "page": 0,
+      "residency_id": 55,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 314,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 54,
+      "page": 0,
+      "hit": true,
+      "residency_id": 55,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 315,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 54,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 316,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 54,
+      "generation": 22,
+      "training_prefix_end": 54,
+      "grid_content_sha256": "d2cbe3dc37bad6f56961842a6d3b7136dc2afa29cc37c3a3792843b6333b07e4"
+    },
+    {
+      "sequence": 317,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 54,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 318,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 54,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 319,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 54,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 320,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 55,
+      "page": 0,
+      "residency_id": 55,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 321,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 55,
+      "page": 2,
+      "residency_id": 56,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 322,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 55,
+      "page": 2,
+      "hit": false,
+      "residency_id": 56,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 323,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 55,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 324,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 55,
+      "generation": 23,
+      "training_prefix_end": 55,
+      "grid_content_sha256": "4bf8f272b2f932f65f81e55ac26e9a8b52446ea7755dcf01f889e6bef5b42842"
+    },
+    {
+      "sequence": 325,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 55,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 326,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 55,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 327,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 55,
+      "page": 0
+    },
+    {
+      "sequence": 328,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 55,
+      "page": 2,
+      "residency_id": 56,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 329,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 55,
+      "page": 0,
+      "residency_id": 57,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 330,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 56,
+      "page": 0,
+      "residency_id": 57,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 331,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 56,
+      "page": 0,
+      "hit": true,
+      "residency_id": 57,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 332,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 56,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 333,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 56,
+      "generation": 24,
+      "training_prefix_end": 56,
+      "grid_content_sha256": "469f4b8846c61d270e1be92f686e301d4f7ae718c8909fa5e8251e0105a06799"
+    },
+    {
+      "sequence": 334,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 56,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 335,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 56,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 336,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 56,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 337,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 57,
+      "page": 0,
+      "residency_id": 57,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 338,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 57,
+      "page": 1,
+      "residency_id": 58,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 339,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 57,
+      "page": 1,
+      "hit": false,
+      "residency_id": 58,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 340,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 57,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 341,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 57,
+      "generation": 25,
+      "training_prefix_end": 57,
+      "grid_content_sha256": "f7c8b163572f7985920f9b4bf5ff5764096ce4344de60fe49e46419e976582a5"
+    },
+    {
+      "sequence": 342,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 57,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 343,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 57,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 344,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 57,
+      "page": 0
+    },
+    {
+      "sequence": 345,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 57,
+      "page": 1,
+      "residency_id": 58,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 346,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 57,
+      "page": 0,
+      "residency_id": 59,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 347,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 58,
+      "page": 0,
+      "residency_id": 59,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 348,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 58,
+      "page": 0,
+      "hit": true,
+      "residency_id": 59,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 349,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 58,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 350,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 58,
+      "generation": 26,
+      "training_prefix_end": 58,
+      "grid_content_sha256": "6299d45f62ef5dc14ee132c96d39d6723a8a3fdca2aa63d5ae081f79c014ae2c"
+    },
+    {
+      "sequence": 351,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 58,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 352,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 58,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 353,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 58,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 354,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 59,
+      "page": 0,
+      "residency_id": 59,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 355,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 59,
+      "page": 1,
+      "residency_id": 60,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 356,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 59,
+      "page": 1,
+      "hit": false,
+      "residency_id": 60,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 357,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 59,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 358,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 59,
+      "generation": 27,
+      "training_prefix_end": 59,
+      "grid_content_sha256": "c024830cdbc98cc259bdd2cc7aa6da80987dc39f3dd5bd5149b120905edfa650"
+    },
+    {
+      "sequence": 359,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 59,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 360,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 59,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 361,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 59,
+      "page": 0
+    },
+    {
+      "sequence": 362,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 59,
+      "page": 1,
+      "residency_id": 60,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 363,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 59,
+      "page": 0,
+      "residency_id": 61,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 364,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 60,
+      "page": 0,
+      "residency_id": 61,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 365,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 60,
+      "page": 0,
+      "hit": true,
+      "residency_id": 61,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 366,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 60,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 367,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 60,
+      "generation": 28,
+      "training_prefix_end": 60,
+      "grid_content_sha256": "fa75a8335b0051213c57b78fb83b6c356f30f8a571d2349424063075f642e1c6"
+    },
+    {
+      "sequence": 368,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 60,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 369,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 60,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 370,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 60,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 371,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 61,
+      "page": 0,
+      "residency_id": 61,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 372,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 61,
+      "page": 1,
+      "residency_id": 62,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 373,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 61,
+      "page": 1,
+      "hit": false,
+      "residency_id": 62,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 374,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 61,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 375,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 61,
+      "generation": 29,
+      "training_prefix_end": 61,
+      "grid_content_sha256": "d51877679fd1171e985a11eeb07cb89c16d021fc90f7c54de6581cf635ee69dd"
+    },
+    {
+      "sequence": 376,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 61,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 377,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 61,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 378,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 61,
+      "page": 0
+    },
+    {
+      "sequence": 379,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 61,
+      "page": 1,
+      "residency_id": 62,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 380,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 61,
+      "page": 0,
+      "residency_id": 63,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 381,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 62,
+      "page": 0,
+      "residency_id": 63,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 382,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 62,
+      "page": 0,
+      "hit": true,
+      "residency_id": 63,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 383,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 62,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 384,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 62,
+      "generation": 30,
+      "training_prefix_end": 62,
+      "grid_content_sha256": "2de123d5b2c77d5a6af14374231467a33606690565d5aa4fbc4e12ce9268565a"
+    },
+    {
+      "sequence": 385,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 62,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 386,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 62,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 387,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 62,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 388,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 63,
+      "page": 0,
+      "residency_id": 63,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 389,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 63,
+      "page": 2,
+      "residency_id": 64,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 390,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 63,
+      "page": 2,
+      "hit": false,
+      "residency_id": 64,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 391,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 63,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 392,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 63,
+      "generation": 31,
+      "training_prefix_end": 63,
+      "grid_content_sha256": "db52425607411a2dfe750fcd0e30b4d99f0df214d602a73adf22a7bc3e9f4bf1"
+    },
+    {
+      "sequence": 393,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 63,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 394,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 63,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 395,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 63,
+      "page": 0
+    },
+    {
+      "sequence": 396,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 63,
+      "page": 2,
+      "residency_id": 64,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 397,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 63,
+      "page": 0,
+      "residency_id": 65,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 398,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 64,
+      "page": 0,
+      "residency_id": 65,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 399,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 64,
+      "page": 0,
+      "hit": true,
+      "residency_id": 65,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 400,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 64,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 401,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 64,
+      "generation": 32,
+      "training_prefix_end": 64,
+      "grid_content_sha256": "7d0141e0427958d84e774a921ada2273540697d2ddd9f05a1f7dd1b42bf4d66d"
+    },
+    {
+      "sequence": 402,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 64,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 403,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 64,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 404,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 64,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 405,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 65,
+      "page": 0,
+      "residency_id": 65,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 406,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 65,
+      "page": 2,
+      "residency_id": 66,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 407,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 65,
+      "page": 2,
+      "hit": false,
+      "residency_id": 66,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 408,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 65,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 409,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 65,
+      "generation": 33,
+      "training_prefix_end": 65,
+      "grid_content_sha256": "b03e889b1d76eca53d377fb5ca05f1be3b0af968d2ad11187eda24a289b939a7"
+    },
+    {
+      "sequence": 410,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 65,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 411,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 65,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 412,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 65,
+      "page": 0
+    },
+    {
+      "sequence": 413,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 65,
+      "page": 2,
+      "residency_id": 66,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 414,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 65,
+      "page": 0,
+      "residency_id": 67,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 415,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 66,
+      "page": 0,
+      "residency_id": 67,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 416,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 66,
+      "page": 0,
+      "hit": true,
+      "residency_id": 67,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 417,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 66,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 418,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 66,
+      "generation": 34,
+      "training_prefix_end": 66,
+      "grid_content_sha256": "c08703face3c698dbac23148abcfdd33e5890fa7edfa46e6412b2dd06b89e2cf"
+    },
+    {
+      "sequence": 419,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 66,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 420,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 66,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 421,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 66,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 422,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 67,
+      "page": 0,
+      "residency_id": 67,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 423,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 67,
+      "page": 2,
+      "residency_id": 68,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 424,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 67,
+      "page": 2,
+      "hit": false,
+      "residency_id": 68,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 425,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 67,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 426,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 67,
+      "generation": 35,
+      "training_prefix_end": 67,
+      "grid_content_sha256": "4b7c6c6009b8f846d02c13f3104ca9edccb25fb218304c00ccc4f64a4377f4d7"
+    },
+    {
+      "sequence": 427,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 67,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 428,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 67,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 429,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 67,
+      "page": 0
+    },
+    {
+      "sequence": 430,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 67,
+      "page": 2,
+      "residency_id": 68,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 431,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 67,
+      "page": 0,
+      "residency_id": 69,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 432,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 68,
+      "page": 0,
+      "residency_id": 69,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 433,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 68,
+      "page": 0,
+      "hit": true,
+      "residency_id": 69,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 434,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 68,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 435,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 68,
+      "generation": 36,
+      "training_prefix_end": 68,
+      "grid_content_sha256": "7cafa1f0396c6e38d5b5abdd179bcef1c9d33ded040b88790232788569ef0ad9"
+    },
+    {
+      "sequence": 436,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 68,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 437,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 68,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 438,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 68,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 439,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 69,
+      "page": 0,
+      "residency_id": 69,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 440,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 69,
+      "page": 1,
+      "residency_id": 70,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 441,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 69,
+      "page": 1,
+      "hit": false,
+      "residency_id": 70,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 442,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 69,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 443,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 69,
+      "generation": 37,
+      "training_prefix_end": 69,
+      "grid_content_sha256": "b150372808456fdc7354366fb76f23707ab845264aae919740fb5a80b93b1eee"
+    },
+    {
+      "sequence": 444,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 69,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 445,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 69,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 446,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 69,
+      "page": 0
+    },
+    {
+      "sequence": 447,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 69,
+      "page": 1,
+      "residency_id": 70,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 448,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 69,
+      "page": 0,
+      "residency_id": 71,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 449,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 70,
+      "page": 0,
+      "residency_id": 71,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 450,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 70,
+      "page": 0,
+      "hit": true,
+      "residency_id": 71,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 451,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 70,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 452,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 70,
+      "generation": 38,
+      "training_prefix_end": 70,
+      "grid_content_sha256": "9220225861b9ab95661f7d64a518e1c808c287be0d28ecea1cdc53582d8dae63"
+    },
+    {
+      "sequence": 453,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 70,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 454,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 70,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 455,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 70,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 456,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 71,
+      "page": 0,
+      "residency_id": 71,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 457,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 71,
+      "page": 1,
+      "residency_id": 72,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 458,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 71,
+      "page": 1,
+      "hit": false,
+      "residency_id": 72,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 459,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 71,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 460,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 71,
+      "generation": 39,
+      "training_prefix_end": 71,
+      "grid_content_sha256": "685549b7edb3ae6fa705192150c4b408d975910e34ce574cc4b60caf16ed0862"
+    },
+    {
+      "sequence": 461,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 71,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 462,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 71,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 463,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 71,
+      "page": 0
+    },
+    {
+      "sequence": 464,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 71,
+      "page": 1,
+      "residency_id": 72,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 465,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 71,
+      "page": 0,
+      "residency_id": 73,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 466,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 72,
+      "page": 0,
+      "residency_id": 73,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 467,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 72,
+      "page": 0,
+      "hit": true,
+      "residency_id": 73,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 468,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 72,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 469,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 72,
+      "generation": 40,
+      "training_prefix_end": 72,
+      "grid_content_sha256": "9ae17811cead4e142ca980c7d88758f1aaa52f8d973fa43f53a55cc4d8ee6ccb"
+    },
+    {
+      "sequence": 470,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 72,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 471,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 72,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 472,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 72,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 473,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 73,
+      "page": 0,
+      "residency_id": 73,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 474,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 73,
+      "page": 1,
+      "residency_id": 74,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 475,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 73,
+      "page": 1,
+      "hit": false,
+      "residency_id": 74,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 476,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 73,
+      "from": 0,
+      "to": 1,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 477,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 73,
+      "generation": 41,
+      "training_prefix_end": 73,
+      "grid_content_sha256": "2a640267bf71515623d19df09721aa913b262cdf6e1f5c4a8a96b622b816e8c5"
+    },
+    {
+      "sequence": 478,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 73,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 479,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 73,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 480,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 73,
+      "page": 0
+    },
+    {
+      "sequence": 481,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 73,
+      "page": 1,
+      "residency_id": 74,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 482,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 73,
+      "page": 0,
+      "residency_id": 75,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 483,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 74,
+      "page": 0,
+      "residency_id": 75,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 484,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 74,
+      "page": 0,
+      "hit": true,
+      "residency_id": 75,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 485,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 74,
+      "from": 1,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 486,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 74,
+      "generation": 42,
+      "training_prefix_end": 74,
+      "grid_content_sha256": "d3271ff5ad554c4f33a68f29a8d23cfe972e72ecba956b967d48a55e7ee61445"
+    },
+    {
+      "sequence": 487,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 74,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 488,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 74,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 489,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 74,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 490,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 75,
+      "page": 0,
+      "residency_id": 75,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 491,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 75,
+      "page": 2,
+      "residency_id": 76,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 492,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 75,
+      "page": 2,
+      "hit": false,
+      "residency_id": 76,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 493,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 75,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 494,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 75,
+      "generation": 43,
+      "training_prefix_end": 75,
+      "grid_content_sha256": "15100312f4e9c6e6c34faf334844863c6f2ca80a3e12d9eb87181562cc094749"
+    },
+    {
+      "sequence": 495,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 75,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 496,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 75,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 497,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 75,
+      "page": 0
+    },
+    {
+      "sequence": 498,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 75,
+      "page": 2,
+      "residency_id": 76,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 499,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 75,
+      "page": 0,
+      "residency_id": 77,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 500,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 76,
+      "page": 0,
+      "residency_id": 77,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 501,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 76,
+      "page": 0,
+      "hit": true,
+      "residency_id": 77,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 502,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 76,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 503,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 76,
+      "generation": 44,
+      "training_prefix_end": 76,
+      "grid_content_sha256": "1e76e1ea0ef65e88f8c9876c345c6a34bc9a13e9c240ed642c1fcb532306ee3a"
+    },
+    {
+      "sequence": 504,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 76,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 505,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 76,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 506,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 76,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 507,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 77,
+      "page": 0,
+      "residency_id": 77,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 508,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 77,
+      "page": 2,
+      "residency_id": 78,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 509,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 77,
+      "page": 2,
+      "hit": false,
+      "residency_id": 78,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 510,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 77,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 511,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 77,
+      "generation": 45,
+      "training_prefix_end": 77,
+      "grid_content_sha256": "7a854b9008718fc5d42f1c6a82579774ce7f3aefa8277cc5a0400faff97909a5"
+    },
+    {
+      "sequence": 512,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 77,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 513,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 77,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 514,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 77,
+      "page": 0
+    },
+    {
+      "sequence": 515,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 77,
+      "page": 2,
+      "residency_id": 78,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 516,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 77,
+      "page": 0,
+      "residency_id": 79,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 517,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 78,
+      "page": 0,
+      "residency_id": 79,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 518,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 78,
+      "page": 0,
+      "hit": true,
+      "residency_id": 79,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 519,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 78,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 520,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 78,
+      "generation": 46,
+      "training_prefix_end": 78,
+      "grid_content_sha256": "f062e630f0be61fe8b4976fd507322cffc3dd78dc3e526c834655b0c63527b67"
+    },
+    {
+      "sequence": 521,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 78,
+      "state": "UNKNOWN",
+      "reason": "INSUFFICIENT_EVIDENCE",
+      "actionable_first": 1
+    },
+    {
+      "sequence": 522,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 78,
+      "arm": "F3",
+      "qualification_state": "UNKNOWN",
+      "action": {
+        "action_type": "NO_OP",
+        "reason": "ABSTAIN"
+      }
+    },
+    {
+      "sequence": 523,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_SKIPPED",
+      "step": 78,
+      "reason": "ABSTAIN"
+    },
+    {
+      "sequence": 524,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 79,
+      "page": 0,
+      "residency_id": 79,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 525,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 79,
+      "page": 2,
+      "residency_id": 80,
+      "cause": "DEMAND"
+    },
+    {
+      "sequence": 526,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 79,
+      "page": 2,
+      "hit": false,
+      "residency_id": 80,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 527,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 79,
+      "from": 0,
+      "to": 2,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 528,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 79,
+      "generation": 47,
+      "training_prefix_end": 79,
+      "grid_content_sha256": "a3e7bb3a9d6fba0e7c385d5f1a1dec4c01600ae549c528fa58ce36d0f3d5ff59"
+    },
+    {
+      "sequence": 529,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "QUALIFICATION_EVALUATED",
+      "step": 79,
+      "state": "KNOWN",
+      "reason": "QUALIFIED_BY_FROZEN_RULE",
+      "actionable_first": 0
+    },
+    {
+      "sequence": 530,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DECISION_SEALED",
+      "step": 79,
+      "arm": "F3",
+      "qualification_state": "KNOWN",
+      "action": {
+        "action_type": "PREFETCH",
+        "page": 0
+      }
+    },
+    {
+      "sequence": 531,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_REQUESTED",
+      "step": 79,
+      "page": 0
+    },
+    {
+      "sequence": 532,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_EVICTED",
+      "step": 79,
+      "page": 2,
+      "residency_id": 80,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 533,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PAGE_LOADED",
+      "step": 79,
+      "page": 0,
+      "residency_id": 81,
+      "cause": "PREFETCH"
+    },
+    {
+      "sequence": 534,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "PREFETCH_LIFECYCLE_CLOSED",
+      "step": 80,
+      "page": 0,
+      "residency_id": 81,
+      "outcome": "USEFUL"
+    },
+    {
+      "sequence": 535,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "DEMAND_ACCESS",
+      "step": 80,
+      "page": 0,
+      "hit": true,
+      "residency_id": 81,
+      "in_evaluation": true
+    },
+    {
+      "sequence": 536,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "OBSERVATION_RECORDED",
+      "step": 80,
+      "from": 2,
+      "to": 0,
+      "knowledge_updated": true
+    },
+    {
+      "sequence": 537,
+      "run_id": "dev-m3-b1-burst-reversal-v1-F3",
+      "event_type": "KNOWLEDGE_GENERATION_CREATED",
+      "step": 80,
+      "generation": 48,
+      "training_prefix_end": 80,
+      "grid_content_sha256": "72bbcb0925153bdea1f1609bba5396a5f80ef89052987a6710b7f0d757639f1f"
+    }
+  ]
+}

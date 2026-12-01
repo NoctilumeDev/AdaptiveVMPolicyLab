@@ -1,0 +1,28 @@
+{
+  "captured_at": "2026-12-01T13:54:02+08:00",
+  "evidence_type": "automated.test-summary",
+  "facts": {
+    "demand_feedback_identity": true,
+    "deterministic_replay": true,
+    "failures": 0,
+    "future_isolation": true,
+    "gates_passed": 8,
+    "independent_reconciliation": true,
+    "ledger_integrity": true,
+    "m0_regression": true,
+    "reference_import_boundary": true,
+    "suite_passed": true,
+    "tests": 8,
+    "window_expiry_witness": true
+  },
+  "metadata": {
+    "contract_source_sha256": "de7abaecaf5caa3056503f2bec5e75add664c5ff04f02561c69d1ad7f14da58d",
+    "effect_interpretation": "FORBIDDEN_UNTIL_M3_E0_CLOSES"
+  },
+  "observed_variables": {
+    "config_sha256": "635185aaad228fd3790520dfd0d37c414c5fd98ff5e34ec8d6bb461555e38723",
+    "run_class": "DEVELOPMENT_ONLY"
+  },
+  "schema_version": "0.1",
+  "source": "AdaptiveVMPolicyLab M3 E0 qualification runner"
+}

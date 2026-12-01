@@ -1,0 +1,15 @@
+M3 B1 first development run retained
+
+Source candidate: a243186d9647cf16edc085a49e147d8c31b41e1a
+Config SHA-256: 635185aaad228fd3790520dfd0d37c414c5fd98ff5e34ec8d6bb461555e38723
+Retained output: artifacts/development/m3-worlds/attempt-001/b1/run
+
+The exact run completed and reconciled its strategy projections, but the generated
+report boundary said "One deterministic phase-shift World". B1 is a burst-reversal
+World, so that inherited prose was inaccurate even though the metrics and world_id
+were correct.
+
+Classification: ordinary report-metadata defect; no experiment semantics, trace,
+arm, metric, or qualification result changed. The original output is not overwritten.
+A generic deterministic-World boundary is applied and the changed source is
+requalified under a versioned plan before producing attempt-002.
