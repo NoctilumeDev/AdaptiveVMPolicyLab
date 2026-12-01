@@ -1,17 +1,17 @@
 {
   "schema_version": "0.1",
   "plan_id": "adaptive-vm-policy-lab-c0-foundation-e0",
-  "version": 3,
+  "version": 4,
   "subject": {
     "id": "adaptive-vm-policy-lab-c0-foundation",
     "version": "0.1.0-development",
-    "source_ref": "f1fb3fc2a75af4e5df060aaf912f8b4f431c76cb"
+    "source_ref": "a28ca80946664074da0bb425a7e6bada4afedc60"
   },
-  "question": "Are the exact C0 platform-neutral dataset, query truth, request schedule, and prefix-only observer contracts deterministic and independently reconcilable?",
+  "question": "Are the exact C0 platform-neutral dataset, exhaustive query truth, request schedule, and fully scoped prefix-only observer contracts deterministic and independently reconcilable?",
   "baseline": {
     "id": "c0-foundation-fixture-v1",
     "status": "VALID",
-    "fingerprint": "52b43f089e7f04d89a92ad7fa7122584fa97f726c30d3ed9f476e642a7f8e067",
+    "fingerprint": "6ff4819bc2dbde75c5fe25f6f20d23264e32621cb6db3c7f7bd05d7f08115d0c",
     "tolerances": {"gate_failures": 0}
   },
   "experiment_type": "SINGLE_VARIABLE",
@@ -43,7 +43,7 @@
     {
       "name": "config_sha256",
       "role": "CONTROLLED",
-      "value": "52b43f089e7f04d89a92ad7fa7122584fa97f726c30d3ed9f476e642a7f8e067",
+      "value": "6ff4819bc2dbde75c5fe25f6f20d23264e32621cb6db3c7f7bd05d7f08115d0c",
       "source": "C0 foundation config bytes"
     },
     {
