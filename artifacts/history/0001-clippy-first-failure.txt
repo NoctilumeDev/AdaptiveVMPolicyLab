@@ -1,0 +1,13 @@
+identity: local pre-commit candidate, first strict Clippy attempt
+command: cargo fmt --check; cargo clippy --all-targets -- -D warnings; git diff --check
+outcome: FAIL
+
+Observed failures:
+
+1. src/e0.rs:31 triggered clippy::type_complexity for the E0 gate function table.
+2. src/simulator.rs:422 triggered clippy::needless_range_loop for warmup trace traversal.
+
+Classification: implementation/code-quality witness. No experiment was run, no E0 qualification was established, and no research premise was contradicted.
+
+This record is append-only history. A later passing Clippy run does not erase this attempt.
+

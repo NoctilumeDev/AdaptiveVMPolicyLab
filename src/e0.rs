@@ -1,0 +1,258 @@
+use crate::grid::TransitionGrid;
+use crate::model::{
+    ExperimentConfig, PolicyArm, QualificationConfig, QualificationState, ReferenceProjection,
+};
+use crate::qualification::qualify;
+use crate::reference::{reference_warmup_grid, run_reference};
+use crate::simulator::{initial_policy_input, run_simulation, validate_ledger};
+use serde::{Deserialize, Serialize};
+use std::collections::BTreeSet;
+
+#[derive(Clone, Debug, Deserialize, Serialize, PartialEq)]
+pub struct GateResult {
+    pub gate_id: String,
+    pub passed: bool,
+    pub detail: String,
+}
+
+#[derive(Clone, Debug, Deserialize, Serialize, PartialEq)]
+pub struct E0Report {
+    pub schema_version: String,
+    pub run_class: String,
+    pub contract_source_sha256: String,
+    pub config_sha256: String,
+    pub overall_pass: bool,
+    pub gates_passed: usize,
+    pub gates_failed: usize,
+    pub gates: Vec<GateResult>,
+}
+
+type GateCheck = fn(&ExperimentConfig, &str) -> Result<(), String>;
+
+pub fn run_e0_suite(config: &ExperimentConfig, config_sha256: &str) -> E0Report {
+    let checks: [(&str, GateCheck); 9] = [
+        ("E0-DETERMINISTIC-REPLAY", deterministic_replay),
+        ("E0-FUTURE-ISOLATION", future_isolation),
+        ("E0-GRID-RECONCILIATION", grid_reconciliation),
+        ("E0-EXECUTION-RECONCILIATION", execution_reconciliation),
+        ("E0-QUALIFICATION-EDGES", qualification_edges),
+        ("E0-DEMAND-LRU-MICROWORLD", demand_lru_microworld),
+        ("E0-PREFETCH-LIFECYCLE", prefetch_lifecycle),
+        ("E0-LEDGER-INTEGRITY", ledger_integrity),
+        ("E0-REFERENCE-IMPORT-BOUNDARY", reference_import_boundary),
+    ];
+    let gates: Vec<_> = checks
+        .into_iter()
+        .map(|(gate_id, check)| match check(config, config_sha256) {
+            Ok(()) => GateResult {
+                gate_id: gate_id.into(),
+                passed: true,
+                detail: "PASS".into(),
+            },
+            Err(detail) => GateResult {
+                gate_id: gate_id.into(),
+                passed: false,
+                detail,
+            },
+        })
+        .collect();
+    let gates_passed = gates.iter().filter(|gate| gate.passed).count();
+    let gates_failed = gates.len() - gates_passed;
+    E0Report {
+        schema_version: "e0-qualification-report/0.1".into(),
+        run_class: config.run_class.clone(),
+        contract_source_sha256: config.contract_source_sha256.clone(),
+        config_sha256: config_sha256.into(),
+        overall_pass: gates_failed == 0,
+        gates_passed,
+        gates_failed,
+        gates,
+    }
+}
+
+fn deterministic_replay(config: &ExperimentConfig, digest: &str) -> Result<(), String> {
+    for arm in [PolicyArm::P0, PolicyArm::F0, PolicyArm::F1] {
+        let first = run_simulation(config, arm, digest)?;
+        let second = run_simulation(config, arm, digest)?;
+        if first != second {
+            return Err(format!("{} replay diverged", arm.label()));
+        }
+    }
+    Ok(())
+}
+
+fn future_isolation(config: &ExperimentConfig, _: &str) -> Result<(), String> {
+    let left = initial_policy_input(config)?;
+    let mut alternate = config.clone();
+    for page in &mut alternate.world.trace[alternate.world.warmup_boundary..] {
+        *page = alternate.world.page_universe[alternate.world.page_universe.len() - 1];
+    }
+    alternate.validate()?;
+    let right = initial_policy_input(&alternate)?;
+    if left != right {
+        return Err("visible policy input changed when only the future suffix changed".into());
+    }
+    Ok(())
+}
+
+fn grid_reconciliation(config: &ExperimentConfig, digest: &str) -> Result<(), String> {
+    let production = run_simulation(config, PolicyArm::P0, digest)?.warmup_grid;
+    let reference = reference_warmup_grid(config);
+    if production != reference {
+        return Err(format!(
+            "grid mismatch: production={production:?}, reference={reference:?}"
+        ));
+    }
+    Ok(())
+}
+
+fn execution_reconciliation(config: &ExperimentConfig, digest: &str) -> Result<(), String> {
+    for arm in [PolicyArm::P0, PolicyArm::F0, PolicyArm::F1] {
+        let production = run_simulation(config, arm, digest)?;
+        let actual = ReferenceProjection::from(&production);
+        let expected = run_reference(config, arm)?;
+        if actual != expected {
+            return Err(format!(
+                "{} projection mismatch: production={actual:?}, reference={expected:?}",
+                arm.label()
+            ));
+        }
+    }
+    Ok(())
+}
+
+fn qualification_edges(_: &ExperimentConfig, _: &str) -> Result<(), String> {
+    let domain = [0, 1, 2];
+    let thresholds = QualificationConfig {
+        min_row_support: 2,
+        min_candidate_support: 1,
+        min_empirical_frequency: 0.5,
+        min_actionable_margin: 0.0,
+    };
+    let empty = TransitionGrid::default();
+
+    let no_candidate = qualify(&domain, &empty, 0, &BTreeSet::from([0, 1, 2]), &thresholds)?;
+    if no_candidate.state != QualificationState::NoCandidate {
+        return Err("full resident set did not produce NO_CANDIDATE".into());
+    }
+
+    let no_observation = qualify(&domain, &empty, 0, &BTreeSet::from([0]), &thresholds)?;
+    if no_observation.state != QualificationState::Unknown
+        || no_observation.actionable_first() != Some(1)
+    {
+        return Err("zero-observation tie did not remain UNKNOWN with numeric tie-break".into());
+    }
+
+    let mut exact_threshold = TransitionGrid::default();
+    exact_threshold.observe(0, 1);
+    exact_threshold.observe(0, 2);
+    let known = qualify(
+        &domain,
+        &exact_threshold,
+        0,
+        &BTreeSet::from([0]),
+        &thresholds,
+    )?;
+    if known.state != QualificationState::Known || known.actionable_first() != Some(1) {
+        return Err("inclusive threshold or numeric tie-break failed".into());
+    }
+
+    let local = qualify(
+        &domain,
+        &exact_threshold,
+        0,
+        &BTreeSet::from([0, 1]),
+        &thresholds,
+    )?;
+    if local.global_margin != Some(0.0)
+        || local.actionable_margin != Some(0.5)
+        || local.actionable_first() != Some(2)
+    {
+        return Err("global ambiguity/actionable candidate separation failed".into());
+    }
+
+    let invalid = qualify(&domain, &empty, 0, &BTreeSet::from([1]), &thresholds);
+    if !matches!(invalid, Err(message) if message.contains("INVALID_RUNTIME_CHECKPOINT")) {
+        return Err("nonresident current page was not rejected".into());
+    }
+    Ok(())
+}
+
+fn demand_lru_microworld(config: &ExperimentConfig, digest: &str) -> Result<(), String> {
+    let mut micro = config.clone();
+    micro.world.world_id = "e0-demand-lru".into();
+    micro.world.page_universe = vec![0, 1];
+    micro.world.capacity = 1;
+    micro.world.initial_resident.clear();
+    micro.world.initial_lru_oldest_to_newest.clear();
+    micro.world.trace = vec![0, 1, 0];
+    micro.world.warmup_boundary = 2;
+    micro.world.evaluation_end = 3;
+    micro.validate()?;
+    let result = run_simulation(&micro, PolicyArm::P0, digest)?;
+    if result.metrics.demand_faults != 1
+        || result.metrics.demand_page_loads != 1
+        || result.metrics.page_evictions != 1
+        || result.final_resident_lru_oldest_to_newest != [0]
+    {
+        return Err(format!(
+            "unexpected demand/LRU micro-world result: {result:?}"
+        ));
+    }
+    Ok(())
+}
+
+fn prefetch_lifecycle(config: &ExperimentConfig, digest: &str) -> Result<(), String> {
+    let result = run_simulation(config, PolicyArm::F0, digest)?;
+    let closed = result.metrics.useful_prefetches
+        + result.metrics.evicted_unused_prefetches
+        + result.metrics.resident_unused_prefetches_at_end;
+    if result.metrics.prefetch_requests == 0 || closed != result.metrics.prefetch_requests {
+        return Err(format!(
+            "prefetch lifecycle mismatch: requested={}, closed={closed}",
+            result.metrics.prefetch_requests
+        ));
+    }
+    Ok(())
+}
+
+fn ledger_integrity(config: &ExperimentConfig, digest: &str) -> Result<(), String> {
+    for arm in [PolicyArm::P0, PolicyArm::F0, PolicyArm::F1] {
+        let result = run_simulation(config, arm, digest)?;
+        validate_ledger(&result.ledger, &result.run_id)?;
+    }
+    Ok(())
+}
+
+fn reference_import_boundary(_: &ExperimentConfig, _: &str) -> Result<(), String> {
+    let source = include_str!("reference.rs");
+    for forbidden in [
+        "crate::simulator",
+        "crate::qualification",
+        "crate::grid",
+        "TransitionGrid",
+        "run_simulation",
+        "qualify(",
+    ] {
+        if source.contains(forbidden) {
+            return Err(format!(
+                "reference source contains forbidden dependency: {forbidden}"
+            ));
+        }
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn frozen_e0_suite_passes() {
+        let bytes = include_bytes!("../config/m0-development.json");
+        let config = ExperimentConfig::from_bytes(bytes).unwrap();
+        let report = run_e0_suite(&config, &crate::model::sha256_hex(bytes));
+        assert!(report.overall_pass, "{:#?}", report.gates);
+        assert_eq!(report.gates_passed, 9);
+    }
+}
