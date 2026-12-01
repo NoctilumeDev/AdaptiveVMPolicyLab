@@ -1,0 +1,26 @@
+C0-D WSL transient cgroup I/O weight failure
+
+Context:
+- A transient systemd service was created under `/system.slice/c0d-preflight-capability.service`.
+- Requested properties were MemoryHigh=64M, MemoryMax=128M, MemorySwapMax=0, CPUQuota=50%, TasksMax=64, and IOWeight=100.
+
+Observed result before failure:
+- memory.high = 67108864
+- memory.max = 134217728
+- memory.swap.max = 0
+- cpu.max = 50000 100000
+- pids.max = 64
+- effective service user = avmlab was not reached because the next read failed
+
+Failure:
+- Command exit code: 1
+- `/sys/fs/cgroup/system.slice/c0d-preflight-capability.service/io.weight` did not exist.
+
+Classification:
+- OPEN_ENVIRONMENT_CAPABILITY_QUESTION
+- The WSL root cgroup exposes the io controller and live io.stat accounting, but that does not by itself prove child I/O weight control is enabled or enforceable.
+- Memory/CPU/task limit success must not be upgraded into an I/O-limit claim.
+
+Next check:
+- Inspect cgroup.controllers, cgroup.subtree_control, and io.* files at root and system.slice.
+- Determine whether systemd can enable the controller or whether this WSL environment supports observation only for I/O.
