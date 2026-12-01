@@ -1,4 +1,5 @@
 use adaptive_vm_policy_lab::c0d_preflight::{C0dPreflightConfig, run_c0d_preflight};
+use adaptive_vm_policy_lab::model::sha256_hex;
 use serde_json::json;
 use std::env;
 use std::fs;
@@ -57,7 +58,7 @@ fn run() -> Result<(), String> {
             "environment_class": report.environment_class,
             "config_sha256": report.config_sha256,
             "contract_source_sha256": report.contract_source_sha256,
-            "kernel_release": report.kernel_release,
+            "kernel_release_sha256": sha256_hex(report.kernel_release.as_bytes()),
             "page_size": report.page_size,
             "io_control_mode": config.expected.io_control_mode,
             "cache_probe_sha256": report.cache_probe.file_sha256
