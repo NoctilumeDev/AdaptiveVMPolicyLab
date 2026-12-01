@@ -1,0 +1,10 @@
+M3 first test execution failure
+
+command: cargo test --locked --all-targets
+result: 11 passed, 1 failed
+failed test: m3_e0::tests::m3_e0_suite_passes
+error: unknown variant `ROW_WINDOW_4`, expected `ROW_WINDOW4`
+
+Classification: machine-contract parsing defect. The correction added an explicit serde rename for
+the existing RowWindow4 enum value. The frozen config bytes, contract, algorithm, and thresholds
+did not change.

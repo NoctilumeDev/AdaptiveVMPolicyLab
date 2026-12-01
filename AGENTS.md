@@ -2,7 +2,7 @@
 
 ## Current state
 
-This repository has a qualified `M0 DEVELOPMENT` baseline and an isolated `M1 DEVELOPMENT` Predictor witness. Both contracts remain candidates. Each harness is qualified only for the exact source/config/E0 coordinates published in `README.md`; this does not authorize confirmation or universal strategy-effect claims.
+This repository has a qualified `M0 DEVELOPMENT` baseline, an isolated `M1 DEVELOPMENT` Predictor witness, and an evidence-directed `M3 DEVELOPMENT` Feedback-retention witness. M2 is intentionally deferred. All contracts remain candidates. Each harness is qualified only for the exact source/config/E0 coordinates published in `README.md`; this does not authorize confirmation or universal strategy-effect claims.
 
 The user authorizes autonomous, evidence-driven progress through M5. Stop and return to the user only when a concrete counterexample breaks the research question or a core invariant, when the next step requires an ungranted risk/resource boundary, or when system-level value trade-offs cannot be mechanically decided. Ordinary implementation failures and negative experimental results are retained and handled inside the loop.
 
@@ -27,6 +27,14 @@ The user authorizes autonomous, evidence-driven progress through M5. Stop and re
 - Abstention stays ON, Feedback stays OFF, and the World, LRU, thresholds, execution timing, and target remain fixed.
 - The P2 implementation is a dedicated comparison path, not authorization for a generic Predictor framework or additional Predictor families.
 - M1 production and reference paths may share data contracts only; they must not share Predictor, ranking, qualification, memory, or runner helpers.
+
+## M3 boundary
+
+- M3 keeps P1, Abstention, Qualification, LRU, and atomic execution fixed; only Feedback retention changes.
+- CUMULATIVE inherits the qualified M0 path. ROW_WINDOW_4 retains the last four observations per current-page row.
+- Window size four is a frozen development stress bound tied to `MIN_ROW_SUPPORT`, not a tuned optimum.
+- M3 does not authorize adaptive window tuning, decay families, noisy-workload robustness claims, or production use.
+- The new window production and reference paths may share data contracts only.
 
 ## Read order
 
