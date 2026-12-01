@@ -1,0 +1,12 @@
+identity: GitHub main protection attempt-001
+repository: NoctilumeDev/AdaptiveVMPolicyLab
+outcome: HTTP 422 / no protection state applied
+
+GitHub rejected the initial classic branch-protection payload with:
+
+Only organization repositories can have users and team restrictions
+
+Classification: repository-type/API-payload setup failure. The payload included restriction-shaped fields that are not accepted for this personal repository. The correction removes organization-only restriction fields while retaining the intended pull-request, required-check, linear-history, no-force-push, and no-deletion boundaries.
+
+This failure did not change M0 code, experiment semantics, E0 qualification, or Development E1 observations.
+
