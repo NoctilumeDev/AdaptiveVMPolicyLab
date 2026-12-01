@@ -1,0 +1,31 @@
+{
+  "schema_version": "m0-feedback-development/0.1",
+  "run_class": "DEVELOPMENT_ONLY",
+  "contract_status": "DESIGN_CANDIDATE",
+  "contract_source_sha256": "07707d7af98b264c05a456d48e058de04d50963d6645585e34b9928acb0d830e",
+  "harness_status": "REQUALIFICATION_REQUIRED",
+  "strategy_effect_claims_allowed": false,
+  "world": {
+    "world_id": "dev-e2-feedback-fault-v1",
+    "page_universe": [0, 1, 2, 3],
+    "capacity": 1,
+    "initial_resident": [],
+    "initial_lru_oldest_to_newest": [],
+    "trace": [0, 1, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0],
+    "warmup_boundary": 5,
+    "evaluation_end": 17
+  },
+  "qualification": {
+    "min_row_support": 4,
+    "min_candidate_support": 3,
+    "min_empirical_frequency": 0.75,
+    "min_actionable_margin": 0.5
+  },
+  "feedback": {
+    "maximum_generation": 12,
+    "stop_rule": "EVALUATION_END",
+    "behavior_after_maximum_generation": "FREEZE_AND_RECORD_SKIPPED"
+  },
+  "arms": ["P0", "F1", "F3"]
+}
+

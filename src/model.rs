@@ -14,6 +14,8 @@ pub struct ExperimentConfig {
     pub strategy_effect_claims_allowed: bool,
     pub world: WorldConfig,
     pub qualification: QualificationConfig,
+    #[serde(default)]
+    pub feedback: FeedbackConfig,
     pub arms: Vec<PolicyArm>,
 }
 
@@ -34,8 +36,13 @@ impl ExperimentConfig {
         }
         self.world.validate()?;
         self.qualification.validate()?;
-        if self.arms != [PolicyArm::P0, PolicyArm::F0, PolicyArm::F1] {
-            return Err("development arms must be exactly [P0, F0, F1]".into());
+        self.feedback.validate()?;
+        if self.arms.is_empty() {
+            return Err("at least one development arm is required".into());
+        }
+        let unique: std::collections::BTreeSet<_> = self.arms.iter().copied().collect();
+        if unique.len() != self.arms.len() {
+            return Err("development arms must be unique".into());
         }
         if self.contract_source_sha256.len() != 64
             || !self
@@ -44,6 +51,35 @@ impl ExperimentConfig {
                 .all(|byte| byte.is_ascii_hexdigit())
         {
             return Err("contract_source_sha256 must be a 64-character hex digest".into());
+        }
+        Ok(())
+    }
+}
+
+#[derive(Clone, Debug, Deserialize, Serialize, PartialEq, Eq)]
+pub struct FeedbackConfig {
+    pub maximum_generation: u64,
+    pub stop_rule: String,
+    pub behavior_after_maximum_generation: String,
+}
+
+impl Default for FeedbackConfig {
+    fn default() -> Self {
+        Self {
+            maximum_generation: 0,
+            stop_rule: "EVALUATION_END".into(),
+            behavior_after_maximum_generation: "FREEZE_AND_RECORD_SKIPPED".into(),
+        }
+    }
+}
+
+impl FeedbackConfig {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.stop_rule != "EVALUATION_END" {
+            return Err("development feedback stop_rule must be EVALUATION_END".into());
+        }
+        if self.behavior_after_maximum_generation != "FREEZE_AND_RECORD_SKIPPED" {
+            return Err("development feedback behavior must be FREEZE_AND_RECORD_SKIPPED".into());
         }
         Ok(())
     }
@@ -136,11 +172,13 @@ impl QualificationConfig {
     }
 }
 
-#[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq, PartialOrd, Ord)]
 pub enum PolicyArm {
     P0,
     F0,
     F1,
+    F2,
+    F3,
 }
 
 impl PolicyArm {
@@ -149,7 +187,17 @@ impl PolicyArm {
             Self::P0 => "P0",
             Self::F0 => "F0",
             Self::F1 => "F1",
+            Self::F2 => "F2",
+            Self::F3 => "F3",
         }
+    }
+
+    pub fn feedback_enabled(self) -> bool {
+        matches!(self, Self::F2 | Self::F3)
+    }
+
+    pub fn abstention_enabled(self) -> bool {
+        matches!(self, Self::F1 | Self::F3)
     }
 }
 
@@ -273,6 +321,15 @@ pub enum Event {
         step: usize,
         reason: ActionReason,
     },
+    FeedbackSkippedMaxGeneration {
+        step: usize,
+        generation: u64,
+    },
+    KnowledgeGenerationCreated {
+        step: usize,
+        generation: u64,
+        training_prefix_end: usize,
+    },
     PrefetchLifecycleClosed {
         step: usize,
         page: PageId,
@@ -302,6 +359,8 @@ pub struct Metrics {
     pub useful_prefetches: u64,
     pub evicted_unused_prefetches: u64,
     pub resident_unused_prefetches_at_end: u64,
+    pub feedback_updates: u64,
+    pub feedback_skipped_max_generation: u64,
     pub known_decisions: u64,
     pub unknown_decisions: u64,
     pub no_candidate_decisions: u64,
@@ -310,7 +369,7 @@ pub struct Metrics {
     pub global_top1_predictions: u64,
 }
 
-#[derive(Clone, Debug, Deserialize, Serialize, PartialEq)]
+#[derive(Clone, Debug, Deserialize, Serialize, PartialEq, Eq)]
 pub struct GridSnapshot {
     pub counts: BTreeMap<String, u64>,
     pub row_supports: BTreeMap<PageId, u64>,
@@ -325,6 +384,8 @@ pub struct SimulationResult {
     pub config_sha256: String,
     pub metrics: Metrics,
     pub warmup_grid: GridSnapshot,
+    pub final_grid: GridSnapshot,
+    pub final_generation: u64,
     pub final_resident_lru_oldest_to_newest: Vec<PageId>,
     pub ledger: Vec<LedgerEvent>,
 }
@@ -341,6 +402,10 @@ pub struct ReferenceProjection {
     pub known_decisions: u64,
     pub unknown_decisions: u64,
     pub no_candidate_decisions: u64,
+    pub feedback_updates: u64,
+    pub feedback_skipped_max_generation: u64,
+    pub final_grid: GridSnapshot,
+    pub final_generation: u64,
     pub final_resident_lru_oldest_to_newest: Vec<PageId>,
 }
 
@@ -357,6 +422,10 @@ impl From<&SimulationResult> for ReferenceProjection {
             known_decisions: result.metrics.known_decisions,
             unknown_decisions: result.metrics.unknown_decisions,
             no_candidate_decisions: result.metrics.no_candidate_decisions,
+            feedback_updates: result.metrics.feedback_updates,
+            feedback_skipped_max_generation: result.metrics.feedback_skipped_max_generation,
+            final_grid: result.final_grid.clone(),
+            final_generation: result.final_generation,
             final_resident_lru_oldest_to_newest: result.final_resident_lru_oldest_to_newest.clone(),
         }
     }

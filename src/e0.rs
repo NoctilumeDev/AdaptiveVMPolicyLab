@@ -70,6 +70,46 @@ pub fn run_e0_suite(config: &ExperimentConfig, config_sha256: &str) -> E0Report 
     }
 }
 
+pub fn run_feedback_e0_suite(config: &ExperimentConfig, config_sha256: &str) -> E0Report {
+    let checks: [(&str, GateCheck); 8] = [
+        ("E0F-BASELINE-REGRESSION", baseline_regression),
+        ("E0F-DETERMINISTIC-REPLAY", feedback_deterministic_replay),
+        ("E0F-FUTURE-ISOLATION", future_isolation),
+        ("E0F-REFERENCE-RECONCILIATION", feedback_reconciliation),
+        ("E0F-F1-GRID-FROZEN", feedback_off_grid_frozen),
+        ("E0F-GENERATION-IDENTITY", feedback_generation_identity),
+        ("E0F-MAX-GENERATION", maximum_generation_boundary),
+        ("E0F-DEMAND-OBSERVATIONS-ONLY", demand_observations_only),
+    ];
+    let gates: Vec<_> = checks
+        .into_iter()
+        .map(|(gate_id, check)| match check(config, config_sha256) {
+            Ok(()) => GateResult {
+                gate_id: gate_id.into(),
+                passed: true,
+                detail: "PASS".into(),
+            },
+            Err(detail) => GateResult {
+                gate_id: gate_id.into(),
+                passed: false,
+                detail,
+            },
+        })
+        .collect();
+    let gates_passed = gates.iter().filter(|gate| gate.passed).count();
+    let gates_failed = gates.len() - gates_passed;
+    E0Report {
+        schema_version: "feedback-e0-qualification-report/0.1".into(),
+        run_class: config.run_class.clone(),
+        contract_source_sha256: config.contract_source_sha256.clone(),
+        config_sha256: config_sha256.into(),
+        overall_pass: gates_failed == 0,
+        gates_passed,
+        gates_failed,
+        gates,
+    }
+}
+
 fn deterministic_replay(config: &ExperimentConfig, digest: &str) -> Result<(), String> {
     for arm in [PolicyArm::P0, PolicyArm::F0, PolicyArm::F1] {
         let first = run_simulation(config, arm, digest)?;
@@ -243,6 +283,117 @@ fn reference_import_boundary(_: &ExperimentConfig, _: &str) -> Result<(), String
     Ok(())
 }
 
+fn baseline_regression(_: &ExperimentConfig, _: &str) -> Result<(), String> {
+    let bytes = include_bytes!("../config/m0-development.json");
+    let baseline = ExperimentConfig::from_bytes(bytes)?;
+    let report = run_e0_suite(&baseline, &crate::model::sha256_hex(bytes));
+    if !report.overall_pass {
+        return Err(format!("baseline E0 regression failed: {:?}", report.gates));
+    }
+    Ok(())
+}
+
+fn feedback_deterministic_replay(config: &ExperimentConfig, digest: &str) -> Result<(), String> {
+    for arm in [PolicyArm::F1, PolicyArm::F3] {
+        let first = run_simulation(config, arm, digest)?;
+        let second = run_simulation(config, arm, digest)?;
+        if first != second {
+            return Err(format!("{} feedback replay diverged", arm.label()));
+        }
+    }
+    Ok(())
+}
+
+fn feedback_reconciliation(config: &ExperimentConfig, digest: &str) -> Result<(), String> {
+    for arm in [PolicyArm::P0, PolicyArm::F1, PolicyArm::F3] {
+        let production = run_simulation(config, arm, digest)?;
+        let actual = ReferenceProjection::from(&production);
+        let expected = run_reference(config, arm)?;
+        if actual != expected {
+            return Err(format!(
+                "{} feedback projection mismatch: production={actual:?}, reference={expected:?}",
+                arm.label()
+            ));
+        }
+    }
+    Ok(())
+}
+
+fn feedback_off_grid_frozen(config: &ExperimentConfig, digest: &str) -> Result<(), String> {
+    let result = run_simulation(config, PolicyArm::F1, digest)?;
+    if result.final_generation != 0
+        || result.metrics.feedback_updates != 0
+        || result.final_grid != result.warmup_grid
+    {
+        return Err("F1 changed frozen K0 during evaluation".into());
+    }
+    Ok(())
+}
+
+fn feedback_generation_identity(config: &ExperimentConfig, digest: &str) -> Result<(), String> {
+    let result = run_simulation(config, PolicyArm::F3, digest)?;
+    if result.final_generation != config.feedback.maximum_generation
+        || result.metrics.feedback_updates != config.feedback.maximum_generation
+        || result.metrics.feedback_skipped_max_generation != 0
+    {
+        return Err(format!(
+            "unexpected generation counters: generation={}, updates={}, skipped={}",
+            result.final_generation,
+            result.metrics.feedback_updates,
+            result.metrics.feedback_skipped_max_generation
+        ));
+    }
+    let generations: Vec<_> = result
+        .ledger
+        .iter()
+        .filter_map(|record| match record.event {
+            crate::model::Event::KnowledgeGenerationCreated {
+                generation,
+                training_prefix_end,
+                ..
+            } => Some((generation, training_prefix_end)),
+            _ => None,
+        })
+        .collect();
+    let expected: Vec<_> = (1..=config.feedback.maximum_generation)
+        .zip(config.world.warmup_boundary..config.world.evaluation_end)
+        .collect();
+    if generations != expected {
+        return Err(format!(
+            "generation lineage mismatch: actual={generations:?}, expected={expected:?}"
+        ));
+    }
+    Ok(())
+}
+
+fn maximum_generation_boundary(config: &ExperimentConfig, digest: &str) -> Result<(), String> {
+    let mut limited = config.clone();
+    limited.feedback.maximum_generation = 2;
+    let result = run_simulation(&limited, PolicyArm::F3, digest)?;
+    let opportunities = limited.world.evaluation_end - limited.world.warmup_boundary;
+    if result.final_generation != 2
+        || result.metrics.feedback_updates != 2
+        || result.metrics.feedback_skipped_max_generation != (opportunities as u64 - 2)
+    {
+        return Err(format!("maximum generation boundary failed: {result:?}"));
+    }
+    Ok(())
+}
+
+fn demand_observations_only(config: &ExperimentConfig, digest: &str) -> Result<(), String> {
+    let result = run_simulation(config, PolicyArm::F3, digest)?;
+    let warmup_support: u64 = result.warmup_grid.row_supports.values().sum();
+    let final_support: u64 = result.final_grid.row_supports.values().sum();
+    let evaluation_transitions =
+        (config.world.evaluation_end - config.world.warmup_boundary) as u64;
+    if final_support - warmup_support != evaluation_transitions {
+        return Err(format!(
+            "knowledge absorbed non-demand facts: warmup={warmup_support}, final={final_support}, expected_delta={evaluation_transitions}"
+        ));
+    }
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -254,5 +405,14 @@ mod tests {
         let report = run_e0_suite(&config, &crate::model::sha256_hex(bytes));
         assert!(report.overall_pass, "{:#?}", report.gates);
         assert_eq!(report.gates_passed, 9);
+    }
+
+    #[test]
+    fn feedback_e0_suite_passes() {
+        let bytes = include_bytes!("../config/m0-feedback-development.json");
+        let config = ExperimentConfig::from_bytes(bytes).unwrap();
+        let report = run_feedback_e0_suite(&config, &crate::model::sha256_hex(bytes));
+        assert!(report.overall_pass, "{:#?}", report.gates);
+        assert_eq!(report.gates_passed, 8);
     }
 }
