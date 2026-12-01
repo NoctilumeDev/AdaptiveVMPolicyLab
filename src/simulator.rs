@@ -396,6 +396,7 @@ pub fn run_simulation(
                 step: current_index + 1,
                 generation,
                 training_prefix_end: current_index + 1,
+                grid_content_sha256: state.grid.content_sha256(),
             });
         } else if arm.feedback_enabled() {
             state.metrics.feedback_skipped_max_generation += 1;

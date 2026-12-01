@@ -1,4 +1,4 @@
-use crate::model::{GridSnapshot, PageId};
+use crate::model::{GridSnapshot, PageId, sha256_hex};
 use std::collections::BTreeMap;
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -31,6 +31,12 @@ impl TransitionGrid {
             counts,
             row_supports: self.row_supports.clone(),
         }
+    }
+
+    pub fn content_sha256(&self) -> String {
+        let bytes = serde_json::to_vec(&self.snapshot())
+            .expect("GridSnapshot serialization is infallible for integer maps");
+        sha256_hex(&bytes)
     }
 }
 

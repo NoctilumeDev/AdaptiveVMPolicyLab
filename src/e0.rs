@@ -110,6 +110,50 @@ pub fn run_feedback_e0_suite(config: &ExperimentConfig, config_sha256: &str) -> 
     }
 }
 
+pub fn run_composition_e0_suite(config: &ExperimentConfig, config_sha256: &str) -> E0Report {
+    let checks: [(&str, GateCheck); 6] = [
+        (
+            "E0C-PRIOR-QUALIFICATION-REGRESSION",
+            composition_regressions,
+        ),
+        ("E0C-DETERMINISTIC-REPLAY", composition_deterministic_replay),
+        ("E0C-FUTURE-ISOLATION", future_isolation),
+        ("E0C-REFERENCE-RECONCILIATION", composition_reconciliation),
+        (
+            "E0C-F2-F3-KNOWLEDGE-CONSISTENCY",
+            cross_arm_knowledge_consistency,
+        ),
+        ("E0C-COLD-START-ACTION-MAPPING", cold_start_action_mapping),
+    ];
+    let gates: Vec<_> = checks
+        .into_iter()
+        .map(|(gate_id, check)| match check(config, config_sha256) {
+            Ok(()) => GateResult {
+                gate_id: gate_id.into(),
+                passed: true,
+                detail: "PASS".into(),
+            },
+            Err(detail) => GateResult {
+                gate_id: gate_id.into(),
+                passed: false,
+                detail,
+            },
+        })
+        .collect();
+    let gates_passed = gates.iter().filter(|gate| gate.passed).count();
+    let gates_failed = gates.len() - gates_passed;
+    E0Report {
+        schema_version: "composition-e0-qualification-report/0.1".into(),
+        run_class: config.run_class.clone(),
+        contract_source_sha256: config.contract_source_sha256.clone(),
+        config_sha256: config_sha256.into(),
+        overall_pass: gates_failed == 0,
+        gates_passed,
+        gates_failed,
+        gates,
+    }
+}
+
 fn deterministic_replay(config: &ExperimentConfig, digest: &str) -> Result<(), String> {
     for arm in [PolicyArm::P0, PolicyArm::F0, PolicyArm::F1] {
         let first = run_simulation(config, arm, digest)?;
@@ -350,14 +394,22 @@ fn feedback_generation_identity(config: &ExperimentConfig, digest: &str) -> Resu
             crate::model::Event::KnowledgeGenerationCreated {
                 generation,
                 training_prefix_end,
+                ref grid_content_sha256,
                 ..
-            } => Some((generation, training_prefix_end)),
+            } => Some((generation, training_prefix_end, grid_content_sha256.clone())),
             _ => None,
         })
         .collect();
     let expected: Vec<_> = (1..=config.feedback.maximum_generation)
         .zip(config.world.warmup_boundary..config.world.evaluation_end)
+        .zip(generations.iter().map(|(_, _, digest)| digest.clone()))
+        .map(|((generation, prefix), digest)| (generation, prefix, digest))
         .collect();
+    if generations.iter().any(|(_, _, digest)| {
+        digest.len() != 64 || !digest.bytes().all(|byte| byte.is_ascii_hexdigit())
+    }) {
+        return Err("generation contains an invalid Grid content digest".into());
+    }
     if generations != expected {
         return Err(format!(
             "generation lineage mismatch: actual={generations:?}, expected={expected:?}"
@@ -394,6 +446,127 @@ fn demand_observations_only(config: &ExperimentConfig, digest: &str) -> Result<(
     Ok(())
 }
 
+fn composition_regressions(_: &ExperimentConfig, _: &str) -> Result<(), String> {
+    let baseline_bytes = include_bytes!("../config/m0-development.json");
+    let baseline = ExperimentConfig::from_bytes(baseline_bytes)?;
+    let baseline_report = run_e0_suite(&baseline, &crate::model::sha256_hex(baseline_bytes));
+    if !baseline_report.overall_pass {
+        return Err("original E0 regression failed".into());
+    }
+    let feedback_bytes = include_bytes!("../config/m0-feedback-development.json");
+    let feedback = ExperimentConfig::from_bytes(feedback_bytes)?;
+    let feedback_report =
+        run_feedback_e0_suite(&feedback, &crate::model::sha256_hex(feedback_bytes));
+    if !feedback_report.overall_pass {
+        return Err("Feedback E0 regression failed".into());
+    }
+    Ok(())
+}
+
+fn composition_deterministic_replay(config: &ExperimentConfig, digest: &str) -> Result<(), String> {
+    for arm in [
+        PolicyArm::P0,
+        PolicyArm::F0,
+        PolicyArm::F1,
+        PolicyArm::F2,
+        PolicyArm::F3,
+    ] {
+        let first = run_simulation(config, arm, digest)?;
+        let second = run_simulation(config, arm, digest)?;
+        if first != second {
+            return Err(format!("{} composition replay diverged", arm.label()));
+        }
+    }
+    Ok(())
+}
+
+fn composition_reconciliation(config: &ExperimentConfig, digest: &str) -> Result<(), String> {
+    for arm in [
+        PolicyArm::P0,
+        PolicyArm::F0,
+        PolicyArm::F1,
+        PolicyArm::F2,
+        PolicyArm::F3,
+    ] {
+        let production = run_simulation(config, arm, digest)?;
+        let actual = ReferenceProjection::from(&production);
+        let expected = run_reference(config, arm)?;
+        if actual != expected {
+            return Err(format!(
+                "{} composition projection mismatch: production={actual:?}, reference={expected:?}",
+                arm.label()
+            ));
+        }
+    }
+    Ok(())
+}
+
+fn cross_arm_knowledge_consistency(config: &ExperimentConfig, digest: &str) -> Result<(), String> {
+    let forced = run_simulation(config, PolicyArm::F2, digest)?;
+    let abstaining = run_simulation(config, PolicyArm::F3, digest)?;
+    if forced.final_generation != abstaining.final_generation
+        || forced.final_grid != abstaining.final_grid
+    {
+        return Err("F2 and F3 final knowledge diverged".into());
+    }
+    let lineage = |result: &crate::model::SimulationResult| {
+        result
+            .ledger
+            .iter()
+            .filter_map(|record| match &record.event {
+                crate::model::Event::KnowledgeGenerationCreated {
+                    step,
+                    generation,
+                    training_prefix_end,
+                    grid_content_sha256,
+                } => Some((
+                    *step,
+                    *generation,
+                    *training_prefix_end,
+                    grid_content_sha256.clone(),
+                )),
+                _ => None,
+            })
+            .collect::<Vec<_>>()
+    };
+    if lineage(&forced) != lineage(&abstaining) {
+        return Err("F2 and F3 per-generation knowledge lineage diverged".into());
+    }
+    Ok(())
+}
+
+fn cold_start_action_mapping(config: &ExperimentConfig, digest: &str) -> Result<(), String> {
+    let forced = run_simulation(config, PolicyArm::F2, digest)?;
+    let abstaining = run_simulation(config, PolicyArm::F3, digest)?;
+    let first_action = |result: &crate::model::SimulationResult| {
+        result.ledger.iter().find_map(|record| match &record.event {
+            crate::model::Event::DecisionSealed {
+                qualification_state,
+                action,
+                ..
+            } => Some((*qualification_state, action.clone())),
+            _ => None,
+        })
+    };
+    let (forced_state, forced_action) =
+        first_action(&forced).ok_or("F2 did not seal a first action")?;
+    let (abstaining_state, abstaining_action) =
+        first_action(&abstaining).ok_or("F3 did not seal a first action")?;
+    if forced_state != Some(QualificationState::Unknown)
+        || abstaining_state != Some(QualificationState::Unknown)
+        || !matches!(forced_action, crate::model::PolicyAction::Prefetch { .. })
+        || !matches!(
+            abstaining_action,
+            crate::model::PolicyAction::NoOp {
+                reason: crate::model::ActionReason::Abstain
+            }
+        )
+    {
+        return Err("F2/F3 cold-start UNKNOWN mapping is incorrect".into());
+    }
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -414,5 +587,14 @@ mod tests {
         let report = run_feedback_e0_suite(&config, &crate::model::sha256_hex(bytes));
         assert!(report.overall_pass, "{:#?}", report.gates);
         assert_eq!(report.gates_passed, 8);
+    }
+
+    #[test]
+    fn composition_e0_suite_passes() {
+        let bytes = include_bytes!("../config/m0-composition-development.json");
+        let config = ExperimentConfig::from_bytes(bytes).unwrap();
+        let report = run_composition_e0_suite(&config, &crate::model::sha256_hex(bytes));
+        assert!(report.overall_pass, "{:#?}", report.gates);
+        assert_eq!(report.gates_passed, 6);
     }
 }
