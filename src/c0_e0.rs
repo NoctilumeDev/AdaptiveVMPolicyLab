@@ -1,6 +1,7 @@
 use crate::c0::{build_dataset, build_manifest, run_query, validate_every_page};
 use crate::c0_model::{
-    C0FoundationConfig, C0ObservationOutcome, C0ObserverMessage, C0ObserverTracker, C0Transition,
+    C0FoundationConfig, C0ObservationOutcome, C0ObserverMessage, C0ObserverTracker,
+    C0QueryIdentity, C0Request, C0Transition,
 };
 use crate::c0_reference::run_reference_query;
 use crate::e0::{E0Report, GateResult, run_composition_e0_suite};
@@ -108,6 +109,20 @@ fn oracle_reconciliation(config: &C0FoundationConfig, _: &str) -> Result<(), Str
             }
         }
     }
+    for path in 0u64..64 {
+        let request = C0Request {
+            request_id: 10_000 + path,
+            planned_offset_us: path,
+            query_key_hex: format!("{:016x}", path << 58),
+        };
+        let production = run_query(config, &dataset, &request)?;
+        let reference = run_reference_query(config, &request)?;
+        if production != reference {
+            return Err(format!(
+                "C0 exhaustive selector-path reconciliation failed for path {path}: production={production:?}, reference={reference:?}"
+            ));
+        }
+    }
     Ok(())
 }
 
@@ -164,26 +179,42 @@ fn future_isolation(config: &C0FoundationConfig, _: &str) -> Result<(), String> 
 }
 
 fn per_query_transitions(_: &C0FoundationConfig, _: &str) -> Result<(), String> {
-    let observed = |query_id, ordinal, page| C0ObserverMessage::PageAccessObserved {
+    let observed_in = |run_id: &str, world_id: &str, query_id, ordinal, page| {
+        C0ObserverMessage::PageAccessObserved {
+            run_id: run_id.into(),
+            world_id: world_id.into(),
+            query_id,
+            ordinal_in_query: ordinal,
+            current_page: page,
+            observed_at_mono_ns: u64::from(ordinal) * 100,
+        }
+    };
+    let observed = |query_id, ordinal, page| {
+        observed_in(
+            "interleaving-run",
+            "interleaving-world",
+            query_id,
+            ordinal,
+            page,
+        )
+    };
+    let identity = |query_id| C0QueryIdentity {
         run_id: "interleaving-run".into(),
         world_id: "interleaving-world".into(),
         query_id,
-        ordinal_in_query: ordinal,
-        current_page: page,
-        observed_at_mono_ns: u64::from(ordinal) * 100,
     };
     let mut tracker = C0ObserverTracker::default();
     if tracker.accept(&observed(1, 0, 10)) != C0ObservationOutcome::Started
         || tracker.accept(&observed(2, 0, 20)) != C0ObservationOutcome::Started
         || tracker.accept(&observed(1, 1, 11))
             != C0ObservationOutcome::Transition(C0Transition {
-                query_id: 1,
+                identity: identity(1),
                 from: 10,
                 to: 11,
             })
         || tracker.accept(&observed(2, 1, 21))
             != C0ObservationOutcome::Transition(C0Transition {
-                query_id: 2,
+                identity: identity(2),
                 from: 20,
                 to: 21,
             })
@@ -193,7 +224,7 @@ fn per_query_transitions(_: &C0FoundationConfig, _: &str) -> Result<(), String> 
     if tracker.accept(&observed(1, 3, 13)) != C0ObservationOutcome::GapReset
         || tracker.accept(&observed(1, 4, 14))
             != C0ObservationOutcome::Transition(C0Transition {
-                query_id: 1,
+                identity: identity(1),
                 from: 13,
                 to: 14,
             })
@@ -213,6 +244,24 @@ fn per_query_transitions(_: &C0FoundationConfig, _: &str) -> Result<(), String> 
         || tracker.accept(&observed(1, 6, 16)) != C0ObservationOutcome::Started
     {
         return Err("C0 query completion did not remove predecessor state".into());
+    }
+    if tracker.accept(&observed_in("run-a", "world-a", 7, 0, 70)) != C0ObservationOutcome::Started
+        || tracker.accept(&observed_in("run-a", "world-b", 7, 0, 80))
+            != C0ObservationOutcome::Started
+        || tracker.accept(&observed_in("run-b", "world-a", 7, 0, 90))
+            != C0ObservationOutcome::Started
+        || tracker.accept(&observed_in("run-a", "world-a", 7, 1, 71))
+            != C0ObservationOutcome::Transition(C0Transition {
+                identity: C0QueryIdentity {
+                    run_id: "run-a".into(),
+                    world_id: "world-a".into(),
+                    query_id: 7,
+                },
+                from: 70,
+                to: 71,
+            })
+    {
+        return Err("C0 observer joined equal numeric query IDs across run/World identity".into());
     }
     Ok(())
 }

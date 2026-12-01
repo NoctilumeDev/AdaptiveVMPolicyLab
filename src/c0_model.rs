@@ -256,14 +256,21 @@ pub enum C0ObserverMessage {
     },
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct C0Transition {
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub struct C0QueryIdentity {
+    pub run_id: String,
+    pub world_id: String,
     pub query_id: u64,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct C0Transition {
+    pub identity: C0QueryIdentity,
     pub from: PageId,
     pub to: PageId,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub enum C0ObservationOutcome {
     Started,
     Transition(C0Transition),
@@ -274,46 +281,64 @@ pub enum C0ObservationOutcome {
 
 #[derive(Clone, Debug, Default)]
 pub struct C0ObserverTracker {
-    predecessors: BTreeMap<u64, (u32, PageId)>,
+    predecessors: BTreeMap<C0QueryIdentity, (u32, PageId)>,
 }
 
 impl C0ObserverTracker {
     pub fn accept(&mut self, message: &C0ObserverMessage) -> C0ObservationOutcome {
         match message {
             C0ObserverMessage::PageAccessObserved {
+                run_id,
+                world_id,
                 query_id,
                 ordinal_in_query,
                 current_page,
                 ..
-            } => match self.predecessors.get(query_id).copied() {
-                None => {
-                    self.predecessors
-                        .insert(*query_id, (*ordinal_in_query, *current_page));
-                    C0ObservationOutcome::Started
+            } => {
+                let identity = C0QueryIdentity {
+                    run_id: run_id.clone(),
+                    world_id: world_id.clone(),
+                    query_id: *query_id,
+                };
+                match self.predecessors.get(&identity).copied() {
+                    None => {
+                        self.predecessors
+                            .insert(identity, (*ordinal_in_query, *current_page));
+                        C0ObservationOutcome::Started
+                    }
+                    Some((previous_ordinal, previous_page))
+                        if *ordinal_in_query == previous_ordinal + 1 =>
+                    {
+                        self.predecessors
+                            .insert(identity.clone(), (*ordinal_in_query, *current_page));
+                        C0ObservationOutcome::Transition(C0Transition {
+                            identity,
+                            from: previous_page,
+                            to: *current_page,
+                        })
+                    }
+                    Some((previous_ordinal, _)) if *ordinal_in_query > previous_ordinal + 1 => {
+                        self.predecessors
+                            .insert(identity, (*ordinal_in_query, *current_page));
+                        C0ObservationOutcome::GapReset
+                    }
+                    Some(_) => {
+                        self.predecessors.remove(&identity);
+                        C0ObservationOutcome::StaleReset
+                    }
                 }
-                Some((previous_ordinal, previous_page))
-                    if *ordinal_in_query == previous_ordinal + 1 =>
-                {
-                    self.predecessors
-                        .insert(*query_id, (*ordinal_in_query, *current_page));
-                    C0ObservationOutcome::Transition(C0Transition {
-                        query_id: *query_id,
-                        from: previous_page,
-                        to: *current_page,
-                    })
-                }
-                Some((previous_ordinal, _)) if *ordinal_in_query > previous_ordinal + 1 => {
-                    self.predecessors
-                        .insert(*query_id, (*ordinal_in_query, *current_page));
-                    C0ObservationOutcome::GapReset
-                }
-                Some(_) => {
-                    self.predecessors.remove(query_id);
-                    C0ObservationOutcome::StaleReset
-                }
-            },
-            C0ObserverMessage::QueryCompleted { query_id, .. } => {
-                self.predecessors.remove(query_id);
+            }
+            C0ObserverMessage::QueryCompleted {
+                run_id,
+                world_id,
+                query_id,
+                ..
+            } => {
+                self.predecessors.remove(&C0QueryIdentity {
+                    run_id: run_id.clone(),
+                    world_id: world_id.clone(),
+                    query_id: *query_id,
+                });
                 C0ObservationOutcome::QueryCompleted
             }
         }

@@ -2,7 +2,7 @@
   "schema_version": "c0-foundation-development/0.1",
   "run_class": "DEVELOPMENT_ONLY",
   "contract_status": "FOUNDATION_DEVELOPMENT_CANDIDATE",
-  "contract_source_sha256": "e1d609d342a3ac3996b8c5966baeb6376cd88496e7a34ca3557a0e37ae8eb96b",
+  "contract_source_sha256": "9d593e76e86f39f549235c97b9c89e3cb9023610c362c47c60ad0be2a01ca53a",
   "capability_certificate_allowed": false,
   "environment_binding": "UNBOUND",
   "platform_execution_status": "NOT_IMPLEMENTED",

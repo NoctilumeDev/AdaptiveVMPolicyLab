@@ -48,7 +48,7 @@ PageAccessObserved
 It deliberately contains no query key, next page, full chain, hit/fault label, or future identity.
 
 - An observation is emitted for every completed logical demand access, including accesses that will later be cache hits.
-- Predecessors are tracked per query; different queries are never joined into a transition.
+- Predecessors are tracked by the full `(run_id, world_id, query_id)` identity; different runs, Worlds, or queries are never joined into a transition even when their numeric query IDs are equal.
 - A transition is formed only when `ordinal_in_query` is exactly one greater than the last accepted ordinal for that query. A duplicate, reordering, or gap clears the predecessor and cannot create a transition across missing facts.
 - Query completion removes its predecessor state.
 - The eventual worker must use a nonblocking observer path: queue full, send failure, timeout, or sidecar absence falls back to Native progress.
@@ -75,7 +75,7 @@ The exact source/config must pass:
 1. config and contract-identity validation;
 2. deterministic dataset bytes and manifest identity;
 3. page digest, layout, and corruption rejection;
-4. production query execution reconciled against an independent Oracle for every request;
+4. production query execution reconciled against an independent Oracle for every declared request and every one of the 64 possible root-to-leaf selector paths;
 5. same-prefix/different-suffix observation isolation;
 6. per-query transition scope under interleaving and explicit query completion;
 7. request-schedule accounting and deterministic replay;
