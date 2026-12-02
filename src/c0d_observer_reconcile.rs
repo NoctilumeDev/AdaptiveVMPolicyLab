@@ -123,6 +123,7 @@ pub fn reconcile_observer_decomposition(
                     && report.policy.contiguous_transitions > 0
                     && no_policy_or_action(&report.policy)
             }
+            C0dArm::LearnOnly => false,
             C0dArm::Shadow => {
                 report.policy.observer_events_sent > 0
                     && report.policy.readahead_attempts == 0
@@ -308,6 +309,7 @@ fn arm_name(arm: C0dArm) -> &'static str {
     match arm {
         C0dArm::Native => "NATIVE",
         C0dArm::ObserverOnly => "OBSERVER_ONLY",
+        C0dArm::LearnOnly => "LEARN_ONLY",
         C0dArm::Shadow => "SHADOW",
         C0dArm::Adaptive => "ADAPTIVE",
     }

@@ -24,6 +24,7 @@ fn run() -> Result<(), String> {
     let arm = match args[5].to_string_lossy().as_ref() {
         "NATIVE" => C0dArm::Native,
         "OBSERVER_ONLY" => C0dArm::ObserverOnly,
+        "LEARN_ONLY" => C0dArm::LearnOnly,
         "SHADOW" => C0dArm::Shadow,
         "ADAPTIVE" => C0dArm::Adaptive,
         other => return Err(format!("unknown C0-D arm: {other}")),

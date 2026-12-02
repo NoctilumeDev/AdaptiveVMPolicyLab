@@ -84,6 +84,15 @@ The user authorizes autonomous, evidence-driven progress through M5. Stop and re
 - Both formal Worlds are `COMBINED_OVERHEAD_CONSISTENT`. The pre-seal setup run has one negative ObserverOnly-minus-Native marginal, so do not generalize observer overhead across runs. `SHADOW - OBSERVER_ONLY` regresses in all eight retained trios and is the stable mechanism observation.
 - No CapabilityCertificate exists. A0, inline execution, policy tuning, Confirmation, native-Linux claims, and production authority remain unauthorized.
 
+## C0-D policy-stage-decomposition Development candidate boundary
+
+- This candidate is opened only by the retained observation that `SHADOW - OBSERVER_ONLY` regressed in all eight observer-decomposition trios.
+- It changes only background-thread stage depth. `LEARN_ONLY` adds the unchanged cumulative first-order Grid update to `OBSERVER_ONLY`, but performs no mapping, ranking, residency check, qualification, proposal recording, or action.
+- The frozen arms are Native, ObserverOnly, LearnOnly, and Shadow in two mirrored quartets per World. Adaptive and `readahead` are absent.
+- Dataset, workload, schedule, environment, cgroup, cache preparation, policy parameters, event semantics, and channel capacity remain unchanged. Do not tune against earlier results or search for a positive result.
+- The plan may assert identities, execution validity, arm semantics, independent agreement, and no authority. It must not preregister an effect direction.
+- No CapabilityCertificate exists. A0, inline execution, policy tuning, Confirmation, native-Linux claims, and production authority remain unauthorized.
+
 ## Read order
 
 Read `README.md` and the relevant config/contract pair under `config/` and `docs/` before changing experiment semantics.

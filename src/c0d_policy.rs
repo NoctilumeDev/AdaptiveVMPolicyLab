@@ -193,12 +193,13 @@ fn run_policy_thread(
     receiver: mpsc::Receiver<ObserverEvent>,
 ) -> Result<C0dPolicyPhaseOutcome, String> {
     let cpu_start = thread_rusage()?;
-    let mapping = if arm == C0dArm::ObserverOnly {
+    let learning_only = matches!(arm, C0dArm::ObserverOnly | C0dArm::LearnOnly);
+    let mapping = if learning_only {
         None
     } else {
         Some(LinuxMmap::map_read_only(&dataset_path, dataset_length)?)
     };
-    let file = if arm == C0dArm::ObserverOnly {
+    let file = if learning_only {
         None
     } else {
         Some(open_readahead_file(&dataset_path)?)
@@ -256,7 +257,7 @@ fn run_policy_thread(
                         predecessors.remove(&query_id);
                     }
                 }
-                if arm != C0dArm::ObserverOnly {
+                if !learning_only {
                     decide_and_issue(
                         &policy,
                         &knowledge,

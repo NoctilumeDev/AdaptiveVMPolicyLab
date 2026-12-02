@@ -570,7 +570,9 @@ fn arm_gates(
     policy_error: Option<&str>,
 ) -> Vec<C0dGateResult> {
     let mut gates = Vec::new();
-    let contract: &[u8] = if config.is_observer_decomposition() {
+    let contract: &[u8] = if config.is_policy_stage_decomposition() {
+        include_bytes!("../docs/c0d-policy-stage-decomposition-development-contract.md")
+    } else if config.is_observer_decomposition() {
         include_bytes!("../docs/c0d-observer-decomposition-development-contract.md")
     } else if config.is_sidecar_decomposition() {
         include_bytes!("../docs/c0d-sidecar-decomposition-development-contract.md")
@@ -671,6 +673,28 @@ fn arm_gates(
                 && policy.readahead_failures == 0
                 && policy.metadata_rows == 0
                 && policy.metadata_edges == 0
+                && policy.metadata_rejections == 0
+                && policy.prefetch_bytes == 0
+        }
+        C0dArm::LearnOnly => {
+            policy_error.is_none()
+                && !policy.thread_failed
+                && policy.observer_events_dropped == 0
+                && policy.observer_events_processed == policy.observer_events_sent
+                && policy.contiguous_transitions == expected_transitions
+                && policy.gap_resets == 0
+                && policy.stale_resets == 0
+                && policy.unknown_decisions == 0
+                && policy.resident_candidate_skips == 0
+                && policy.qualification_passes == 0
+                && policy.shadow_actions_suppressed == 0
+                && policy.readahead_attempts == 0
+                && policy.readahead_successes == 0
+                && policy.readahead_failures == 0
+                && policy.metadata_rows > 0
+                && policy.metadata_rows <= config.policy.maximum_rows
+                && policy.metadata_edges > 0
+                && policy.metadata_edges <= config.policy.maximum_edges
                 && policy.metadata_rejections == 0
                 && policy.prefetch_bytes == 0
         }
