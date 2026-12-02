@@ -1,0 +1,20 @@
+C0-D policy-stage schema-fix first Windows gate PATH false green
+
+Command boundary:
+- checkout: C:/Users/lenovo/Desktop/GitHubProjects/AdaptiveVMPolicyLab
+- intended commands: Cargo format, strict Clippy, and all-target tests
+- shell: non-login PowerShell
+
+Observed result:
+- `cargo` was not present on PATH, so no Rust gate executed;
+- PowerShell did not update `LASTEXITCODE` for the command-not-found error, and the compound command incorrectly returned process exit code zero;
+- the installed Cargo shim was later located at `D:/Rust/cargo/bin/cargo.exe`.
+
+Classification:
+- SETUP_GATE_LAUNCH_FALSE_GREEN
+- This is not a source, build, test, harness, experiment, or effect result.
+
+Correction:
+- invoke the D-drive Cargo shim explicitly with task-local `CARGO_HOME` and `RUSTUP_HOME`;
+- treat each native command's exit code as an explicit gate;
+- do not count this invocation as a passed Windows gate.

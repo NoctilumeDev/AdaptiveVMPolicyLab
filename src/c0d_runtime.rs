@@ -39,6 +39,16 @@ struct PhaseExecution {
     policy_error: Option<String>,
 }
 
+fn arm_report_schema_version(config: &C0dConfig) -> &'static str {
+    if config.is_observer_decomposition() || config.is_policy_stage_decomposition() {
+        "c0d-arm-report/0.3"
+    } else if config.is_sidecar_decomposition() {
+        "c0d-arm-report/0.2"
+    } else {
+        "c0d-arm-report/0.1"
+    }
+}
+
 #[allow(clippy::too_many_arguments)]
 pub fn run_arm(
     config: &C0dConfig,
@@ -108,13 +118,7 @@ pub fn run_arm(
     let gates_passed = gates.iter().filter(|gate| gate.passed).count();
     let gates_failed = gates.len() - gates_passed;
     Ok(C0dArmReport {
-        schema_version: if config.is_observer_decomposition() {
-            "c0d-arm-report/0.3".into()
-        } else if config.is_sidecar_decomposition() {
-            "c0d-arm-report/0.2".into()
-        } else {
-            "c0d-arm-report/0.1".into()
-        },
+        schema_version: arm_report_schema_version(config).into(),
         run_class: config.run_class.clone(),
         source_ref: source_ref.into(),
         config_sha256: config_sha256.into(),
@@ -791,5 +795,15 @@ mod tests {
     fn signed_lead_preserves_late_actions() {
         assert_eq!(signed_difference(100, 70), 30);
         assert_eq!(signed_difference(70, 100), -30);
+    }
+
+    #[test]
+    fn policy_stage_uses_the_reconciler_arm_report_schema() {
+        let config = C0dConfig::from_bytes(include_bytes!(
+            "../config/c0d-policy-stage-decomposition-development.json"
+        ))
+        .expect("policy-stage config must decode");
+
+        assert_eq!(arm_report_schema_version(&config), "c0d-arm-report/0.3");
     }
 }

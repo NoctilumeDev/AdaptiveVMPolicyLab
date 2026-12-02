@@ -1,0 +1,24 @@
+C0-D policy-stage decomposition preseal-001 schema reconciliation failure
+
+Coordinates:
+- source: 774d48e5db09454eeab2b3d5f4e63027be263428
+- config SHA-256: 3b14f2d71ef5334243320250ff5ff4df9aff794f10531cbbc143a9bdc49662ff
+- contract SHA-256: 5e10f45f48b3556ea498f4fba1382599ec8db3a8f16b2aa1109ed9d822a1b880
+- dataset SHA-256: 196a4385d301d359e7eb2d757fac120eb70c3305cfc345cad7ad0341a451c798
+- retained reports: artifacts/development/c0d-policy-stage-decomposition/preseal-001
+
+Observed result:
+- all sixteen frozen arms completed and every per-arm gate passed;
+- Native, ObserverOnly, LearnOnly, and Shadow counters matched their intended stage semantics;
+- the Rust contract reconciler rejected the bundle before emitting a diagnostic report;
+- each arm report declared `c0d-arm-report/0.1`, while both the Rust and independent Python policy-stage reconcilers require `c0d-arm-report/0.3`.
+
+Classification:
+- IMPLEMENTATION_SCHEMA_ROUTING_FAILURE
+- This invalidates preseal-001 as a contract-level run. It is not an effect result.
+
+Correction:
+- route the policy-stage config to the already-declared observer-family arm-report schema;
+- add a regression test binding the policy-stage config to `c0d-arm-report/0.3`;
+- rerun all source gates and the complete pre-seal experiment at a new source coordinate;
+- do not reuse or rewrite any preseal-001 arm report.
