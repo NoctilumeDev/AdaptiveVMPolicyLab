@@ -1,0 +1,6 @@
+captured_at: 2026-12-02T21:00:44+08:00
+scope: PR #14 documentation publication delivery
+command: gh pr merge 14 --merge --delete-branch
+observed_failure: GraphQL: Merge commits are not allowed on this repository. (mergePullRequest)
+classification: ordinary delivery-policy mismatch; no experiment identity, result, document content, or qualification state was invalidated
+resolution_boundary: retain this first failure, use an allowed non-merge-commit method, and require the updated PR head to pass the protected CI gate again before merging
