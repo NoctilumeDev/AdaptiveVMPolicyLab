@@ -1,0 +1,12 @@
+C0-D bundle reconciler first implementation failure
+
+Date: 2026-12-02
+Failure: canonical evidence bytes differ from bundled evidence
+
+VeriTrail parses and emits admitted evidence in canonical compact JSON form.
+The retained caller evidence is indented JSON, so byte equality is not a valid
+cross-format invariant even though the parsed evidence object is identical.
+
+Minimal correction: continue verifying the bundled evidence bytes against the
+bundle and evidence manifests, then compare the caller and bundled evidence as
+parsed JSON objects. No experiment, evidence value, plan, or verdict changed.

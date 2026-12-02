@@ -1,0 +1,15 @@
+C0-D generic bundle reconciler first failure
+
+Date: 2026-12-02
+Tool: tools/reconcile_e0_bundle.py
+Input: C0-D attempt-004 VeriTrail run-002 bundle
+Failure: independent reconciliation failed: 'overall_pass'
+
+The generic E0 reconciler expects an E0 result field named overall_pass. The
+C0-D Development report intentionally uses overall_valid and carries a distinct
+run/effect boundary. The retained bundle was not changed to mimic the old E0
+schema.
+
+Minimal correction: add a C0-D-specific, read-only bundle reconciler that checks
+the current report schema, raw bundle hashes, sealed-plan identity, evidence
+identity, Development boundary, and independent experiment reconciliation.
