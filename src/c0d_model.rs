@@ -30,7 +30,7 @@ impl C0dConfig {
     }
 
     pub fn validate(&self) -> Result<(), String> {
-        if self.schema_version != "c0d-native-adaptive-development/0.1"
+        if self.schema_version != "c0d-native-adaptive-development/0.2"
             || self.run_class != "DEVELOPMENT_ONLY"
             || self.contract_status != "REAL_LINUX_DEVELOPMENT_CANDIDATE"
             || self.capability_certificate_allowed
@@ -188,8 +188,8 @@ impl C0dScheduleConfig {
             || self.phase_shift_evaluation_request != self.evaluation_requests / 2
             || self.dominant_selector_buckets != 12
             || self.selector_bucket_count != 16
-            || self.max_drain_seconds != 30
-            || self.arm_timeout_seconds != 90
+            || self.max_drain_seconds != 60
+            || self.arm_timeout_seconds != 120
         {
             return Err("C0-D request schedule boundary changed".into());
         }

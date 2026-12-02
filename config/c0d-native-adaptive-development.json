@@ -1,8 +1,8 @@
 {
-  "schema_version": "c0d-native-adaptive-development/0.1",
+  "schema_version": "c0d-native-adaptive-development/0.2",
   "run_class": "DEVELOPMENT_ONLY",
   "contract_status": "REAL_LINUX_DEVELOPMENT_CANDIDATE",
-  "contract_source_sha256": "632757e1120decdf1c502097eca2c7fcf1b4aa9cfaeb7b42890197431492a25a",
+  "contract_source_sha256": "a42789da6cef2b726546d855faaea036174ac50020ae3a59e8b61382003127f5",
   "capability_certificate_allowed": false,
   "environment": {
     "environment_class": "WSL2_UBUNTU_24_04_EXT4",
@@ -38,8 +38,8 @@
     "dominant_selector_buckets": 12,
     "selector_bucket_count": 16,
     "request_seed": 15111065706836454659,
-    "max_drain_seconds": 30,
-    "arm_timeout_seconds": 90
+    "max_drain_seconds": 60,
+    "arm_timeout_seconds": 120
   },
   "cache": {
     "drop_retry_count": 5,
