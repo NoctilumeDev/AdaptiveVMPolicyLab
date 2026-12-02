@@ -1,0 +1,11 @@
+C0-D sidecar first WSL dataset preflight invocation failure
+
+Date: 2026-12-02
+Failure: bash conditional received an empty operand after host-shell expansion
+
+The first command embedded a Bash parameter expansion in a PowerShell-launched
+command string. The host consumed the variable before Bash received it. No
+dataset directory or experiment artifact was created.
+
+Minimal correction: use explicit absolute WSL paths for the preflight command.
+No source, contract, config, or experimental value changed.

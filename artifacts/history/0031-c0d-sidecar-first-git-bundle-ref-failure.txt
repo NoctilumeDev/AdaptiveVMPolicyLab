@@ -1,0 +1,12 @@
+C0-D sidecar first Git bundle transfer failure
+
+Date: 2026-12-02
+Failure: fatal: Refusing to create empty bundle.
+
+The first offline transfer command named only the raw commit object. Git bundle
+requires a positive ref selection for this complete-history transfer and treated
+the request as empty. The WSL checkout was not modified.
+
+Minimal correction: bundle the exact experiment branch ref, verify that its tip
+is c51e2698f3948bd7271fe48dd84f4edffd0f211c, then fetch that verified bundle
+inside WSL. No source or experiment boundary changed.
