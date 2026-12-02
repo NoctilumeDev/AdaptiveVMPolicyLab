@@ -1,0 +1,119 @@
+{
+  "schema_version": "0.1",
+  "plan_id": "adaptive-vm-policy-lab-c0d-native-adaptive-development",
+  "version": 1,
+  "subject": {
+    "id": "adaptive-vm-policy-lab-c0d-fixed-prefetch-layer",
+    "version": "0.2.0-development",
+    "source_ref": "58c0f23fd84982c6beff2665e1e44716ab67378d"
+  },
+  "question": "Under the frozen WSL2 mmap query workload, does Native Linux plus the fixed P1 + Abstention + CUMULATIVE one-page prefetch layer show an end-to-end utility signal relative to Native Linux while preserving correctness and the declared resource boundary?",
+  "baseline": {
+    "id": "c0d-native-linux-wsl2-v1",
+    "status": "VALID",
+    "fingerprint": "6c10faa7a2b1fd8a3d52d430835715085f7c64c703b78e87a476e5ba8e742e32",
+    "tolerances": {"measurement_gate_failures": 0}
+  },
+  "experiment_type": "A_B",
+  "variables": [
+    {
+      "name": "adaptive_prefetch_layer",
+      "role": "PRIMARY",
+      "value": "OFF_VS_FIXED_P1_ABSTENTION_CUMULATIVE_ON",
+      "source": "sealed C0-D Development plan"
+    },
+    {
+      "name": "run_class",
+      "role": "CONTROLLED",
+      "value": "DEVELOPMENT_ONLY",
+      "source": "C0-D config"
+    },
+    {
+      "name": "environment_class",
+      "role": "CONTROLLED",
+      "value": "WSL2_UBUNTU_24_04_EXT4",
+      "source": "qualified C0-D preflight"
+    },
+    {
+      "name": "io_control_mode",
+      "role": "CONTROLLED",
+      "value": "ROOT_ACCOUNTING_ONLY",
+      "source": "C0-D contract"
+    },
+    {
+      "name": "config_sha256",
+      "role": "CONTROLLED",
+      "value": "6c10faa7a2b1fd8a3d52d430835715085f7c64c703b78e87a476e5ba8e742e32",
+      "source": "C0-D config bytes"
+    },
+    {
+      "name": "contract_source_sha256",
+      "role": "CONTROLLED",
+      "value": "a42789da6cef2b726546d855faaea036174ac50020ae3a59e8b61382003127f5",
+      "source": "C0-D contract bytes"
+    },
+    {
+      "name": "dataset_sha256",
+      "role": "CONTROLLED",
+      "value": "196a4385d301d359e7eb2d757fac120eb70c3305cfc345cad7ad0341a451c798",
+      "source": "deterministic 256 MiB dataset bytes"
+    },
+    {
+      "name": "planned_interval_us",
+      "role": "CONTROLLED",
+      "value": 1000,
+      "source": "C0-D config"
+    },
+    {
+      "name": "arm_order",
+      "role": "CONTROLLED",
+      "value": "STABLE:NAAN;PHASE:ANNA",
+      "source": "C0-D config"
+    },
+    {
+      "name": "capability_certificate_allowed",
+      "role": "CONTROLLED",
+      "value": false,
+      "source": "C0-D contract"
+    }
+  ],
+  "required_evidence": ["automated.test-summary"],
+  "assertions": [
+    {"id": "suite-passed", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/suite_passed", "operator": "eq", "expected": true},
+    {"id": "zero-failures", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/failures", "operator": "eq", "expected": 0},
+    {"id": "eight-arms", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/arms_reconciled", "operator": "eq", "expected": 8},
+    {"id": "two-worlds", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/worlds_reconciled", "operator": "eq", "expected": 2},
+    {"id": "measurement-valid", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/measurement_valid", "operator": "eq", "expected": true},
+    {"id": "independent-reconciliation", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/independent_reconciliation_passed", "operator": "eq", "expected": true},
+    {"id": "correctness", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/query_correctness", "operator": "eq", "expected": true},
+    {"id": "cache-boundary", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/cache_boundary", "operator": "eq", "expected": true},
+    {"id": "development-only", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/development_only", "operator": "eq", "expected": true},
+    {"id": "no-capability", "severity": "HARD", "evidence_type": "automated.test-summary", "path": "/facts/capability_certificate_allowed", "operator": "eq", "expected": false}
+  ],
+  "random_seed": 15111065706836454659,
+  "resource_budget": {
+    "memory_soft_mb": 96,
+    "memory_hard_mb": 128,
+    "max_artifact_bytes": 4194304
+  },
+  "load_model": {"total_requests": 98304, "duration_seconds": 960},
+  "change_scope": {
+    "level": "L2_CONTRACT",
+    "owner": "AdaptiveVMPolicyLab",
+    "expected_blast_radius": "One fixed WSL2 Development comparison; no Confirmation, capability, A0, neighbor-protection, or production claim",
+    "consumers": ["C0-D mmap worker", "fixed adaptive sidecar", "VeriTrail Core 0.13.0"]
+  },
+  "reproduction_steps": [
+    "Check out the exact subject source on the WSL ext4 filesystem.",
+    "Run Linux format, strict Clippy, all tests, and release build with Rust 1.100.1.",
+    "Prepare the deterministic dataset and verify its bound digest.",
+    "Run all eight arms in the frozen transient cgroups and order.",
+    "Run Rust reconciliation and the independent Python reconciliation.",
+    "Evaluate the emitted evidence against this sealed plan."
+  ],
+  "cleanup_steps": [
+    "Let systemd collect every transient arm service.",
+    "Retain all failed and completed attempt identities without overwriting them.",
+    "Do not interpret a Development classification as a CapabilityCertificate or deployment authorization."
+  ]
+}
