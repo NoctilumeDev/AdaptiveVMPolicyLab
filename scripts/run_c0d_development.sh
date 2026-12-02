@@ -13,8 +13,9 @@ fi
 
 output_root=$1
 source_ref=$2
-repo_root=$(git rev-parse --show-toplevel)
-actual_ref=$(git -C "$repo_root" rev-parse HEAD)
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+repo_root=$(cd -- "$script_dir/.." && pwd -P)
+actual_ref=$(runuser -u avmlab -- git -C "$repo_root" rev-parse HEAD)
 config="$repo_root/config/c0d-native-adaptive-development.json"
 prepare="$repo_root/target/release/c0d_prepare"
 run_arm="$repo_root/target/release/c0d_run_arm"

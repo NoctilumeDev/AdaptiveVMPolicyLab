@@ -1,0 +1,20 @@
+C0-D Native/Adaptive Development attempt-001 setup failure
+
+Command boundary:
+- root invoked `scripts/run_c0d_development.sh` only to create transient systemd cgroups;
+- intended source: `cbc18e1d0d5c1696b4171aa04922442f8ae071f3`;
+- intended retained root: `/home/avmlab/experiments/c0d-development/attempt-001`.
+
+Observed result:
+- Git rejected root access to the `avmlab`-owned ext4 work tree as dubious ownership;
+- failure occurred before output-root creation, dataset preparation, cache manipulation, or any Native/Adaptive arm.
+
+Classification:
+- ORCHESTRATION_IDENTITY_SETUP_FAILURE
+- No workload or strategy-effect observation exists for attempt-001.
+- Git ownership protection remains enabled; no global `safe.directory` exception is allowed.
+
+Minimal correction:
+- derive the repository path from the script location without invoking Git as root;
+- read the exact source ref by running Git as `avmlab`;
+- rerun the unchanged experiment as a new attempt and source coordinate.
