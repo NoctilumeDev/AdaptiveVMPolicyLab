@@ -40,6 +40,9 @@ impl C0dConfig {
             "c0d-observer-decomposition-development/0.1" => {
                 self.contract_status == "REAL_LINUX_MECHANISM_DIAGNOSTIC_CANDIDATE"
             }
+            "c0d-policy-stage-decomposition-development/0.1" => {
+                self.contract_status == "REAL_LINUX_MECHANISM_DIAGNOSTIC_CANDIDATE"
+            }
             _ => false,
         };
         if !identity_valid
@@ -65,6 +68,7 @@ impl C0dConfig {
                 &self.schedule,
                 self.is_sidecar_decomposition(),
                 self.is_observer_decomposition(),
+                self.is_policy_stage_decomposition(),
             )?;
             if !ids.insert(world.world_id.as_str()) || !kinds.insert(world.world_kind) {
                 return Err("C0-D World identities and kinds must be unique".into());
@@ -93,8 +97,14 @@ impl C0dConfig {
         self.schema_version == "c0d-observer-decomposition-development/0.1"
     }
 
+    pub fn is_policy_stage_decomposition(&self) -> bool {
+        self.schema_version == "c0d-policy-stage-decomposition-development/0.1"
+    }
+
     pub fn is_mechanism_diagnostic(&self) -> bool {
-        self.is_sidecar_decomposition() || self.is_observer_decomposition()
+        self.is_sidecar_decomposition()
+            || self.is_observer_decomposition()
+            || self.is_policy_stage_decomposition()
     }
 }
 
@@ -281,6 +291,7 @@ pub enum C0dWorldKind {
 pub enum C0dArm {
     Native,
     ObserverOnly,
+    LearnOnly,
     Shadow,
     Adaptive,
 }
@@ -308,11 +319,18 @@ impl C0dWorldConfig {
         schedule: &C0dScheduleConfig,
         sidecar_decomposition: bool,
         observer_decomposition: bool,
+        policy_stage_decomposition: bool,
     ) -> Result<(), String> {
-        if sidecar_decomposition && observer_decomposition {
+        if usize::from(sidecar_decomposition)
+            + usize::from(observer_decomposition)
+            + usize::from(policy_stage_decomposition)
+            > 1
+        {
             return Err("C0-D diagnostic identities cannot overlap".into());
         }
-        let expected_arm_count = if sidecar_decomposition || observer_decomposition {
+        let expected_arm_count = if policy_stage_decomposition {
+            8
+        } else if sidecar_decomposition || observer_decomposition {
             6
         } else {
             4
@@ -345,17 +363,24 @@ impl C0dWorldConfig {
             .iter()
             .filter(|arm| **arm == C0dArm::ObserverOnly)
             .count();
+        let learn_only = self
+            .arm_order
+            .iter()
+            .filter(|arm| **arm == C0dArm::LearnOnly)
+            .count();
         let adaptive = self
             .arm_order
             .iter()
             .filter(|arm| **arm == C0dArm::Adaptive)
             .count();
         let arm_counts_valid = if sidecar_decomposition {
-            native == 2 && observer_only == 0 && shadow == 2 && adaptive == 2
+            native == 2 && observer_only == 0 && learn_only == 0 && shadow == 2 && adaptive == 2
         } else if observer_decomposition {
-            native == 2 && observer_only == 2 && shadow == 2 && adaptive == 0
+            native == 2 && observer_only == 2 && learn_only == 0 && shadow == 2 && adaptive == 0
+        } else if policy_stage_decomposition {
+            native == 2 && observer_only == 2 && learn_only == 2 && shadow == 2 && adaptive == 0
         } else {
-            native == 2 && observer_only == 0 && shadow == 0 && adaptive == 2
+            native == 2 && observer_only == 0 && learn_only == 0 && shadow == 0 && adaptive == 2
         };
         if !arm_counts_valid {
             return Err("each C0-D World has an invalid frozen arm count".into());
@@ -375,6 +400,17 @@ impl C0dWorldConfig {
                 C0dArm::ObserverOnly,
                 C0dArm::Shadow,
                 C0dArm::Shadow,
+                C0dArm::ObserverOnly,
+                C0dArm::Native,
+            ]
+        } else if policy_stage_decomposition {
+            vec![
+                C0dArm::Native,
+                C0dArm::ObserverOnly,
+                C0dArm::LearnOnly,
+                C0dArm::Shadow,
+                C0dArm::Shadow,
+                C0dArm::LearnOnly,
                 C0dArm::ObserverOnly,
                 C0dArm::Native,
             ]
@@ -402,6 +438,17 @@ impl C0dWorldConfig {
                 C0dArm::Native,
                 C0dArm::Native,
                 C0dArm::ObserverOnly,
+                C0dArm::Shadow,
+            ]
+        } else if policy_stage_decomposition {
+            vec![
+                C0dArm::Shadow,
+                C0dArm::LearnOnly,
+                C0dArm::ObserverOnly,
+                C0dArm::Native,
+                C0dArm::Native,
+                C0dArm::ObserverOnly,
+                C0dArm::LearnOnly,
                 C0dArm::Shadow,
             ]
         } else {
@@ -604,6 +651,10 @@ mod tests {
             "../config/c0d-observer-decomposition-development.json"
         ))
         .unwrap();
+        C0dConfig::from_bytes(include_bytes!(
+            "../config/c0d-policy-stage-decomposition-development.json"
+        ))
+        .unwrap();
     }
 
     #[test]
@@ -623,6 +674,16 @@ mod tests {
         ))
         .unwrap();
         config.worlds[0].arm_order.swap(0, 1);
+        assert!(config.validate().is_err());
+    }
+
+    #[test]
+    fn policy_stage_order_is_not_permutable() {
+        let mut config = C0dConfig::from_bytes(include_bytes!(
+            "../config/c0d-policy-stage-decomposition-development.json"
+        ))
+        .unwrap();
+        config.worlds[0].arm_order.swap(1, 2);
         assert!(config.validate().is_err());
     }
 }

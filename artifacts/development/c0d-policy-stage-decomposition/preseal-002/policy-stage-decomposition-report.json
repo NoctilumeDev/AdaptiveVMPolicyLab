@@ -1,0 +1,243 @@
+{
+  "schema_version": "c0d-policy-stage-diagnostic-report/0.1",
+  "run_class": "DEVELOPMENT_ONLY",
+  "source_ref": "b1ab5e0b27d7189c92d5828ba1a7d4467c899db6",
+  "config_sha256": "3b14f2d71ef5334243320250ff5ff4df9aff794f10531cbbc143a9bdc49662ff",
+  "dataset_sha256": "196a4385d301d359e7eb2d757fac120eb70c3305cfc345cad7ad0341a451c798",
+  "capability_certificate_allowed": false,
+  "worlds": [
+    {
+      "world_id": "C0P-STABLE-LOCALITY-V1",
+      "arm_order": [
+        "NATIVE",
+        "OBSERVER_ONLY",
+        "LEARN_ONLY",
+        "SHADOW",
+        "SHADOW",
+        "LEARN_ONLY",
+        "OBSERVER_ONLY",
+        "NATIVE"
+      ],
+      "quartets": [
+        {
+          "quartet_index": 0,
+          "native_order_index": 0,
+          "observer_only_order_index": 1,
+          "learn_only_order_index": 2,
+          "shadow_order_index": 3,
+          "observer_vs_native": {
+            "p99_change_percent": 8.00103332519305,
+            "completion_span_change_percent": 6.271615995438187,
+            "process_cpu_change_percent": 30.74441390124329,
+            "max_rss_change_percent": -0.06428006329113924,
+            "cgroup_peak_change_percent": 0.2556714419057668,
+            "policy_thread_cpu_delta_ns": 1063477000
+          },
+          "learn_vs_observer": {
+            "p99_change_percent": 12.267607123782184,
+            "completion_span_change_percent": 9.673257438713696,
+            "process_cpu_change_percent": 9.228422295091676,
+            "max_rss_change_percent": 1.8999554697936767,
+            "cgroup_peak_change_percent": 0.0,
+            "policy_thread_cpu_delta_ns": 284998000
+          },
+          "shadow_vs_learn": {
+            "p99_change_percent": 9.991170615582687,
+            "completion_span_change_percent": 8.049848954468695,
+            "process_cpu_change_percent": 5.096765651195362,
+            "max_rss_change_percent": -0.09225540179655256,
+            "cgroup_peak_change_percent": -0.004047927461139896,
+            "policy_thread_cpu_delta_ns": 444681000
+          },
+          "shadow_vs_native": {
+            "p99_change_percent": 33.36448771734152,
+            "completion_span_change_percent": 25.933766160154935,
+            "process_cpu_change_percent": 50.08875465551441,
+            "max_rss_change_percent": 1.740506329113924,
+            "cgroup_peak_change_percent": 0.2516131650501197,
+            "policy_thread_cpu_delta_ns": 1793156000
+          }
+        },
+        {
+          "quartet_index": 1,
+          "native_order_index": 7,
+          "observer_only_order_index": 6,
+          "learn_only_order_index": 5,
+          "shadow_order_index": 4,
+          "observer_vs_native": {
+            "p99_change_percent": 1.310233635457267,
+            "completion_span_change_percent": 1.1495374962540534,
+            "process_cpu_change_percent": 31.163836967066427,
+            "max_rss_change_percent": 1.0715709728867624,
+            "cgroup_peak_change_percent": 0.0,
+            "policy_thread_cpu_delta_ns": 1037645000
+          },
+          "learn_vs_observer": {
+            "p99_change_percent": 21.640646976655823,
+            "completion_span_change_percent": 16.921122171558995,
+            "process_cpu_change_percent": 11.341812466200215,
+            "max_rss_change_percent": 1.8048227230139553,
+            "cgroup_peak_change_percent": 0.004048091324940291,
+            "policy_thread_cpu_delta_ns": 363040000
+          },
+          "shadow_vs_learn": {
+            "p99_change_percent": 7.863614467282652,
+            "completion_span_change_percent": 6.63637680674327,
+            "process_cpu_change_percent": 6.749429785196656,
+            "max_rss_change_percent": 0.16468878663114556,
+            "cgroup_peak_change_percent": 0.0,
+            "policy_thread_cpu_delta_ns": 371251000
+          },
+          "shadow_vs_native": {
+            "p99_change_percent": 32.92510361436723,
+            "completion_span_change_percent": 26.113696910455626,
+            "process_cpu_change_percent": 55.89707368964791,
+            "max_rss_change_percent": 3.0651913875598087,
+            "cgroup_peak_change_percent": 0.004048091324940291,
+            "policy_thread_cpu_delta_ns": 1771936000
+          }
+        }
+      ],
+      "observer_overhead_consistent": true,
+      "grid_overhead_consistent": true,
+      "decision_overhead_consistent": true,
+      "total_regression_reproduced": true,
+      "classification": "GRID_AND_DECISION_OVERHEAD_CONSISTENT"
+    },
+    {
+      "world_id": "C0P-FROZEN-PHASE-SHIFT-V1",
+      "arm_order": [
+        "SHADOW",
+        "LEARN_ONLY",
+        "OBSERVER_ONLY",
+        "NATIVE",
+        "NATIVE",
+        "OBSERVER_ONLY",
+        "LEARN_ONLY",
+        "SHADOW"
+      ],
+      "quartets": [
+        {
+          "quartet_index": 0,
+          "native_order_index": 3,
+          "observer_only_order_index": 2,
+          "learn_only_order_index": 1,
+          "shadow_order_index": 0,
+          "observer_vs_native": {
+            "p99_change_percent": 7.199057329116271,
+            "completion_span_change_percent": 5.721411738600217,
+            "process_cpu_change_percent": 30.929292108240052,
+            "max_rss_change_percent": -0.7092198581560284,
+            "cgroup_peak_change_percent": -0.004047927461139896,
+            "policy_thread_cpu_delta_ns": 1090499000
+          },
+          "learn_vs_observer": {
+            "p99_change_percent": 16.549989698728247,
+            "completion_span_change_percent": 12.93548827115782,
+            "process_cpu_change_percent": 8.41457810754976,
+            "max_rss_change_percent": 1.4285714285714286,
+            "cgroup_peak_change_percent": 0.0,
+            "policy_thread_cpu_delta_ns": 268222000
+          },
+          "shadow_vs_learn": {
+            "p99_change_percent": -8.340758799606876,
+            "completion_span_change_percent": -6.763516075495408,
+            "process_cpu_change_percent": 3.0379983863420246,
+            "max_rss_change_percent": 7.839397496087637,
+            "cgroup_peak_change_percent": 0.0,
+            "policy_thread_cpu_delta_ns": 290804000
+          },
+          "shadow_vs_native": {
+            "p99_change_percent": 14.519505337399924,
+            "completion_span_change_percent": 11.32155776909137,
+            "process_cpu_change_percent": 46.25877020464052,
+            "max_rss_change_percent": 8.604215918045705,
+            "cgroup_peak_change_percent": -0.004047927461139896,
+            "policy_thread_cpu_delta_ns": 1649525000
+          }
+        },
+        {
+          "quartet_index": 1,
+          "native_order_index": 4,
+          "observer_only_order_index": 5,
+          "learn_only_order_index": 6,
+          "shadow_order_index": 7,
+          "observer_vs_native": {
+            "p99_change_percent": 14.254202980215629,
+            "completion_span_change_percent": 11.065855809786628,
+            "process_cpu_change_percent": 36.662618895673475,
+            "max_rss_change_percent": -0.47393364928909953,
+            "cgroup_peak_change_percent": 0.0,
+            "policy_thread_cpu_delta_ns": 1021410000
+          },
+          "learn_vs_observer": {
+            "p99_change_percent": 7.790196498255329,
+            "completion_span_change_percent": 6.138421177295781,
+            "process_cpu_change_percent": 6.991061870258957,
+            "max_rss_change_percent": 0.8184523809523809,
+            "cgroup_peak_change_percent": 0.0,
+            "policy_thread_cpu_delta_ns": 291266000
+          },
+          "shadow_vs_learn": {
+            "p99_change_percent": 17.044454619682707,
+            "completion_span_change_percent": 13.573563492272541,
+            "process_cpu_change_percent": 5.924445525777794,
+            "max_rss_change_percent": 0.9102091020910209,
+            "cgroup_peak_change_percent": 0.0,
+            "policy_thread_cpu_delta_ns": 426519000
+          },
+          "shadow_vs_native": {
+            "p99_change_percent": 44.14589899412409,
+            "completion_span_change_percent": 33.88454376286239,
+            "process_cpu_change_percent": 54.879321039612044,
+            "max_rss_change_percent": 1.253949447077409,
+            "cgroup_peak_change_percent": 0.0,
+            "policy_thread_cpu_delta_ns": 1739195000
+          }
+        }
+      ],
+      "observer_overhead_consistent": true,
+      "grid_overhead_consistent": true,
+      "decision_overhead_consistent": false,
+      "total_regression_reproduced": true,
+      "classification": "GRID_OVERHEAD_CONSISTENT"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "C0P-RECONCILE-ARM-COUNT",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0P-RECONCILE-IDENTITIES",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0P-RECONCILE-FROZEN-ORDER",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0P-RECONCILE-LATENCIES",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0P-RECONCILE-MEASUREMENT-VALIDITY",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0P-RECONCILE-ARM-SEMANTICS",
+      "passed": true,
+      "detail": "PASS"
+    }
+  ],
+  "gates_passed": 6,
+  "gates_failed": 0,
+  "overall_valid": true,
+  "interpretation": "DEVELOPMENT_MECHANISM_DIAGNOSTIC_ONLY",
+  "boundary": "No tuning, Confirmation, CapabilityCertificate, A0 admission, inline execution, readahead action, neighbor-protection, bare-metal, or universal-cause claim."
+}

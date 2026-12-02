@@ -1,0 +1,20 @@
+C0-D policy-stage qualification first push timeout
+
+Command boundary:
+- branch: experiment/c0d-policy-stage-decomposition-development
+- local head before failure record: 66895dd
+- remote: https://github.com/NoctilumeDev/AdaptiveVMPolicyLab.git
+
+Observed result:
+- `git push origin experiment/c0d-policy-stage-decomposition-development` remained connected without progress output and then failed after 300048 ms;
+- Git reported `Connection timed out`;
+- the remote did not confirm an updated branch tip.
+
+Classification:
+- EXTERNAL_GIT_TRANSPORT_TIMEOUT
+- Local commits, retained evidence, qualification results, and delivery gates remain unchanged.
+
+Correction:
+- retain this first transmission failure;
+- retry the same non-force push without altering experiment or evidence state;
+- verify the exact remote branch tip after any successful retry.

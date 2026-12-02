@@ -32,7 +32,9 @@ Current state:
 - C0-D sidecar decomposition: qualified only for source `c51e2698f3948bd7271fe48dd84f4edffd0f211c`, config `8df9410d0436d79a7ae0d681af00b2790c63fd151c4cddf5e69ceacb47cd9dcc`, dataset `196a4385d301d359e7eb2d757fac120eb70c3305cfc345cad7ad0341a451c798`, and sealed plan version 1; attempt-001 and VeriTrail run-001 are independently reconciled `PASS`
 - Sidecar diagnostic interpretation: both frozen Worlds are `SIDECAR_OVERHEAD_CONSISTENT`; Shadow regresses against Native in all four trios, Adaptive recovers part of that cost against Shadow in all four trios, and Adaptive still regresses against Native in all four trios. This is a narrow Development diagnosis, not an inline-execution or universal-cause claim
 - C0-D observer decomposition: qualified only for source `c09e04f7c69afaad27ce70b1211e20d1583fd3c5`, config `f537d6121c93aa79d68f5817cd312e1094f314b93ee7e71800112507f4c81a27`, dataset `196a4385d301d359e7eb2d757fac120eb70c3305cfc345cad7ad0341a451c798`, and sealed plan version 1; formal attempt-001 is independently reconciled and VeriTrail run-001 is `COMPLETED / PASS`
-- Observer diagnostic interpretation: the formal run classifies both Worlds as `COMBINED_OVERHEAD_CONSISTENT`, but the retained pre-seal run contains one negative ObserverOnly-minus-Native marginal. Across both runs, the full-policy `SHADOW - OBSERVER_ONLY` marginal is the stable regression; Observer transport alone is not claimed universally harmful
+- Observer diagnostic interpretation: the formal run classifies both Worlds as `COMBINED_OVERHEAD_CONSISTENT`, but the retained pre-seal run contains one negative ObserverOnly-minus-Native marginal. Across both runs, the full-policy `SHADOW - OBSERVER_ONLY` marginal is the stable regression; the ObserverOnly path is not claimed universally harmful
+- C0-D policy-stage decomposition: qualified only for source `b1ab5e0b27d7189c92d5828ba1a7d4467c899db6`, config `3b14f2d71ef5334243320250ff5ff4df9aff794f10531cbbc143a9bdc49662ff`, dataset `196a4385d301d359e7eb2d757fac120eb70c3305cfc345cad7ad0341a451c798`, and sealed plan version 2 (`70b3bafbf92d4878878d501b343761d37bc2a724c954c1abd1b09690c464f8fd`); formal attempt-001 is independently reconciled and VeriTrail run-001 is `COMPLETED / PASS`
+- Policy-stage diagnostic interpretation: Stable locality is `MIXED_OR_NULL`, while frozen phase shift is `GRID_OVERHEAD_CONSISTENT`. The complete Shadow path still regresses against Native in all four formal quartets, but no internal stage obtains a universal-cause claim
 - confirmation or universal strategy effect claims: forbidden
 
 The M0 composition slice implements P0 and F0-F3. M1 adds one isolated P1-versus-P2 capability witness. The repository does not provide a generic Predictor platform, model asynchronous I/O, select a system-level winner, or perform confirmation statistics.
@@ -201,6 +203,25 @@ Completion-span deltas have the same direction in all four formal trios. Process
 The retained pre-seal setup run is deliberately not hidden: its phase-shift trio 0 measured ObserverOnly `9.72%` faster than Native even though process CPU was higher. Thus the formal `COMBINED_OVERHEAD_CONSISTENT` label is valid only for formal attempt-001; the broader retained evidence does not support a universal observer-overhead claim. The full-policy `SHADOW - OBSERVER_ONLY` marginal does regress in all eight pre-seal and formal trios, making policy work the more stable next optimization target in this coordinate.
 
 These results remain bound to this hardware, WSL2 kernel, mmap workload, one-millisecond arrival process, memory envelope, and implementation hashes. They do not establish behavior on native Linux, other storage, or another business workload. No CapabilityCertificate exists, and A0, inline execution, tuning, Confirmation, or production authority remain unauthorized.
+
+## C0-D policy-stage decomposition development observation
+
+The retained observer diagnostic found that `SHADOW - OBSERVER_ONLY` regressed in all eight pre-seal and formal trios. A third bounded diagnostic therefore inserted `LEARN_ONLY` between ObserverOnly and Shadow. LearnOnly performs the unchanged cumulative first-order Grid update but does no dataset mapping, ranking, residency inspection, qualification, proposal recording, or action. The formal experiment contains two mirrored Native/ObserverOnly/LearnOnly/Shadow quartets per World; Adaptive and `readahead` remain absent.
+
+The formal post-seal P99 marginals are shown below. Positive values mean regression relative to the immediately preceding stage, except the final column, which compares the complete Shadow path with Native.
+
+| World | Quartet | ObserverOnly vs Native | LearnOnly vs ObserverOnly | Shadow vs LearnOnly | Shadow vs Native |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stable locality | 0 | `+23.228%` | `+0.552%` | `-4.849%` | `+17.901%` |
+| Stable locality | 1 | `-8.064%` | `+15.071%` | `-0.586%` | `+5.172%` |
+| Frozen phase shift | 0 | `+9.215%` | `+19.947%` | `+3.388%` | `+35.437%` |
+| Frozen phase shift | 1 | `+10.008%` | `+16.682%` | `-0.133%` | `+28.188%` |
+
+Rust and independently implemented Python reconciliation agree on all sixteen arms, four quartets, identities, percentiles, and classifications. VeriTrail passes all fourteen hard assertions with no missing evidence or contamination, and a second independent reconciler verifies the retained bundle bytes.
+
+The formal evidence classifies Stable locality as `MIXED_OR_NULL`: the ObserverOnly and Grid marginals change substantially across the mirrored quartets, and the later decision path does not regress in either one. Frozen phase shift is `GRID_OVERHEAD_CONSISTENT`: Grid maintenance regresses by more than the inherited one-percent diagnostic threshold in both quartets, while the decision-stage marginal is mixed. The complete Shadow path still regresses against Native in all four formal quartets.
+
+This narrows the diagnosis without establishing a universal cause. In this coordinate, cumulative Grid maintenance is a stable cost only in the phase-shift World; observer, Grid, and decision marginals are not interchangeable with a production cost model, and the valid pre-seal run did not reproduce every formal stage classification. No CapabilityCertificate exists, and the result does not authorize tuning, inline execution, A0, Confirmation, native-Linux claims, or production use.
 
 ## Method
 

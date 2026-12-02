@@ -1,0 +1,20 @@
+C0-D policy-stage decomposition first WSL source fetch failure
+
+Command boundary:
+- WSL distro: AdaptiveVMPolicyLab-Ubuntu-24.04
+- ext4 checkout: /home/avmlab/src/AdaptiveVMPolicyLab
+- requested source abbreviation: 774d48e
+- WSL checkout origin: /mnt/c/Users/lenovo/Desktop/GitHubProjects/AdaptiveVMPolicyLab
+
+Observed result:
+- `git fetch origin 774d48e` failed with `fatal: couldn't find remote ref 774d48e`.
+- no checkout change, build, dataset preparation, or experiment arm execution occurred.
+
+Classification:
+- SETUP_SOURCE_REF_FETCH_FAILURE
+- This is not a source, harness, experiment, or effect result.
+
+Correction:
+- fetch the explicit branch ref from the local origin;
+- detach only after verifying the full source commit identity;
+- retain this failure without overwriting it.

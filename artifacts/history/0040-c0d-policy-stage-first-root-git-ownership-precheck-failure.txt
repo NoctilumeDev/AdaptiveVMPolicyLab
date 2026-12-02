@@ -1,0 +1,21 @@
+C0-D policy-stage decomposition first root Git ownership precheck failure
+
+Command boundary:
+- WSL distro: AdaptiveVMPolicyLab-Ubuntu-24.04
+- ext4 checkout: /home/avmlab/src/AdaptiveVMPolicyLab
+- intended source: 774d48e5db09454eeab2b3d5f4e63027be263428
+- output root: /home/avmlab/experiments/c0d-policy-stage/preseal-001
+
+Observed result:
+- an extra root-shell `git rev-parse HEAD` precheck failed with Git dubious-ownership protection;
+- the checkout is an ext4 directory owned by avmlab, and the output root remained absent;
+- no dataset preparation, transient cgroup, or experiment arm execution occurred.
+
+Classification:
+- SETUP_REDUNDANT_ROOT_GIT_PRECHECK_FAILURE
+- This is not a source, build, harness, experiment, or effect result.
+
+Correction:
+- remove the redundant root-owned Git precheck;
+- rely on the orchestration script's existing `runuser -u avmlab` full-SHA check before any output is created;
+- do not weaken Git safe-directory or filesystem ownership protections.

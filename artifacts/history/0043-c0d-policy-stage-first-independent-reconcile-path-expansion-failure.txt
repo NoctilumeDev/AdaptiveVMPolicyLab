@@ -1,0 +1,19 @@
+C0-D policy-stage preseal-002 first independent reconciliation path-expansion failure
+
+Coordinates:
+- source: b1ab5e0b27d7189c92d5828ba1a7d4467c899db6
+- completed WSL run: /home/avmlab/experiments/c0d-policy-stage/preseal-002
+- intended output: independent-reconciliation.json
+
+Observed result:
+- PowerShell-to-WSL quoting removed the Bash output-root variable before Python received its arguments;
+- the independent reconciler attempted to read `/dataset/dataset-manifest.json` and exited before reading any arm report;
+- no independent reconciliation output was created or overwritten.
+
+Classification:
+- SETUP_RECONCILER_ARGUMENT_EXPANSION_FAILURE
+- This is not an independent reconciliation, harness, experiment, or effect result.
+
+Correction:
+- invoke the independent reconciler with literal absolute WSL paths and no intermediate shell variable;
+- retain the completed Rust run unchanged.

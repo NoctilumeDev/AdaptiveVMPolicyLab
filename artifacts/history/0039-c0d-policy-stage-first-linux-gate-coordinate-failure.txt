@@ -1,0 +1,17 @@
+C0-D policy-stage decomposition first Linux gate coordinate failure
+
+Command boundary:
+- intended source: Windows branch commit 774d48e5db09454eeab2b3d5f4e63027be263428
+- manually supplied precondition: 774d48e30ab007f3fe7934ba536d51608a3743b2
+
+Observed result:
+- the full-SHA precondition failed before Rust or Python gates executed;
+- no build, dataset preparation, or experiment arm execution occurred.
+
+Classification:
+- SETUP_MANUAL_COORDINATE_TRANSCRIPTION_FAILURE
+- This is not a source, build, harness, experiment, or effect result.
+
+Correction:
+- read the exact full SHA from both Windows and WSL checkouts;
+- rerun the Linux gates only after byte-identical coordinates are observed.

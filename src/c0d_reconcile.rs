@@ -181,6 +181,7 @@ fn arm_name(arm: C0dArm) -> &'static str {
     match arm {
         C0dArm::Native => "NATIVE",
         C0dArm::ObserverOnly => "OBSERVER_ONLY",
+        C0dArm::LearnOnly => "LEARN_ONLY",
         C0dArm::Shadow => "SHADOW",
         C0dArm::Adaptive => "ADAPTIVE",
     }

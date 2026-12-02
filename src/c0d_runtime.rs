@@ -39,6 +39,16 @@ struct PhaseExecution {
     policy_error: Option<String>,
 }
 
+fn arm_report_schema_version(config: &C0dConfig) -> &'static str {
+    if config.is_observer_decomposition() || config.is_policy_stage_decomposition() {
+        "c0d-arm-report/0.3"
+    } else if config.is_sidecar_decomposition() {
+        "c0d-arm-report/0.2"
+    } else {
+        "c0d-arm-report/0.1"
+    }
+}
+
 #[allow(clippy::too_many_arguments)]
 pub fn run_arm(
     config: &C0dConfig,
@@ -108,13 +118,7 @@ pub fn run_arm(
     let gates_passed = gates.iter().filter(|gate| gate.passed).count();
     let gates_failed = gates.len() - gates_passed;
     Ok(C0dArmReport {
-        schema_version: if config.is_observer_decomposition() {
-            "c0d-arm-report/0.3".into()
-        } else if config.is_sidecar_decomposition() {
-            "c0d-arm-report/0.2".into()
-        } else {
-            "c0d-arm-report/0.1".into()
-        },
+        schema_version: arm_report_schema_version(config).into(),
         run_class: config.run_class.clone(),
         source_ref: source_ref.into(),
         config_sha256: config_sha256.into(),
@@ -570,7 +574,9 @@ fn arm_gates(
     policy_error: Option<&str>,
 ) -> Vec<C0dGateResult> {
     let mut gates = Vec::new();
-    let contract: &[u8] = if config.is_observer_decomposition() {
+    let contract: &[u8] = if config.is_policy_stage_decomposition() {
+        include_bytes!("../docs/c0d-policy-stage-decomposition-development-contract.md")
+    } else if config.is_observer_decomposition() {
         include_bytes!("../docs/c0d-observer-decomposition-development-contract.md")
     } else if config.is_sidecar_decomposition() {
         include_bytes!("../docs/c0d-sidecar-decomposition-development-contract.md")
@@ -674,6 +680,28 @@ fn arm_gates(
                 && policy.metadata_rejections == 0
                 && policy.prefetch_bytes == 0
         }
+        C0dArm::LearnOnly => {
+            policy_error.is_none()
+                && !policy.thread_failed
+                && policy.observer_events_dropped == 0
+                && policy.observer_events_processed == policy.observer_events_sent
+                && policy.contiguous_transitions == expected_transitions
+                && policy.gap_resets == 0
+                && policy.stale_resets == 0
+                && policy.unknown_decisions == 0
+                && policy.resident_candidate_skips == 0
+                && policy.qualification_passes == 0
+                && policy.shadow_actions_suppressed == 0
+                && policy.readahead_attempts == 0
+                && policy.readahead_successes == 0
+                && policy.readahead_failures == 0
+                && policy.metadata_rows > 0
+                && policy.metadata_rows <= config.policy.maximum_rows
+                && policy.metadata_edges > 0
+                && policy.metadata_edges <= config.policy.maximum_edges
+                && policy.metadata_rejections == 0
+                && policy.prefetch_bytes == 0
+        }
         C0dArm::Shadow => {
             policy_error.is_none()
                 && !policy.thread_failed
@@ -767,5 +795,15 @@ mod tests {
     fn signed_lead_preserves_late_actions() {
         assert_eq!(signed_difference(100, 70), 30);
         assert_eq!(signed_difference(70, 100), -30);
+    }
+
+    #[test]
+    fn policy_stage_uses_the_reconciler_arm_report_schema() {
+        let config = C0dConfig::from_bytes(include_bytes!(
+            "../config/c0d-policy-stage-decomposition-development.json"
+        ))
+        .expect("policy-stage config must decode");
+
+        assert_eq!(arm_report_schema_version(&config), "c0d-arm-report/0.3");
     }
 }

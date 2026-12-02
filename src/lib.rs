@@ -7,6 +7,7 @@ pub mod c0d_linux;
 pub mod c0d_model;
 pub mod c0d_observer_reconcile;
 pub mod c0d_policy;
+pub mod c0d_policy_stage_reconcile;
 pub mod c0d_preflight;
 pub mod c0d_reconcile;
 pub mod c0d_reference;
