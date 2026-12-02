@@ -1,0 +1,19 @@
+C0-D policy-stage VeriTrail plan version 1 identifier-length failure
+
+Installed product:
+- VeriTrail Core 0.13.0 from the repository's isolated virtual environment.
+
+Observed result:
+- `seal` rejected plan version 1 with `plan_id must be a 2-64 character lowercase identifier`;
+- no sealed plan or formal post-seal experiment output was created;
+- the rejected candidate is retained as `veritrail/c0d-policy-stage-decomposition-development-plan-v1.rejected.json` with SHA-256 `7a339b017d0872906c140c5c64f9781c36cb0232ca0a2bd65178fd88a692debe`.
+
+Classification:
+- PLAN_SCHEMA_VALIDATION_FAILURE
+- The installed-product gate is working and must not be bypassed.
+- Experiment source, config, dataset, arm order, variables, and assertions remain unchanged.
+
+Correction:
+- shorten only the plan identifier to a valid lowercase identifier;
+- increment the candidate plan version to 2 before sealing;
+- retain the rejected version 1 bytes unchanged.
