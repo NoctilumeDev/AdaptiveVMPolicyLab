@@ -30,9 +30,17 @@ impl C0dConfig {
     }
 
     pub fn validate(&self) -> Result<(), String> {
-        if self.schema_version != "c0d-native-adaptive-development/0.2"
+        let identity_valid = match self.schema_version.as_str() {
+            "c0d-native-adaptive-development/0.2" => {
+                self.contract_status == "REAL_LINUX_DEVELOPMENT_CANDIDATE"
+            }
+            "c0d-sidecar-decomposition-development/0.1" => {
+                self.contract_status == "REAL_LINUX_MECHANISM_DIAGNOSTIC_CANDIDATE"
+            }
+            _ => false,
+        };
+        if !identity_valid
             || self.run_class != "DEVELOPMENT_ONLY"
-            || self.contract_status != "REAL_LINUX_DEVELOPMENT_CANDIDATE"
             || self.capability_certificate_allowed
         {
             return Err("unsupported C0-D development identity or authority".into());
@@ -50,7 +58,7 @@ impl C0dConfig {
         let mut ids = BTreeSet::new();
         let mut kinds = BTreeSet::new();
         for world in &self.worlds {
-            world.validate(&self.schedule)?;
+            world.validate(&self.schedule, self.is_sidecar_decomposition())?;
             if !ids.insert(world.world_id.as_str()) || !kinds.insert(world.world_kind) {
                 return Err("C0-D World identities and kinds must be unique".into());
             }
@@ -68,6 +76,10 @@ impl C0dConfig {
             .iter()
             .find(|world| world.world_id == world_id)
             .ok_or_else(|| format!("unknown C0-D World: {world_id}"))
+    }
+
+    pub fn is_sidecar_decomposition(&self) -> bool {
+        self.schema_version == "c0d-sidecar-decomposition-development/0.1"
     }
 }
 
@@ -253,6 +265,7 @@ pub enum C0dWorldKind {
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
 pub enum C0dArm {
     Native,
+    Shadow,
     Adaptive,
 }
 
@@ -274,9 +287,14 @@ pub struct C0dWorldConfig {
 }
 
 impl C0dWorldConfig {
-    fn validate(&self, schedule: &C0dScheduleConfig) -> Result<(), String> {
+    fn validate(
+        &self,
+        schedule: &C0dScheduleConfig,
+        sidecar_decomposition: bool,
+    ) -> Result<(), String> {
+        let expected_arm_count = if sidecar_decomposition { 6 } else { 4 };
         if self.world_id.trim().is_empty()
-            || self.arm_order.len() != 4
+            || self.arm_order.len() != expected_arm_count
             || [
                 self.warmup_dominant_selector,
                 self.evaluation_first_dominant_selector,
@@ -293,22 +311,59 @@ impl C0dWorldConfig {
             .iter()
             .filter(|arm| **arm == C0dArm::Native)
             .count();
-        let adaptive = self.arm_order.len() - native;
-        if native != 2 || adaptive != 2 {
-            return Err("each C0-D World requires two Native and two Adaptive arms".into());
+        let shadow = self
+            .arm_order
+            .iter()
+            .filter(|arm| **arm == C0dArm::Shadow)
+            .count();
+        let adaptive = self
+            .arm_order
+            .iter()
+            .filter(|arm| **arm == C0dArm::Adaptive)
+            .count();
+        if native != 2 || adaptive != 2 || shadow != usize::from(sidecar_decomposition) * 2 {
+            return Err("each C0-D World has an invalid frozen arm count".into());
         }
+        let stable_order = if sidecar_decomposition {
+            vec![
+                C0dArm::Native,
+                C0dArm::Shadow,
+                C0dArm::Adaptive,
+                C0dArm::Adaptive,
+                C0dArm::Shadow,
+                C0dArm::Native,
+            ]
+        } else {
+            vec![
+                C0dArm::Native,
+                C0dArm::Adaptive,
+                C0dArm::Adaptive,
+                C0dArm::Native,
+            ]
+        };
+        let phase_order = if sidecar_decomposition {
+            vec![
+                C0dArm::Adaptive,
+                C0dArm::Shadow,
+                C0dArm::Native,
+                C0dArm::Native,
+                C0dArm::Shadow,
+                C0dArm::Adaptive,
+            ]
+        } else {
+            vec![
+                C0dArm::Adaptive,
+                C0dArm::Native,
+                C0dArm::Native,
+                C0dArm::Adaptive,
+            ]
+        };
         match self.world_kind {
             C0dWorldKind::StableLocality
                 if self.warmup_dominant_selector != 0
                     || self.evaluation_first_dominant_selector != 0
                     || self.evaluation_second_dominant_selector != 0
-                    || self.arm_order
-                        != [
-                            C0dArm::Native,
-                            C0dArm::Adaptive,
-                            C0dArm::Adaptive,
-                            C0dArm::Native,
-                        ] =>
+                    || self.arm_order != stable_order =>
             {
                 return Err("stable C0-D World changed".into());
             }
@@ -316,13 +371,7 @@ impl C0dWorldConfig {
                 if self.warmup_dominant_selector != 0
                     || self.evaluation_first_dominant_selector != 0
                     || self.evaluation_second_dominant_selector != 3
-                    || self.arm_order
-                        != [
-                            C0dArm::Adaptive,
-                            C0dArm::Native,
-                            C0dArm::Native,
-                            C0dArm::Adaptive,
-                        ] =>
+                    || self.arm_order != phase_order =>
             {
                 return Err("phase-shift C0-D World changed".into());
             }
@@ -362,6 +411,7 @@ pub struct C0dPhaseReport {
 }
 
 #[derive(Clone, Debug, Default, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(default)]
 pub struct C0dPolicyReport {
     pub observer_events_sent: u64,
     pub observer_events_dropped: u64,
@@ -372,6 +422,7 @@ pub struct C0dPolicyReport {
     pub unknown_decisions: u64,
     pub resident_candidate_skips: u64,
     pub qualification_passes: u64,
+    pub shadow_actions_suppressed: u64,
     pub readahead_attempts: u64,
     pub readahead_successes: u64,
     pub readahead_failures: u64,
@@ -384,6 +435,8 @@ pub struct C0dPolicyReport {
     pub actions_after_next_demand: u64,
     pub issue_lead_p50_ns: i64,
     pub issue_lead_p99_ns: i64,
+    pub proposal_lead_p50_ns: i64,
+    pub proposal_lead_p99_ns: i64,
     pub observation_opportunity_p50_ns: i64,
     pub observation_opportunity_p99_ns: i64,
     pub thread_cpu_ns: u64,
@@ -477,4 +530,31 @@ pub struct C0dDevelopmentReport {
     pub overall_valid: bool,
     pub interpretation: String,
     pub boundary: String,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn accepts_both_frozen_c0d_contracts() {
+        C0dConfig::from_bytes(include_bytes!(
+            "../config/c0d-native-adaptive-development.json"
+        ))
+        .unwrap();
+        C0dConfig::from_bytes(include_bytes!(
+            "../config/c0d-sidecar-decomposition-development.json"
+        ))
+        .unwrap();
+    }
+
+    #[test]
+    fn sidecar_order_is_not_permutable() {
+        let mut config = C0dConfig::from_bytes(include_bytes!(
+            "../config/c0d-sidecar-decomposition-development.json"
+        ))
+        .unwrap();
+        config.worlds[0].arm_order.swap(0, 1);
+        assert!(config.validate().is_err());
+    }
 }

@@ -1,0 +1,13 @@
+C0-D sidecar first WSL dataset preflight ownership failure
+
+Date: 2026-12-02
+Failure: Permission denied creating the preflight parent under the retained
+root-owned experiment directory
+
+The non-root avmlab process correctly lacked authority to create a new peer
+directory under /home/avmlab/experiments. No dataset was written.
+
+Minimal correction: root created only the exact new preflight directory and
+assigned it to avmlab; dataset preparation then ran as avmlab. The resulting
+dataset SHA-256 was 196a4385d301d359e7eb2d757fac120eb70c3305cfc345cad7ad0341a451c798.
+No experiment arm was run and no broad ownership exception was added.

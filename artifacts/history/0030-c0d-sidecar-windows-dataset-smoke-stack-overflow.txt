@@ -1,0 +1,14 @@
+C0-D sidecar Windows dataset smoke first failure
+
+Date: 2026-12-02
+Command: cargo run --locked --release --bin c0d_prepare -- <sidecar-config> <new-output>
+Platform: Windows host
+Failure: STATUS_STACK_OVERFLOW while building the 256 MiB dataset
+
+The real C0-D execution contract is WSL2 Ubuntu on ext4, and the identical page
+format and dataset size were already generated there by the qualified C0-D run.
+This host-only smoke failure occurred before a manifest was written.
+
+No experiment was run and no contract value was changed. The exact candidate is
+instead required to pass Linux format, Clippy, tests, release build, shell syntax,
+and dataset identity preflight before its VeriTrail plan can be sealed.

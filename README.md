@@ -29,6 +29,8 @@ Current state:
 - C0-D WSL environment preflight: qualified only for source `787a70601528cb16e5909fec360cbae4a5886511`, config `2e38748bb1afb80cfbb1e0538c610364807939440fff7de8885ff716f88aad08`, environment class `WSL2_UBUNTU_24_04_EXT4`, and sealed plan version 2; formal attempt-003 is VeriTrail `COMPLETED / PASS` plus independent reconciliation, while attempts 001 and 002 remain development setup runs
 - C0-D Native/Adaptive Development: qualified only for source `58c0f23fd84982c6beff2665e1e44716ab67378d`, config `6c10faa7a2b1fd8a3d52d430835715085f7c64c703b78e87a476e5ba8e742e32`, dataset `196a4385d301d359e7eb2d757fac120eb70c3305cfc345cad7ad0341a451c798`, and sealed plan version 2; post-seal attempt-004 is independently reconciled and VeriTrail run-002 is `COMPLETED / PASS`, while run-001 remains `INCONCLUSIVE` because subject identity was initially emitted as an undeclared variable
 - C0-D effect interpretation: both frozen Worlds are `CONSISTENT_NEGATIVE_SIGNAL`; this candidate obtains no CapabilityCertificate and does not authorize A0
+- C0-D sidecar decomposition: qualified only for source `c51e2698f3948bd7271fe48dd84f4edffd0f211c`, config `8df9410d0436d79a7ae0d681af00b2790c63fd151c4cddf5e69ceacb47cd9dcc`, dataset `196a4385d301d359e7eb2d757fac120eb70c3305cfc345cad7ad0341a451c798`, and sealed plan version 1; attempt-001 and VeriTrail run-001 are independently reconciled `PASS`
+- Sidecar diagnostic interpretation: both frozen Worlds are `SIDECAR_OVERHEAD_CONSISTENT`; Shadow regresses against Native in all four trios, Adaptive recovers part of that cost against Shadow in all four trios, and Adaptive still regresses against Native in all four trios. This is a narrow Development diagnosis, not an inline-execution or universal-cause claim
 - confirmation or universal strategy effect claims: forbidden
 
 The M0 composition slice implements P0 and F0-F3. M1 adds one isolated P1-versus-P2 capability witness. The repository does not provide a generic Predictor platform, model asynchronous I/O, select a system-level winner, or perform confirmation statistics.
@@ -163,6 +165,21 @@ Higher latency is worse, so both Worlds classify as `CONSISTENT_NEGATIVE_SIGNAL`
 The strongest mechanism diagnostic is timing. Across the four Adaptive arms, only `7,428 / 296,381` attributable prefetch actions (`2.51%`) were issued before their next demand; `288,953` (`97.49%`) arrived after it. Median issue lead was roughly `-5.7` to `-6.0` microseconds even though median observation opportunity was roughly `+10.4` microseconds. This supports a narrow diagnosis that sidecar scheduling consumed the available lead in this coordinate. It does not prove that lateness is the only cause, that inline execution would win, or that adaptive prefetch is generally harmful.
 
 VeriTrail `PASS` means the Development evidence chain is internally admissible: ten hard assertions passed with no missing evidence or contamination, and a second reconciler verified the bundle hashes and identities. It does not reverse the negative effect, create a CapabilityCertificate, authorize A0, establish neighbor protection, or support a native-Linux/bare-metal claim.
+
+## C0-D sidecar decomposition development observation
+
+One evidence-directed follow-up introduced a `SHADOW` arm between Native and Adaptive. Shadow runs the same observer, sidecar, P1 qualification, Feedback, residency checks, and accounting as Adaptive, but suppresses the action immediately before `readahead`. The two frozen arm orders form four Native/Shadow/Adaptive trios while retaining the same WSL coordinate, dataset, workload, cache protocol, policy, and resource envelope.
+
+| World | Trio | Shadow vs Native P99 | Adaptive vs Shadow P99 | Adaptive vs Native P99 |
+| --- | ---: | ---: | ---: | ---: |
+| Stable locality | 0 | `+25.910%` | `-16.669%` | `+4.922%` |
+| Stable locality | 1 | `+30.875%` | `-10.099%` | `+17.658%` |
+| Frozen phase shift | 0 | `+38.603%` | `-4.681%` | `+32.115%` |
+| Frozen phase shift | 1 | `+38.210%` | `-2.412%` | `+34.877%` |
+
+Higher latency is worse. Shadow is consistently slower than Native, while enabling the frozen `readahead` action consistently reduces latency relative to Shadow but never enough to recover the sidecar cost. Completion-span deltas show the same direction in every trio. Both independent reconcilers therefore classify both Worlds as `SIDECAR_OVERHEAD_CONSISTENT`, not `ACTION_OVERHEAD_CONSISTENT`.
+
+This changes the narrow mechanism diagnosis: the retained regression is not consistently attributable to the `readahead` syscall marginal. It is consistent with cost in the observed sidecar path as a whole. The experiment does not uniquely locate that cost, prove that inline execution would be safe or beneficial, or authorize a change in failure-isolation architecture. It creates no CapabilityCertificate and does not authorize A0, Confirmation, tuning, or production use.
 
 ## Method
 

@@ -1,0 +1,124 @@
+{
+  "captured_at": "2026-12-02T09:54:00.705723Z",
+  "evidence_type": "automated.test-summary",
+  "facts": {
+    "arm_semantics": true,
+    "arms_reconciled": 12,
+    "cache_boundary": true,
+    "capability_certificate_allowed": false,
+    "diagnostic_only": true,
+    "failures": 0,
+    "independent_reconciliation_passed": true,
+    "measurement_valid": true,
+    "query_correctness": true,
+    "shadow_actions_suppressed": true,
+    "suite_passed": true,
+    "worlds_reconciled": 2
+  },
+  "metadata": {
+    "classifications": {
+      "C0S-FROZEN-PHASE-SHIFT-V1": "SIDECAR_OVERHEAD_CONSISTENT",
+      "C0S-STABLE-LOCALITY-V1": "SIDECAR_OVERHEAD_CONSISTENT"
+    },
+    "effect_interpretation": "DEVELOPMENT_SIDECAR_DECOMPOSITION_NO_CAPABILITY",
+    "marginals": {
+      "C0S-FROZEN-PHASE-SHIFT-V1": [
+        {
+          "adaptive_order_index": 0,
+          "adaptive_vs_native": {
+            "completion_span_change_percent": 24.342515573192156,
+            "p99_change_percent": 32.11546676282082
+          },
+          "adaptive_vs_shadow": {
+            "completion_span_change_percent": -3.9398610556545606,
+            "p99_change_percent": -4.680933394031652
+          },
+          "native_order_index": 2,
+          "shadow_order_index": 1,
+          "shadow_vs_native": {
+            "completion_span_change_percent": 29.44236489729911,
+            "p99_change_percent": 38.603399578976244
+          },
+          "trio_index": 0
+        },
+        {
+          "adaptive_order_index": 5,
+          "adaptive_vs_native": {
+            "completion_span_change_percent": 26.679399893498363,
+            "p99_change_percent": 34.87665657010083
+          },
+          "adaptive_vs_shadow": {
+            "completion_span_change_percent": -1.939442412729411,
+            "p99_change_percent": -2.4119257508234506
+          },
+          "native_order_index": 3,
+          "shadow_order_index": 4,
+          "shadow_vs_native": {
+            "completion_span_change_percent": 29.18486597504605,
+            "p99_change_percent": 38.21018357808092
+          },
+          "trio_index": 1
+        }
+      ],
+      "C0S-STABLE-LOCALITY-V1": [
+        {
+          "adaptive_order_index": 2,
+          "adaptive_vs_native": {
+            "completion_span_change_percent": 3.8426659238021856,
+            "p99_change_percent": 4.921868624913484
+          },
+          "adaptive_vs_shadow": {
+            "completion_span_change_percent": -13.564443344948648,
+            "p99_change_percent": -16.668970057979834
+          },
+          "native_order_index": 0,
+          "shadow_order_index": 1,
+          "shadow_vs_native": {
+            "completion_span_change_percent": 20.13882936882035,
+            "p99_change_percent": 25.909722582231055
+          },
+          "trio_index": 0
+        },
+        {
+          "adaptive_order_index": 3,
+          "adaptive_vs_native": {
+            "completion_span_change_percent": 13.488933598886254,
+            "p99_change_percent": 17.657767605025565
+          },
+          "adaptive_vs_shadow": {
+            "completion_span_change_percent": -8.118069045513458,
+            "p99_change_percent": -10.099171946111515
+          },
+          "native_order_index": 5,
+          "shadow_order_index": 4,
+          "shadow_vs_native": {
+            "completion_span_change_percent": 23.516051980995783,
+            "p99_change_percent": 30.87506550495728
+          },
+          "trio_index": 1
+        }
+      ]
+    },
+    "rust_report_sha256": "bda0ca26e01fcf0346c4fbe0458324080e85a902c0a8bb57586026724f019e88",
+    "sealed_plan_sha256": "cd703a827794933634260e6f84047e67b977c0780632e3dd3e41564747480866",
+    "subject_source_ref": "c51e2698f3948bd7271fe48dd84f4edffd0f211c",
+    "timing_diagnostic": {
+      "adaptive_readahead_attempts": 305866,
+      "shadow_suppressed_actions": 306496
+    }
+  },
+  "observed_variables": {
+    "action_mode": "NATIVE_VS_SHADOW_VS_ADAPTIVE",
+    "arm_order": "STABLE:NSAASN;PHASE:ASNNSA",
+    "capability_certificate_allowed": false,
+    "config_sha256": "8df9410d0436d79a7ae0d681af00b2790c63fd151c4cddf5e69ceacb47cd9dcc",
+    "contract_source_sha256": "b99eecb9fd144d81359424c595f76f44f4b9af29d5c95a47475d4105d5b1c7ff",
+    "dataset_sha256": "196a4385d301d359e7eb2d757fac120eb70c3305cfc345cad7ad0341a451c798",
+    "environment_class": "WSL2_UBUNTU_24_04_EXT4",
+    "io_control_mode": "ROOT_ACCOUNTING_ONLY",
+    "planned_interval_us": 1000,
+    "run_class": "DEVELOPMENT_ONLY"
+  },
+  "schema_version": "0.1",
+  "source": "AdaptiveVMPolicyLab C0-D sidecar decomposition formal Development run"
+}

@@ -1,0 +1,13 @@
+C0-D sidecar decomposition first compile failure
+
+Date: 2026-12-02
+Command: cargo check --locked --all-targets
+Compiler: E0106 missing lifetime specifier
+Location: src/c0d_shadow_reconcile.rs exactly_one
+
+The helper returns one arm-report reference selected from a slice of references,
+but its initial signature did not bind the returned reference to the input
+lifetime. The compiler rejected the candidate before any experiment ran.
+
+Minimal correction: add the explicit input/output lifetime to the helper. No
+contract, config, arm semantics, threshold, workload, or result changed.
