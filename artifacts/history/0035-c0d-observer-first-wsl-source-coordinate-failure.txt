@@ -1,0 +1,17 @@
+scope: C0-D observer-decomposition Linux gates
+classification: ordinary source-coordinate failure
+retained_at: 2026-12-02T18:22:00+08:00
+
+first observed symptom:
+  Linux tests reported 27 tests and the new orchestration script was absent:
+  bash: scripts/run_c0d_observer_decomposition.sh: No such file or directory
+
+cause:
+  The ext4 checkout was still detached at
+  c51e2698f3948bd7271fe48dd84f4edffd0f211c. An outer-shell HEAD check had
+  been misleading and did not prove the ext4 worktree contents.
+
+resolution:
+  Fetch the immutable git bundle explicitly, detach at
+  c09e04f7c69afaad27ce70b1211e20d1583fd3c5, verify the script exists, then
+  rerun the same gates. The rerun passed 29 tests and the release build.

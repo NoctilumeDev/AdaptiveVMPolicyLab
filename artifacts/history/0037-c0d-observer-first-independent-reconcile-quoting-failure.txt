@@ -1,0 +1,12 @@
+scope: C0-D observer-decomposition pre-seal independent reconciliation
+classification: ordinary command-quoting failure
+retained_at: 2026-12-02T18:37:00+08:00
+
+observed failure:
+  bash reported a syntax error while parsing an inline heredoc used only to
+  print selected JSON fields.
+
+resolution:
+  Confirm that independent-reconciliation.json did not exist, run the same
+  independent reconciler without the heredoc, and inspect both reports with
+  jq. The reconciler returned PASS and matched the Rust report exactly.

@@ -1,0 +1,13 @@
+scope: C0-D observer-decomposition setup
+classification: ordinary environment-coordinate failure
+retained_at: 2026-12-02T18:20:00+08:00
+
+first attempted checkout path:
+  /home/avmlab/AdaptiveVMPolicyLab
+
+observed failure:
+  bash: cd: /home/avmlab/AdaptiveVMPolicyLab: No such file or directory
+
+resolution:
+  Read-only discovery found the ext4 checkout at
+  /home/avmlab/src/AdaptiveVMPolicyLab. No experiment arm had started.

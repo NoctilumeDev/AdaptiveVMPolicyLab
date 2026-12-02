@@ -1,0 +1,8 @@
+{
+  "schema_version": "c0d-dataset-manifest/0.1",
+  "config_sha256": "f537d6121c93aa79d68f5817cd312e1094f314b93ee7e71800112507f4c81a27",
+  "dataset_sha256": "196a4385d301d359e7eb2d757fac120eb70c3305cfc345cad7ad0341a451c798",
+  "byte_length": 268435456,
+  "page_count": 65536,
+  "page_size": 4096
+}

@@ -1,0 +1,226 @@
+{
+  "schema_version": "0.1",
+  "plan_id": "adaptive-vm-policy-lab-c0d-observer-decomposition-development",
+  "version": 1,
+  "question": "In the frozen C0-D WSL2 workload, how much of the retained Shadow-to-Native regression is present when the identical bounded observer channel and continuity processing run without Grid, ranking, residency, qualification, or action work, and how much remains as the full-policy-over-observer marginal?",
+  "experiment_type": "SINGLE_VARIABLE",
+  "subject": {
+    "id": "adaptive-vm-policy-lab-c0d-observer-decomposition",
+    "version": "0.1.0-development",
+    "source_ref": "c09e04f7c69afaad27ce70b1211e20d1583fd3c5"
+  },
+  "change_scope": {
+    "level": "L2_CONTRACT",
+    "owner": "AdaptiveVMPolicyLab",
+    "consumers": [
+      "C0-D mmap worker",
+      "bounded observer channel",
+      "fixed background policy thread",
+      "C0-D observer diagnostic reconciler",
+      "VeriTrail Core 0.13.0"
+    ],
+    "expected_blast_radius": "One fixed WSL2 Development mechanism diagnostic; no tuning, Confirmation, capability, A0, inline execution, readahead action, neighbor-protection, bare-metal, or production claim"
+  },
+  "variables": [
+    {
+      "name": "background_work_mode",
+      "role": "PRIMARY",
+      "source": "sealed C0-D observer decomposition plan",
+      "value": "NATIVE_VS_OBSERVER_ONLY_VS_SHADOW"
+    },
+    {
+      "name": "run_class",
+      "role": "CONTROLLED",
+      "source": "C0-D observer config",
+      "value": "DEVELOPMENT_ONLY"
+    },
+    {
+      "name": "environment_class",
+      "role": "CONTROLLED",
+      "source": "qualified C0-D preflight",
+      "value": "WSL2_UBUNTU_24_04_EXT4"
+    },
+    {
+      "name": "io_control_mode",
+      "role": "CONTROLLED",
+      "source": "C0-D observer contract",
+      "value": "ROOT_ACCOUNTING_ONLY"
+    },
+    {
+      "name": "config_sha256",
+      "role": "CONTROLLED",
+      "source": "C0-D observer config bytes",
+      "value": "f537d6121c93aa79d68f5817cd312e1094f314b93ee7e71800112507f4c81a27"
+    },
+    {
+      "name": "contract_source_sha256",
+      "role": "CONTROLLED",
+      "source": "C0-D observer contract bytes",
+      "value": "8b173a58a8309b4de2059afe2085d2ab26dbcceeae6073f5b28d4695c632c411"
+    },
+    {
+      "name": "dataset_sha256",
+      "role": "CONTROLLED",
+      "source": "deterministic 256 MiB dataset bytes",
+      "value": "196a4385d301d359e7eb2d757fac120eb70c3305cfc345cad7ad0341a451c798"
+    },
+    {
+      "name": "planned_interval_us",
+      "role": "CONTROLLED",
+      "source": "C0-D observer config",
+      "value": 1000
+    },
+    {
+      "name": "arm_order",
+      "role": "CONTROLLED",
+      "source": "C0-D observer config",
+      "value": "STABLE:NOSSON;PHASE:SONNOS"
+    },
+    {
+      "name": "capability_certificate_allowed",
+      "role": "CONTROLLED",
+      "source": "C0-D observer contract",
+      "value": false
+    }
+  ],
+  "baseline": {
+    "id": "c0d-observer-decomposition-wsl2-v1",
+    "fingerprint": "f537d6121c93aa79d68f5817cd312e1094f314b93ee7e71800112507f4c81a27",
+    "status": "VALID",
+    "tolerances": {
+      "measurement_gate_failures": 0
+    }
+  },
+  "random_seed": 15111065706836454659,
+  "load_model": {
+    "duration_seconds": 1440,
+    "total_requests": 147456
+  },
+  "resource_budget": {
+    "memory_soft_mb": 96,
+    "memory_hard_mb": 128,
+    "max_artifact_bytes": 8388608
+  },
+  "required_evidence": [
+    "automated.test-summary"
+  ],
+  "assertions": [
+    {
+      "id": "suite-passed",
+      "severity": "HARD",
+      "evidence_type": "automated.test-summary",
+      "path": "/facts/suite_passed",
+      "operator": "eq",
+      "expected": true
+    },
+    {
+      "id": "zero-failures",
+      "severity": "HARD",
+      "evidence_type": "automated.test-summary",
+      "path": "/facts/failures",
+      "operator": "eq",
+      "expected": 0
+    },
+    {
+      "id": "twelve-arms",
+      "severity": "HARD",
+      "evidence_type": "automated.test-summary",
+      "path": "/facts/arms_reconciled",
+      "operator": "eq",
+      "expected": 12
+    },
+    {
+      "id": "two-worlds",
+      "severity": "HARD",
+      "evidence_type": "automated.test-summary",
+      "path": "/facts/worlds_reconciled",
+      "operator": "eq",
+      "expected": 2
+    },
+    {
+      "id": "measurement-valid",
+      "severity": "HARD",
+      "evidence_type": "automated.test-summary",
+      "path": "/facts/measurement_valid",
+      "operator": "eq",
+      "expected": true
+    },
+    {
+      "id": "independent-reconciliation",
+      "severity": "HARD",
+      "evidence_type": "automated.test-summary",
+      "path": "/facts/independent_reconciliation_passed",
+      "operator": "eq",
+      "expected": true
+    },
+    {
+      "id": "correctness",
+      "severity": "HARD",
+      "evidence_type": "automated.test-summary",
+      "path": "/facts/query_correctness",
+      "operator": "eq",
+      "expected": true
+    },
+    {
+      "id": "cache-boundary",
+      "severity": "HARD",
+      "evidence_type": "automated.test-summary",
+      "path": "/facts/cache_boundary",
+      "operator": "eq",
+      "expected": true
+    },
+    {
+      "id": "observer-only-semantics",
+      "severity": "HARD",
+      "evidence_type": "automated.test-summary",
+      "path": "/facts/observer_only_semantics",
+      "operator": "eq",
+      "expected": true
+    },
+    {
+      "id": "no-actions-issued",
+      "severity": "HARD",
+      "evidence_type": "automated.test-summary",
+      "path": "/facts/no_actions_issued",
+      "operator": "eq",
+      "expected": true
+    },
+    {
+      "id": "arm-semantics",
+      "severity": "HARD",
+      "evidence_type": "automated.test-summary",
+      "path": "/facts/arm_semantics",
+      "operator": "eq",
+      "expected": true
+    },
+    {
+      "id": "diagnostic-only",
+      "severity": "HARD",
+      "evidence_type": "automated.test-summary",
+      "path": "/facts/diagnostic_only",
+      "operator": "eq",
+      "expected": true
+    },
+    {
+      "id": "no-capability",
+      "severity": "HARD",
+      "evidence_type": "automated.test-summary",
+      "path": "/facts/capability_certificate_allowed",
+      "operator": "eq",
+      "expected": false
+    }
+  ],
+  "reproduction_steps": [
+    "Check out the exact subject source on the WSL ext4 filesystem.",
+    "Run Linux format, strict Clippy, all tests, release build, shell syntax, and independent reconciler syntax checks with Rust 1.100.1 and Python 3.",
+    "Prepare the deterministic dataset and verify its bound digest.",
+    "Run all twelve arms in the frozen transient cgroups and order.",
+    "Run Rust reconciliation and the independent Python reconciliation.",
+    "Evaluate the emitted evidence against this sealed plan."
+  ],
+  "cleanup_steps": [
+    "Let systemd collect every transient arm service.",
+    "Retain all failed and completed attempt identities without overwriting them.",
+    "Do not tune against this diagnostic or interpret a mechanism label as a CapabilityCertificate."
+  ]
+}
