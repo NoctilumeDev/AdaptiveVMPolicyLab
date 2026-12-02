@@ -1,0 +1,165 @@
+{
+  "schema_version": "c0d-observer-diagnostic-report/0.1",
+  "run_class": "DEVELOPMENT_ONLY",
+  "source_ref": "c09e04f7c69afaad27ce70b1211e20d1583fd3c5",
+  "config_sha256": "f537d6121c93aa79d68f5817cd312e1094f314b93ee7e71800112507f4c81a27",
+  "dataset_sha256": "196a4385d301d359e7eb2d757fac120eb70c3305cfc345cad7ad0341a451c798",
+  "capability_certificate_allowed": false,
+  "worlds": [
+    {
+      "world_id": "C0O-STABLE-LOCALITY-V1",
+      "arm_order": [
+        "NATIVE",
+        "OBSERVER_ONLY",
+        "SHADOW",
+        "SHADOW",
+        "OBSERVER_ONLY",
+        "NATIVE"
+      ],
+      "trios": [
+        {
+          "trio_index": 0,
+          "native_order_index": 0,
+          "observer_only_order_index": 1,
+          "shadow_order_index": 2,
+          "observer_vs_native": {
+            "p99_change_percent": 8.71253565257392,
+            "completion_span_change_percent": 6.504036593498326,
+            "process_cpu_change_percent": 38.10899045228403
+          },
+          "shadow_vs_observer": {
+            "p99_change_percent": 20.493800226371846,
+            "completion_span_change_percent": 16.019804463924483,
+            "process_cpu_change_percent": 15.980741142761367
+          },
+          "shadow_vs_native": {
+            "p99_change_percent": 30.991865530235685,
+            "completion_span_change_percent": 23.565775001963335,
+            "process_cpu_change_percent": 60.17983071134456
+          }
+        },
+        {
+          "trio_index": 1,
+          "native_order_index": 5,
+          "observer_only_order_index": 4,
+          "shadow_order_index": 3,
+          "observer_vs_native": {
+            "p99_change_percent": 11.046898209574607,
+            "completion_span_change_percent": 8.512403770925118,
+            "process_cpu_change_percent": 27.193500523404605
+          },
+          "shadow_vs_observer": {
+            "p99_change_percent": 17.47608767180008,
+            "completion_span_change_percent": 13.74847322486605,
+            "process_cpu_change_percent": 13.458337795197927
+          },
+          "shadow_vs_native": {
+            "p99_change_percent": 30.453551497494455,
+            "completion_span_change_percent": 23.431202549029297,
+            "process_cpu_change_percent": 44.31163147738124
+          }
+        }
+      ],
+      "observer_overhead_consistent": true,
+      "policy_overhead_consistent": true,
+      "total_regression_reproduced": true,
+      "classification": "COMBINED_OVERHEAD_CONSISTENT"
+    },
+    {
+      "world_id": "C0O-FROZEN-PHASE-SHIFT-V1",
+      "arm_order": [
+        "SHADOW",
+        "OBSERVER_ONLY",
+        "NATIVE",
+        "NATIVE",
+        "OBSERVER_ONLY",
+        "SHADOW"
+      ],
+      "trios": [
+        {
+          "trio_index": 0,
+          "native_order_index": 2,
+          "observer_only_order_index": 1,
+          "shadow_order_index": 0,
+          "observer_vs_native": {
+            "p99_change_percent": -9.721439307745452,
+            "completion_span_change_percent": -7.876932845507446,
+            "process_cpu_change_percent": 28.071497790831142
+          },
+          "shadow_vs_observer": {
+            "p99_change_percent": 14.201377807538112,
+            "completion_span_change_percent": 11.458697501474214,
+            "process_cpu_change_percent": 6.253351196906347
+          },
+          "shadow_vs_native": {
+            "p99_change_percent": 3.0993601753692093,
+            "completion_span_change_percent": 2.679170748805804,
+            "process_cpu_change_percent": 36.08025833082997
+          }
+        },
+        {
+          "trio_index": 1,
+          "native_order_index": 3,
+          "observer_only_order_index": 4,
+          "shadow_order_index": 5,
+          "observer_vs_native": {
+            "p99_change_percent": 4.430885993040796,
+            "completion_span_change_percent": 3.4428700966090595,
+            "process_cpu_change_percent": 26.776316421293227
+          },
+          "shadow_vs_observer": {
+            "p99_change_percent": 12.760820000547213,
+            "completion_span_change_percent": 10.065092195114417,
+            "process_cpu_change_percent": 13.266413426961952
+          },
+          "shadow_vs_native": {
+            "p99_change_percent": 17.757123379589405,
+            "completion_span_change_percent": 13.854490341105205,
+            "process_cpu_change_percent": 43.594986685215446
+          }
+        }
+      ],
+      "observer_overhead_consistent": false,
+      "policy_overhead_consistent": true,
+      "total_regression_reproduced": true,
+      "classification": "POLICY_OVERHEAD_CONSISTENT"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "C0O-RECONCILE-ARM-COUNT",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0O-RECONCILE-IDENTITIES",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0O-RECONCILE-FROZEN-ORDER",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0O-RECONCILE-LATENCIES",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0O-RECONCILE-MEASUREMENT-VALIDITY",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0O-RECONCILE-ARM-SEMANTICS",
+      "passed": true,
+      "detail": "PASS"
+    }
+  ],
+  "gates_passed": 6,
+  "gates_failed": 0,
+  "overall_valid": true,
+  "interpretation": "DEVELOPMENT_MECHANISM_DIAGNOSTIC_ONLY",
+  "boundary": "No tuning, Confirmation, CapabilityCertificate, A0 admission, inline execution, readahead action, neighbor-protection, bare-metal, or universal-cause claim."
+}

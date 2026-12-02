@@ -185,3 +185,30 @@ jobs:
           artifacts/development/c0d-sidecar-decomposition/attempt-001/veritrail-evidence.json
           artifacts/ci-c0d-sidecar-bundle-independent-reconciliation.json
 
+      - name: Reconcile retained C0-D observer decomposition runs independently
+        shell: pwsh
+        run: |
+          $attempts = @("preseal-001", "attempt-001")
+          foreach ($attempt in $attempts) {
+            $root = "artifacts/development/c0d-observer-decomposition/$attempt"
+            python tools/reconcile_c0d_observer_decomposition.py `
+              config/c0d-observer-decomposition-development.json `
+              "$root/dataset/dataset-manifest.json" `
+              "$root/runs" `
+              "$root/observer-decomposition-report.json" `
+              "artifacts/ci-c0d-observer-$attempt-independent-reconciliation.json"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Reconcile retained C0-D observer VeriTrail bundle independently
+        shell: pwsh
+        run: >-
+          python tools/reconcile_c0d_observer_bundle.py
+          artifacts/development/c0d-observer-decomposition/attempt-001/veritrail-run-001
+          artifacts/development/c0d-observer-decomposition/attempt-001/observer-decomposition-report.json
+          artifacts/development/c0d-observer-decomposition/attempt-001/independent-reconciliation.json
+          config/c0d-observer-decomposition-development.json
+          veritrail/c0d-observer-decomposition-development-plan-v1.sealed.json
+          artifacts/development/c0d-observer-decomposition/attempt-001/veritrail-evidence.json
+          artifacts/ci-c0d-observer-bundle-independent-reconciliation.json
+

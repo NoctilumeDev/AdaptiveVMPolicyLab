@@ -2,7 +2,7 @@
 
 ## Current state
 
-This repository has a qualified `M0 DEVELOPMENT` baseline, an isolated `M1 DEVELOPMENT` Predictor witness, an evidence-directed `M3 DEVELOPMENT` Feedback-retention witness, one formally reconciled C0-D Native/Adaptive Development comparison, and one bounded C0-D sidecar-decomposition diagnostic. M2 is intentionally deferred. All contracts remain candidates. Each harness is qualified only for the exact source/config/E0 coordinates published in `README.md`; this does not authorize confirmation or universal strategy-effect claims.
+This repository has a qualified `M0 DEVELOPMENT` baseline, an isolated `M1 DEVELOPMENT` Predictor witness, an evidence-directed `M3 DEVELOPMENT` Feedback-retention witness, one formally reconciled C0-D Native/Adaptive Development comparison, and bounded C0-D sidecar- and observer-decomposition diagnostics. M2 is intentionally deferred. All contracts remain candidates. Each harness is qualified only for the exact source/config/E0 coordinates published in `README.md`; this does not authorize confirmation or universal strategy-effect claims.
 
 The user authorizes autonomous, evidence-driven progress through M5. Stop and return to the user only when a concrete counterexample breaks the research question or a core invariant, when the next step requires an ungranted risk/resource boundary, or when system-level value trade-offs cannot be mechanically decided. Ordinary implementation failures and negative experimental results are retained and handled inside the loop.
 
@@ -79,7 +79,10 @@ The user authorizes autonomous, evidence-driven progress through M5. Stop and re
 - The observer-decomposition candidate changes only the background-thread work: `OBSERVER_ONLY` retains event transport, identity checks, query-local continuity, and drain behavior but performs no Grid, ranking, residency, qualification, or action work.
 - The frozen arms are Native, ObserverOnly, and Shadow. Adaptive and `readahead` are absent. No result can grant action authority.
 - This is the only follow-up opened by `SIDECAR_OVERHEAD_CONSISTENT`. Do not add inline execution, tune the workload or policy, or search for a positive result inside this contract.
-- The candidate is unqualified until a frozen plan, exact-source Linux gates, all twelve formal arms, Rust reconciliation, independent Python reconciliation, VeriTrail evaluation, and independent bundle readback all pass.
+- The diagnostic is qualified only for source `c09e04f7c69afaad27ce70b1211e20d1583fd3c5`, config `f537d6121c93aa79d68f5817cd312e1094f314b93ee7e71800112507f4c81a27`, dataset `196a4385d301d359e7eb2d757fac120eb70c3305cfc345cad7ad0341a451c798`, and sealed plan version 1.
+- Formal attempt-001 contains twelve valid arms, exact Rust/Python agreement, and VeriTrail `COMPLETED / PASS` with thirteen hard assertions, no missing evidence, and no contamination.
+- Both formal Worlds are `COMBINED_OVERHEAD_CONSISTENT`. The pre-seal setup run has one negative ObserverOnly-minus-Native marginal, so do not generalize observer overhead across runs. `SHADOW - OBSERVER_ONLY` regresses in all eight retained trios and is the stable mechanism observation.
+- No CapabilityCertificate exists. A0, inline execution, policy tuning, Confirmation, native-Linux claims, and production authority remain unauthorized.
 
 ## Read order
 
