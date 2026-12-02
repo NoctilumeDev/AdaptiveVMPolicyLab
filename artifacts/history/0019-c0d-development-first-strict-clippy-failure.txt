@@ -1,0 +1,23 @@
+C0-D Native/Adaptive development first strict Clippy failure
+
+Gate:
+- `cargo clippy --all-targets -- -D warnings`
+- Host: Windows development checkout
+- Exit code: 101
+
+Failures:
+- one unused runtime import;
+- one Linux-only filesystem import visible to the Windows stub;
+- explicit drop of the non-Linux empty mapping stub;
+- two mechanically guarded divisions flagged as manual checked operations.
+
+Classification:
+- ORDINARY_CROSS_PLATFORM_IMPLEMENTATION_FAILURE
+- No experiment arm had run and no effect observation existed.
+- The strict warning gate and frozen experiment variables remain unchanged.
+
+Minimal correction:
+- remove the unused import and conditionally compile the Linux-only import;
+- give the non-Linux mapping stub the same Drop shape as the Linux implementation;
+- express both guarded ratios with `checked_div`;
+- rerun strict Clippy and all tests.

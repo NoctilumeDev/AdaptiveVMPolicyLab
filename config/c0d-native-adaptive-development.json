@@ -1,0 +1,74 @@
+{
+  "schema_version": "c0d-native-adaptive-development/0.1",
+  "run_class": "DEVELOPMENT_ONLY",
+  "contract_status": "REAL_LINUX_DEVELOPMENT_CANDIDATE",
+  "contract_source_sha256": "632757e1120decdf1c502097eca2c7fcf1b4aa9cfaeb7b42890197431492a25a",
+  "capability_certificate_allowed": false,
+  "environment": {
+    "environment_class": "WSL2_UBUNTU_24_04_EXT4",
+    "io_control_mode": "ROOT_ACCOUNTING_ONLY",
+    "page_size": 4096
+  },
+  "dataset": {
+    "format_version": 1,
+    "page_count": 65536,
+    "link_slots": 4,
+    "query_hops": 32,
+    "dataset_seed": 11936128518282651045
+  },
+  "policy": {
+    "predictor": "FIRST_ORDER_TRANSITION",
+    "abstention": true,
+    "feedback_retention": "CUMULATIVE",
+    "action": "LINUX_READAHEAD_ONE_PAGE",
+    "minimum_row_support": 4,
+    "minimum_empirical_frequency_bps": 6000,
+    "minimum_actionable_margin_bps": 2000,
+    "observer_channel_capacity": 4096,
+    "maximum_rows": 65536,
+    "maximum_edges": 262144,
+    "maximum_observer_drop_bps": 100,
+    "maximum_prefetch_to_demand_bps": 2500
+  },
+  "schedule": {
+    "warmup_requests": 4096,
+    "evaluation_requests": 8192,
+    "planned_interval_us": 1000,
+    "phase_shift_evaluation_request": 4096,
+    "dominant_selector_buckets": 12,
+    "selector_bucket_count": 16,
+    "request_seed": 15111065706836454659,
+    "max_drain_seconds": 30,
+    "arm_timeout_seconds": 90
+  },
+  "cache": {
+    "drop_retry_count": 5,
+    "drop_retry_delay_ms": 100,
+    "required_resident_pages_after_drop": 0
+  },
+  "cgroup": {
+    "memory_high_bytes": 100663296,
+    "memory_max_bytes": 134217728,
+    "memory_swap_max_bytes": 0,
+    "cpu_quota_percent": 100,
+    "tasks_max": 64
+  },
+  "worlds": [
+    {
+      "world_id": "C0D-STABLE-LOCALITY-V1",
+      "world_kind": "STABLE_LOCALITY",
+      "warmup_dominant_selector": 0,
+      "evaluation_first_dominant_selector": 0,
+      "evaluation_second_dominant_selector": 0,
+      "arm_order": ["NATIVE", "ADAPTIVE", "ADAPTIVE", "NATIVE"]
+    },
+    {
+      "world_id": "C0D-FROZEN-PHASE-SHIFT-V1",
+      "world_kind": "FROZEN_PHASE_SHIFT",
+      "warmup_dominant_selector": 0,
+      "evaluation_first_dominant_selector": 0,
+      "evaluation_second_dominant_selector": 3,
+      "arm_order": ["ADAPTIVE", "NATIVE", "NATIVE", "ADAPTIVE"]
+    }
+  ]
+}
