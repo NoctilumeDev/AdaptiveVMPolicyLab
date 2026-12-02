@@ -10,6 +10,7 @@ pub mod c0d_preflight;
 pub mod c0d_reconcile;
 pub mod c0d_reference;
 pub mod c0d_runtime;
+pub mod c0d_shadow_reconcile;
 pub mod e0;
 pub mod grid;
 pub mod m1;

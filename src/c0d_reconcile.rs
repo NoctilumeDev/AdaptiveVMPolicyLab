@@ -12,6 +12,9 @@ pub fn reconcile_development(
     run_root: &Path,
     expected_source_ref: &str,
 ) -> Result<C0dDevelopmentReport, String> {
+    if config.is_sidecar_decomposition() {
+        return Err("sidecar decomposition requires its dedicated reconciler".into());
+    }
     let mut reports = Vec::new();
     for world in &config.worlds {
         for (order_index, arm) in world.arm_order.iter().enumerate() {
@@ -177,6 +180,7 @@ pub fn reconcile_development(
 fn arm_name(arm: C0dArm) -> &'static str {
     match arm {
         C0dArm::Native => "NATIVE",
+        C0dArm::Shadow => "SHADOW",
         C0dArm::Adaptive => "ADAPTIVE",
     }
 }

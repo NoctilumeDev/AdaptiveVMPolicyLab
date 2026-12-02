@@ -76,6 +76,7 @@ impl C0dPolicySession {
         run_id: &str,
         world_id: &str,
         knowledge: C0dKnowledgeState,
+        issue_actions: bool,
     ) -> Result<Self, String> {
         let capacity = policy.observer_channel_capacity;
         let (sender, receiver) = mpsc::sync_channel(capacity);
@@ -95,6 +96,7 @@ impl C0dPolicySession {
                     expected_run,
                     expected_world,
                     knowledge,
+                    issue_actions,
                     receiver,
                 )
             })
@@ -184,6 +186,7 @@ fn run_policy_thread(
     expected_run: Arc<str>,
     expected_world: Arc<str>,
     mut knowledge: C0dKnowledgeState,
+    issue_actions: bool,
     receiver: mpsc::Receiver<ObserverEvent>,
 ) -> Result<C0dPolicyPhaseOutcome, String> {
     let cpu_start = thread_rusage()?;
@@ -246,6 +249,7 @@ fn run_policy_thread(
                     ordinal,
                     current_page,
                     observed_at_ns,
+                    issue_actions,
                     &mut report,
                     &mut actions,
                 )?;
@@ -326,6 +330,7 @@ fn decide_and_issue(
     ordinal: u32,
     current_page: u32,
     observed_at_ns: u64,
+    issue_actions: bool,
     report: &mut C0dPolicyReport,
     actions: &mut Vec<C0dActionRecord>,
 ) -> Result<(), String> {
@@ -368,8 +373,20 @@ fn decide_and_issue(
         return Ok(());
     }
     report.qualification_passes = report.qualification_passes.saturating_add(1);
-    report.readahead_attempts = report.readahead_attempts.saturating_add(1);
     let issued_at_ns = monotonic_raw_ns()?;
+    if !issue_actions {
+        report.shadow_actions_suppressed = report.shadow_actions_suppressed.saturating_add(1);
+        actions.push(C0dActionRecord {
+            query_id,
+            ordinal,
+            current_page,
+            candidate_page: candidate,
+            observed_at_ns,
+            issued_at_ns,
+        });
+        return Ok(());
+    }
+    report.readahead_attempts = report.readahead_attempts.saturating_add(1);
     match issue_readahead(file, candidate) {
         Ok(()) => {
             report.readahead_successes = report.readahead_successes.saturating_add(1);

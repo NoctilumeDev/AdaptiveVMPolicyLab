@@ -85,6 +85,7 @@ pub fn run_arm(
     let io_end = root_io_snapshot()?;
     let resources = resource_report(resource_start, resource_end, io_start, io_end)?;
     let policy = combine_policy_reports(
+        arm,
         warmup.policy,
         evaluation.policy,
         warmup.issue_leads,
@@ -107,7 +108,11 @@ pub fn run_arm(
     let gates_passed = gates.iter().filter(|gate| gate.passed).count();
     let gates_failed = gates.len() - gates_passed;
     Ok(C0dArmReport {
-        schema_version: "c0d-arm-report/0.1".into(),
+        schema_version: if config.is_sidecar_decomposition() {
+            "c0d-arm-report/0.2".into()
+        } else {
+            "c0d-arm-report/0.1".into()
+        },
         run_class: config.run_class.clone(),
         source_ref: source_ref.into(),
         config_sha256: config_sha256.into(),
@@ -154,7 +159,7 @@ fn execute_phase(
         C0dPhaseKind::Evaluation => "EVALUATION",
     };
     let mapping = LinuxMmap::map_read_only(dataset_path, config.dataset.byte_length()?)?;
-    let mut policy_session = if arm == C0dArm::Adaptive {
+    let mut policy_session = if arm != C0dArm::Native {
         Some(C0dPolicySession::start(
             config.policy.clone(),
             dataset_path,
@@ -163,6 +168,7 @@ fn execute_phase(
             run_id,
             &world.world_id,
             knowledge,
+            arm == C0dArm::Adaptive,
         )?)
     } else {
         None
@@ -437,6 +443,7 @@ fn percentile_i64(values: &[i64], percentile: usize) -> i64 {
 }
 
 fn combine_policy_reports(
+    arm: C0dArm,
     warmup: C0dPolicyReport,
     evaluation: C0dPolicyReport,
     mut warmup_leads: Vec<i64>,
@@ -470,6 +477,9 @@ fn combine_policy_reports(
         qualification_passes: warmup
             .qualification_passes
             .saturating_add(evaluation.qualification_passes),
+        shadow_actions_suppressed: warmup
+            .shadow_actions_suppressed
+            .saturating_add(evaluation.shadow_actions_suppressed),
         readahead_attempts: warmup
             .readahead_attempts
             .saturating_add(evaluation.readahead_attempts),
@@ -496,8 +506,26 @@ fn combine_policy_reports(
         actions_after_next_demand: warmup
             .actions_after_next_demand
             .saturating_add(evaluation.actions_after_next_demand),
-        issue_lead_p50_ns: percentile_i64(&warmup_leads, 50),
-        issue_lead_p99_ns: percentile_i64(&warmup_leads, 99),
+        issue_lead_p50_ns: if arm == C0dArm::Adaptive {
+            percentile_i64(&warmup_leads, 50)
+        } else {
+            0
+        },
+        issue_lead_p99_ns: if arm == C0dArm::Adaptive {
+            percentile_i64(&warmup_leads, 99)
+        } else {
+            0
+        },
+        proposal_lead_p50_ns: if arm == C0dArm::Shadow {
+            percentile_i64(&warmup_leads, 50)
+        } else {
+            0
+        },
+        proposal_lead_p99_ns: if arm == C0dArm::Shadow {
+            percentile_i64(&warmup_leads, 99)
+        } else {
+            0
+        },
         observation_opportunity_p50_ns: percentile_i64(&warmup_opportunities, 50),
         observation_opportunity_p99_ns: percentile_i64(&warmup_opportunities, 99),
         thread_cpu_ns: warmup
@@ -540,7 +568,11 @@ fn arm_gates(
     policy_error: Option<&str>,
 ) -> Vec<C0dGateResult> {
     let mut gates = Vec::new();
-    let contract = include_bytes!("../docs/c0d-native-adaptive-development-contract.md");
+    let contract: &[u8] = if config.is_sidecar_decomposition() {
+        include_bytes!("../docs/c0d-sidecar-decomposition-development-contract.md")
+    } else {
+        include_bytes!("../docs/c0d-native-adaptive-development-contract.md")
+    };
     push_gate(
         &mut gates,
         "C0D-CONTRACT-IDENTITY",
@@ -604,10 +636,25 @@ fn arm_gates(
         .checked_div(demand_bytes)
         .unwrap_or_default();
     let policy_gate = match arm {
-        C0dArm::Native => total_events == 0 && policy.prefetch_bytes == 0,
+        C0dArm::Native => {
+            total_events == 0 && policy.prefetch_bytes == 0 && policy.shadow_actions_suppressed == 0
+        }
+        C0dArm::Shadow => {
+            policy_error.is_none()
+                && !policy.thread_failed
+                && drop_bps <= config.policy.maximum_observer_drop_bps
+                && policy.prefetch_bytes == 0
+                && policy.readahead_attempts == 0
+                && policy.readahead_successes == 0
+                && policy.readahead_failures == 0
+                && policy.shadow_actions_suppressed == policy.qualification_passes
+                && policy.metadata_rows <= config.policy.maximum_rows
+                && policy.metadata_edges <= config.policy.maximum_edges
+        }
         C0dArm::Adaptive => {
             policy_error.is_none()
                 && !policy.thread_failed
+                && policy.shadow_actions_suppressed == 0
                 && drop_bps <= config.policy.maximum_observer_drop_bps
                 && prefetch_bps <= config.policy.maximum_prefetch_to_demand_bps
                 && policy.metadata_rows <= config.policy.maximum_rows
