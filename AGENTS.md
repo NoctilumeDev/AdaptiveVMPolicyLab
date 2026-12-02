@@ -2,7 +2,7 @@
 
 ## Current state
 
-This repository has a qualified `M0 DEVELOPMENT` baseline, an isolated `M1 DEVELOPMENT` Predictor witness, an evidence-directed `M3 DEVELOPMENT` Feedback-retention witness, one formally reconciled C0-D Native/Adaptive Development comparison, and bounded C0-D sidecar-, observer-, and policy-stage-decomposition diagnostics. M2 is intentionally deferred. All contracts remain candidates. Each harness is qualified only for the exact source/config/E0 coordinates published in `README.md`; this does not authorize confirmation or universal strategy-effect claims.
+This repository has a qualified `M0 DEVELOPMENT` baseline, an isolated `M1 DEVELOPMENT` Predictor witness, an evidence-directed `M3 DEVELOPMENT` Feedback-retention witness, one formally reconciled C0-D Native/Adaptive Development comparison, and bounded C0-D sidecar-, observer-, and policy-stage-decomposition diagnostics. M2 is intentionally deferred. All contracts remain candidates. Each harness is qualified only for the exact source/config/E0 coordinates published in `docs/evidence-index.md`; this does not authorize confirmation or universal strategy-effect claims.
 
 The user authorizes autonomous, evidence-driven progress through M5. Stop and return to the user only when a concrete counterexample breaks the research question or a core invariant, when the next step requires an ungranted risk/resource boundary, or when system-level value trade-offs cannot be mechanically decided. Ordinary implementation failures and negative experimental results are retained and handled inside the loop.
 
@@ -13,6 +13,14 @@ The user authorizes autonomous, evidence-driven progress through M5. Stop and re
 3. Preserve first failures and raw outputs; a later pass does not erase them.
 4. Keep implementation correctness, run completion, harness qualification, effect interpretation, and next-step authorization separate.
 5. If practice breaks a premise, version only the affected contract/config boundary. Do not rewrite an old run.
+
+## Branch lifecycle
+
+- Use one single-purpose branch for one bounded question or repository-maintenance change.
+- The normal lifecycle is `main -> experiment/<one-question> or docs/<one-question> -> pull request -> protected merge -> exact-main CI and readback -> branch deletion`.
+- A merged branch is not an archive authority. The pull request, exact commits, retained artifacts, and evidence index carry the recoverable history.
+- Delete merged local and remote branches only after their tips are accounted for by the merged pull request and exact-main readback has passed.
+- Do not delete an unmerged branch, a branch with unexplained unique commits, or retained evidence merely to make the branch list look clean.
 
 ## M0 boundary
 
@@ -48,7 +56,7 @@ The user authorizes autonomous, evidence-driven progress through M5. Stop and re
 ## C0-D WSL preflight boundary
 
 - The qualified WSL slice establishes only that one Ubuntu 24.04 ext4 environment can apply frozen memory/CPU/task limits, prepare a file-specific cold cache, issue one-page `readahead`, and observe target residency independently.
-- The exact environment is qualified only at the source/config/plan coordinates published in `README.md`.
+- The exact environment is qualified only at the source/config/plan coordinates published in `docs/evidence-index.md`.
 - I/O authority is `ROOT_ACCOUNTING_ONLY`; do not claim child I/O enforcement or neighbor protection.
 - Attempts 001 and 002 are development setup runs. Attempt 003 is the formal preflight run.
 - Do not interpret preflight residency or syscall timing as query latency benefit.

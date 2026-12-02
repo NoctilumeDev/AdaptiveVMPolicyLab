@@ -114,6 +114,7 @@ Contracts are evidence coordinates, not scripture. VeriTrail evaluates declared 
 
 ## Read next
 
+- [Reproduce C0-D](docs/reproduce-c0d.md)
 - [Current research report](docs/research-report.md)
 - [Evidence and reproduction index](docs/evidence-index.md)
 - [Development contracts](docs/)
