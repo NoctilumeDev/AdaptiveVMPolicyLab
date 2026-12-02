@@ -1,0 +1,20 @@
+C0-D real Linux runner first exact-source check failure
+
+Gate setup:
+- WSL ext4 checkout under `/home/avmlab/src/AdaptiveVMPolicyLab`
+- intended candidate: short commit `cbc18e1`
+
+Observed result:
+- checkout reached the correct candidate commit;
+- the orchestration command compared it with an incorrectly hand-expanded full SHA;
+- the exact-source check exited nonzero before format, Clippy, tests, build, dataset preparation, or any experiment arm.
+
+Classification:
+- SOURCE_COORDINATE_SETUP_FAILURE
+- This is not a code, harness, workload, or strategy-effect result.
+- The exact-source gate remains authoritative.
+
+Minimal correction:
+- obtain the full SHA from `git rev-parse cbc18e1`;
+- rerun the unchanged Linux gates against that exact value;
+- do not reuse or reinterpret this failed setup attempt.

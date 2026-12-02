@@ -2,7 +2,7 @@
 
 ## Current state
 
-This repository has a qualified `M0 DEVELOPMENT` baseline, an isolated `M1 DEVELOPMENT` Predictor witness, and an evidence-directed `M3 DEVELOPMENT` Feedback-retention witness. M2 is intentionally deferred. All contracts remain candidates. Each harness is qualified only for the exact source/config/E0 coordinates published in `README.md`; this does not authorize confirmation or universal strategy-effect claims.
+This repository has a qualified `M0 DEVELOPMENT` baseline, an isolated `M1 DEVELOPMENT` Predictor witness, an evidence-directed `M3 DEVELOPMENT` Feedback-retention witness, and one formally reconciled C0-D Native/Adaptive Development comparison. M2 is intentionally deferred. All contracts remain candidates. Each harness is qualified only for the exact source/config/E0 coordinates published in `README.md`; this does not authorize confirmation or universal strategy-effect claims.
 
 The user authorizes autonomous, evidence-driven progress through M5. Stop and return to the user only when a concrete counterexample breaks the research question or a core invariant, when the next step requires an ungranted risk/resource boundary, or when system-level value trade-offs cannot be mechanically decided. Ordinary implementation failures and negative experimental results are retained and handled inside the loop.
 
@@ -52,7 +52,16 @@ The user authorizes autonomous, evidence-driven progress through M5. Stop and re
 - I/O authority is `ROOT_ACCOUNTING_ONLY`; do not claim child I/O enforcement or neighbor protection.
 - Attempts 001 and 002 are development setup runs. Attempt 003 is the formal preflight run.
 - Do not interpret preflight residency or syscall timing as query latency benefit.
-- A real Native/Adaptive Development comparison still requires a separate frozen workload size, open-loop arrival process, cache protocol, arm order, drain/timeout rule, resource budget, and interpretation contract.
+- The preflight does not inherit the later Native/Adaptive result. Workload benefit and the real comparison have their own identities and evidence chain.
+
+## C0-D Native/Adaptive Development boundary
+
+- The formal comparison is bound only to source `58c0f23fd84982c6beff2665e1e44716ab67378d`, config `6c10faa7a2b1fd8a3d52d430835715085f7c64c703b78e87a476e5ba8e742e32`, dataset `196a4385d301d359e7eb2d757fac120eb70c3305cfc345cad7ad0341a451c798`, and sealed plan version 2.
+- Attempt-003 is the successful pre-seal Development run. Attempt-004 is the formal post-seal replay. Its first VeriTrail evaluation is retained as `INCONCLUSIVE` because the adapter emitted subject identity as an undeclared variable; run-002 is `COMPLETED / PASS` after moving that identity without changing the plan or experiment.
+- Both frozen Worlds are `CONSISTENT_NEGATIVE_SIGNAL`. This qualifies the measurement and negative Development observation, not the policy for use.
+- Only 7,428 of 296,381 attributable actions were issued before the next demand; 288,953 were late. This timing is a diagnosis for this coordinate, not a universal causal proof.
+- No CapabilityCertificate exists. A0, an AuthorityLease, Confirmation, neighbor protection, bare-metal claims, and production authority remain unauthorized.
+- Do not tune the policy, workload, arrival rate, or timing against attempt-004 and then present the same Worlds as confirmation. Any follow-up is a new Development contract and must preserve this result.
 
 ## Read order
 

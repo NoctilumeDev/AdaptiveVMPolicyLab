@@ -1,0 +1,101 @@
+{
+  "schema_version": "c0d-independent-reconciliation/0.1",
+  "status": "PASS",
+  "run_class": "DEVELOPMENT_ONLY",
+  "source_ref": "58c0f23fd84982c6beff2665e1e44716ab67378d",
+  "config_sha256": "6c10faa7a2b1fd8a3d52d430835715085f7c64c703b78e87a476e5ba8e742e32",
+  "dataset_sha256": "196a4385d301d359e7eb2d757fac120eb70c3305cfc345cad7ad0341a451c798",
+  "rust_report_sha256": "0e6e4858619856700449331a05929d0d5e4aa633fac5f8b94b830d4de83580f2",
+  "arm_reports": [
+    {
+      "path": "runs\\C0D-STABLE-LOCALITY-V1\\00-NATIVE\\arm-report.json",
+      "sha256": "b3507867a006061a11845b9a2dc4bf67a6d39724a47e88474d0981e3be75fcc0",
+      "size": 230944
+    },
+    {
+      "path": "runs\\C0D-STABLE-LOCALITY-V1\\01-ADAPTIVE\\arm-report.json",
+      "sha256": "a15780b969323db3485a94c9db002749260a589839f2d856770415bd901fa2cd",
+      "size": 232338
+    },
+    {
+      "path": "runs\\C0D-STABLE-LOCALITY-V1\\02-ADAPTIVE\\arm-report.json",
+      "sha256": "9ac4ec5dd8581ec091d7745a0e71f73e2cdbdbc2f795dacfbba7b42428182baa",
+      "size": 231694
+    },
+    {
+      "path": "runs\\C0D-STABLE-LOCALITY-V1\\03-NATIVE\\arm-report.json",
+      "sha256": "4b240d525577fad8617c7733d8f6caed2560dbf5a9b400e9b77a88303b3abd97",
+      "size": 231541
+    },
+    {
+      "path": "runs\\C0D-FROZEN-PHASE-SHIFT-V1\\00-ADAPTIVE\\arm-report.json",
+      "sha256": "8f2b257ab8de63eb3454b0dd99e73b688eef3602f10bfd164e3a3934c5027d0c",
+      "size": 231590
+    },
+    {
+      "path": "runs\\C0D-FROZEN-PHASE-SHIFT-V1\\01-NATIVE\\arm-report.json",
+      "sha256": "103045a7e2a160f00f2ff5de6f09766be06315e356045111b643c947d3bf5faf",
+      "size": 231148
+    },
+    {
+      "path": "runs\\C0D-FROZEN-PHASE-SHIFT-V1\\02-NATIVE\\arm-report.json",
+      "sha256": "a5facabe56aa510b69831ce4ecfe554ec900080f661d4febe2de2db5b5e757d8",
+      "size": 230823
+    },
+    {
+      "path": "runs\\C0D-FROZEN-PHASE-SHIFT-V1\\03-ADAPTIVE\\arm-report.json",
+      "sha256": "6bf87148fd7fa0314695342e89cf984a9387f99607e029452446b37f6e28b36a",
+      "size": 231851
+    }
+  ],
+  "arms_reconciled": 8,
+  "measurement_valid": true,
+  "worlds": [
+    {
+      "world_id": "C0D-STABLE-LOCALITY-V1",
+      "classification": "CONSISTENT_NEGATIVE_SIGNAL",
+      "pairs": [
+        {
+          "pair_index": 0,
+          "native_order_index": 0,
+          "adaptive_order_index": 1,
+          "p99_change_percent": 27.223677592844314,
+          "completion_span_change_percent": 20.59467463450258,
+          "adaptive_resource_gate_passed": true
+        },
+        {
+          "pair_index": 1,
+          "native_order_index": 3,
+          "adaptive_order_index": 2,
+          "p99_change_percent": 15.400882751784996,
+          "completion_span_change_percent": 11.802898591393912,
+          "adaptive_resource_gate_passed": true
+        }
+      ]
+    },
+    {
+      "world_id": "C0D-FROZEN-PHASE-SHIFT-V1",
+      "classification": "CONSISTENT_NEGATIVE_SIGNAL",
+      "pairs": [
+        {
+          "pair_index": 0,
+          "native_order_index": 1,
+          "adaptive_order_index": 0,
+          "p99_change_percent": 12.577519130637588,
+          "completion_span_change_percent": 9.888078585091032,
+          "adaptive_resource_gate_passed": true
+        },
+        {
+          "pair_index": 1,
+          "native_order_index": 2,
+          "adaptive_order_index": 3,
+          "p99_change_percent": 24.73094435999461,
+          "completion_span_change_percent": 19.168266297685275,
+          "adaptive_resource_gate_passed": true
+        }
+      ]
+    }
+  ],
+  "capability_certificate_allowed": false,
+  "boundary": "Independent byte and metric reconciliation only; no Confirmation or capability claim."
+}

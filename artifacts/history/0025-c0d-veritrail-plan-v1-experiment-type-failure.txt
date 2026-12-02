@@ -1,0 +1,20 @@
+C0-D VeriTrail Development plan version 1 seal failure
+
+Installed product:
+- VeriTrail Core 0.13.0 from public wheel;
+- wheel SHA-256: `95cb00c08fa4a29c21c798c7ca5a8200bb83f71cd11b31b1dea01c19ec5a8a04`.
+
+Observed result:
+- `seal` rejected the candidate with `experiment_type must be SINGLE_VARIABLE in the current contract`;
+- plan v1 used `A_B` to describe Native versus Adaptive;
+- no sealed plan or evaluation output was created.
+
+Classification:
+- PLAN_SCHEMA_VALIDATION_FAILURE
+- The installed-product gate is working and must not be bypassed.
+- Experiment source, config, dataset, arm order, and assertions remain unchanged.
+
+Correction:
+- retain the rejected v1 plan bytes;
+- represent Adaptive layer `OFF / ON` as the one primary variable;
+- increment the plan version to 2 before sealing.

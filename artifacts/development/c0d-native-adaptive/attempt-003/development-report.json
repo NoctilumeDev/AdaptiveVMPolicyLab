@@ -1,0 +1,114 @@
+{
+  "schema_version": "c0d-development-report/0.1",
+  "run_class": "DEVELOPMENT_ONLY",
+  "source_ref": "58c0f23fd84982c6beff2665e1e44716ab67378d",
+  "config_sha256": "6c10faa7a2b1fd8a3d52d430835715085f7c64c703b78e87a476e5ba8e742e32",
+  "dataset_sha256": "196a4385d301d359e7eb2d757fac120eb70c3305cfc345cad7ad0341a451c798",
+  "capability_certificate_allowed": false,
+  "worlds": [
+    {
+      "world_id": "C0D-STABLE-LOCALITY-V1",
+      "arm_order": [
+        "NATIVE",
+        "ADAPTIVE",
+        "ADAPTIVE",
+        "NATIVE"
+      ],
+      "pairs": [
+        {
+          "pair_index": 0,
+          "native_order_index": 0,
+          "adaptive_order_index": 1,
+          "native_p99_latency_ns": 32616735388,
+          "adaptive_p99_latency_ns": 33055165755,
+          "p99_change_percent": 1.3441883799360945,
+          "native_completion_span_ns": 41073368370,
+          "adaptive_completion_span_ns": 41541474354,
+          "completion_span_change_percent": 1.1396824818046936,
+          "adaptive_resource_gate_passed": true
+        },
+        {
+          "pair_index": 1,
+          "native_order_index": 3,
+          "adaptive_order_index": 2,
+          "native_p99_latency_ns": 28552264739,
+          "adaptive_p99_latency_ns": 31537133454,
+          "p99_change_percent": 10.454052392288586,
+          "native_completion_span_ns": 37039628234,
+          "adaptive_completion_span_ns": 40029672872,
+          "completion_span_change_percent": 8.072555747887694,
+          "adaptive_resource_gate_passed": true
+        }
+      ],
+      "classification": "CONSISTENT_NEGATIVE_SIGNAL"
+    },
+    {
+      "world_id": "C0D-FROZEN-PHASE-SHIFT-V1",
+      "arm_order": [
+        "ADAPTIVE",
+        "NATIVE",
+        "NATIVE",
+        "ADAPTIVE"
+      ],
+      "pairs": [
+        {
+          "pair_index": 0,
+          "native_order_index": 1,
+          "adaptive_order_index": 0,
+          "native_p99_latency_ns": 28789557344,
+          "adaptive_p99_latency_ns": 35573030280,
+          "p99_change_percent": 23.562268967687814,
+          "native_completion_span_ns": 37280247156,
+          "adaptive_completion_span_ns": 44144740937,
+          "completion_span_change_percent": 18.41321961272246,
+          "adaptive_resource_gate_passed": true
+        },
+        {
+          "pair_index": 1,
+          "native_order_index": 2,
+          "adaptive_order_index": 3,
+          "native_p99_latency_ns": 31717953289,
+          "adaptive_p99_latency_ns": 35599086884,
+          "p99_change_percent": 12.236393564353987,
+          "native_completion_span_ns": 40193826534,
+          "adaptive_completion_span_ns": 44158100527,
+          "completion_span_change_percent": 9.862892724698945,
+          "adaptive_resource_gate_passed": true
+        }
+      ],
+      "classification": "CONSISTENT_NEGATIVE_SIGNAL"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "C0D-RECONCILE-ARM-COUNT",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0D-RECONCILE-IDENTITIES",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0D-RECONCILE-FROZEN-ORDER",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0D-RECONCILE-LATENCIES",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "gate_id": "C0D-RECONCILE-MEASUREMENT-VALIDITY",
+      "passed": true,
+      "detail": "PASS"
+    }
+  ],
+  "gates_passed": 5,
+  "gates_failed": 0,
+  "overall_valid": true,
+  "interpretation": "DEVELOPMENT_OBSERVATION_ONLY",
+  "boundary": "No CapabilityCertificate, A0 admission, neighbor-protection, bare-metal, or universal-effect claim."
+}

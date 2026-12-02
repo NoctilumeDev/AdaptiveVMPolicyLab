@@ -1,0 +1,62 @@
+{
+  "captured_at": "2026-12-02T09:03:44.378115Z",
+  "evidence_type": "automated.test-summary",
+  "facts": {
+    "arms_reconciled": 8,
+    "cache_boundary": true,
+    "capability_certificate_allowed": false,
+    "development_only": true,
+    "failures": 0,
+    "independent_reconciliation_passed": true,
+    "measurement_valid": true,
+    "query_correctness": true,
+    "suite_passed": true,
+    "worlds_reconciled": 2
+  },
+  "metadata": {
+    "classifications": {
+      "C0D-FROZEN-PHASE-SHIFT-V1": "CONSISTENT_NEGATIVE_SIGNAL",
+      "C0D-STABLE-LOCALITY-V1": "CONSISTENT_NEGATIVE_SIGNAL"
+    },
+    "effect_interpretation": "DEVELOPMENT_CONSISTENT_NEGATIVE_SIGNAL_NO_CAPABILITY",
+    "pair_deltas": {
+      "C0D-FROZEN-PHASE-SHIFT-V1": [
+        {
+          "completion_span_change_percent": 9.888078585091032,
+          "p99_change_percent": 12.577519130637588
+        },
+        {
+          "completion_span_change_percent": 19.168266297685275,
+          "p99_change_percent": 24.73094435999461
+        }
+      ],
+      "C0D-STABLE-LOCALITY-V1": [
+        {
+          "completion_span_change_percent": 20.59467463450258,
+          "p99_change_percent": 27.223677592844314
+        },
+        {
+          "completion_span_change_percent": 11.802898591393912,
+          "p99_change_percent": 15.400882751784996
+        }
+      ]
+    },
+    "policy_timing_diagnostic": {
+      "actions_after_next_demand": 288953,
+      "actions_before_next_demand": 7428,
+      "actions_with_next_demand": 296381
+    },
+    "rust_report_sha256": "0e6e4858619856700449331a05929d0d5e4aa633fac5f8b94b830d4de83580f2",
+    "sealed_plan_sha256": "cbcc1bc85896fb9ca39c8670fe7c6ecdc3593be5df140254583e346c83236b7d",
+    "subject_source_ref": "58c0f23fd84982c6beff2665e1e44716ab67378d"
+  },
+  "observed_variables": {
+    "config_sha256": "6c10faa7a2b1fd8a3d52d430835715085f7c64c703b78e87a476e5ba8e742e32",
+    "dataset_sha256": "196a4385d301d359e7eb2d757fac120eb70c3305cfc345cad7ad0341a451c798",
+    "environment_class": "WSL2_UBUNTU_24_04_EXT4",
+    "io_control_mode": "ROOT_ACCOUNTING_ONLY",
+    "run_class": "DEVELOPMENT_ONLY"
+  },
+  "schema_version": "0.1",
+  "source": "AdaptiveVMPolicyLab C0-D formal Development replay"
+}

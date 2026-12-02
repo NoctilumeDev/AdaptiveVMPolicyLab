@@ -1,0 +1,23 @@
+C0-D Native/Adaptive Development attempt-002 measurement-boundary failure
+
+Source and workload:
+- source: `4bfc13fd4ad759648df23a874c127e598f1dc360`;
+- config schema: `c0d-native-adaptive-development/0.1`;
+- dataset SHA-256: `196a4385d301d359e7eb2d757fac120eb70c3305cfc345cad7ad0341a451c798`;
+- frozen one-millisecond open-loop arrival process.
+
+Observed result:
+- stable-locality Native order 0 completed with all seven arm gates passing;
+- stable-locality Adaptive order 1 passed contract, environment, cache, request, correctness, and policy-resource gates;
+- Adaptive evaluation completed approximately one second beyond the frozen 30-second post-schedule drain bound;
+- orchestration stopped before the remaining six arms and before reconciliation.
+
+Classification:
+- INCONCLUSIVE_INVALID_RUN / DRAIN_BOUND_FAILURE
+- The retained latency and policy diagnostics are not an effect conclusion.
+- Dataset, request process, policy, qualification thresholds, cgroup limits, and arm order remain unchanged.
+
+Minimal reopened boundary:
+- version only the completion window from 30/90 seconds to 60/120 seconds;
+- retain attempt-002 and do not reuse its two completed arms;
+- rerun all eight arms from new cold-cache boundaries under the new exact source/config identity.

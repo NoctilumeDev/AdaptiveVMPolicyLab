@@ -27,6 +27,8 @@ Current state:
 - M3 B1 counterexample: qualified only for source `4eca0dc13fd6e53379ed16bb764e723b4265db2c`, config `635185aaad228fd3790520dfd0d37c414c5fd98ff5e34ec8d6bb461555e38723`, and the version 2 sealed plan; attempt-001 is retained with an inaccurate report-boundary label, while attempt-002 is VeriTrail `COMPLETED / PASS` plus independent reconciliation
 - C0 foundation: qualified only for source `a28ca80946664074da0bb425a7e6bada4afedc60`, config `6ff4819bc2dbde75c5fe25f6f20d23264e32621cb6db3c7f7bd05d7f08115d0c`, deterministic dataset `2755fac96ea89add7ac9a364e0710d50f841c986f6da743441092a4df0a06480`, and sealed plan version 4; version 3 remains retained but was superseded after a pre-publication counterexample showed that numeric query IDs alone did not isolate predecessor state across runs and Worlds, while version 2 remains `INCONCLUSIVE` because the observed dataset identity was undeclared
 - C0-D WSL environment preflight: qualified only for source `787a70601528cb16e5909fec360cbae4a5886511`, config `2e38748bb1afb80cfbb1e0538c610364807939440fff7de8885ff716f88aad08`, environment class `WSL2_UBUNTU_24_04_EXT4`, and sealed plan version 2; formal attempt-003 is VeriTrail `COMPLETED / PASS` plus independent reconciliation, while attempts 001 and 002 remain development setup runs
+- C0-D Native/Adaptive Development: qualified only for source `58c0f23fd84982c6beff2665e1e44716ab67378d`, config `6c10faa7a2b1fd8a3d52d430835715085f7c64c703b78e87a476e5ba8e742e32`, dataset `196a4385d301d359e7eb2d757fac120eb70c3305cfc345cad7ad0341a451c798`, and sealed plan version 2; post-seal attempt-004 is independently reconciled and VeriTrail run-002 is `COMPLETED / PASS`, while run-001 remains `INCONCLUSIVE` because subject identity was initially emitted as an undeclared variable
+- C0-D effect interpretation: both frozen Worlds are `CONSISTENT_NEGATIVE_SIGNAL`; this candidate obtains no CapabilityCertificate and does not authorize A0
 - confirmation or universal strategy effect claims: forbidden
 
 The M0 composition slice implements P0 and F0-F3. M1 adds one isolated P1-versus-P2 capability witness. The repository does not provide a generic Predictor platform, model asynchronous I/O, select a system-level winner, or perform confirmation statistics.
@@ -144,6 +146,23 @@ The first Linux coordinate is Ubuntu 24.04.5 LTS under WSL2, stored in `D:\WSL\A
 The formal preflight applied 64/128 MiB memory limits, zero cgroup swap, 50% CPU, and 64 tasks to a transient child service. It then prepared a deterministic 1 MiB ext4 file with file-specific `POSIX_FADV_DONTNEED`, observed zero resident pages, issued `readahead(fd, 524288, 4096)`, and independently observed only the requested page resident during the bounded poll. These facts qualify the action and observation plumbing, not query performance.
 
 The WSL root records block-I/O activity, but `io` is not enabled in the root cgroup subtree and child services do not expose `io.weight`. This coordinate is therefore frozen as `ROOT_ACCOUNTING_ONLY`: it can support a single-workload Development signal search, but it cannot establish per-cgroup I/O enforcement, neighbor protection, Native/Adaptive non-regression, or a CapabilityCertificate.
+
+## C0-D Native/Adaptive development observation
+
+The formal post-seal replay held the WSL environment, kernel, ext4 dataset, cgroup limits, open-loop arrival plan, cache protocol, workload bytes, arm order, and fixed `P1 + Abstention + CUMULATIVE` sidecar constant. The sole primary variable was the adaptive one-page `readahead` layer OFF versus ON. All eight arms passed correctness, cache-boundary, accounting, drain, and policy-resource gates. Rust reconciliation and a separate Python implementation agreed on every retained arm and pair.
+
+| World | Pair | Native P99 | Adaptive P99 | P99 change | Completion-span change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stable locality | 0 | `25.197 s` | `32.056 s` | `+27.224%` | `+20.595%` |
+| Stable locality | 1 | `26.311 s` | `30.363 s` | `+15.401%` | `+11.803%` |
+| Frozen phase shift | 0 | `27.654 s` | `31.132 s` | `+12.578%` | `+9.888%` |
+| Frozen phase shift | 1 | `27.527 s` | `34.334 s` | `+24.731%` | `+19.168%` |
+
+Higher latency is worse, so both Worlds classify as `CONSISTENT_NEGATIVE_SIGNAL`. The layer did not merely fail to establish a positive signal; it consistently regressed both paired measures in this frozen, highly queued WSL2 domain.
+
+The strongest mechanism diagnostic is timing. Across the four Adaptive arms, only `7,428 / 296,381` attributable prefetch actions (`2.51%`) were issued before their next demand; `288,953` (`97.49%`) arrived after it. Median issue lead was roughly `-5.7` to `-6.0` microseconds even though median observation opportunity was roughly `+10.4` microseconds. This supports a narrow diagnosis that sidecar scheduling consumed the available lead in this coordinate. It does not prove that lateness is the only cause, that inline execution would win, or that adaptive prefetch is generally harmful.
+
+VeriTrail `PASS` means the Development evidence chain is internally admissible: ten hard assertions passed with no missing evidence or contamination, and a second reconciler verified the bundle hashes and identities. It does not reverse the negative effect, create a CapabilityCertificate, authorize A0, establish neighbor protection, or support a native-Linux/bare-metal claim.
 
 ## Method
 

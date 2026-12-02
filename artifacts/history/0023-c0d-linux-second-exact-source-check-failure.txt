@@ -1,0 +1,18 @@
+C0-D real Linux runner second exact-source check failure
+
+Gate setup:
+- intended version-0.2 candidate: short commit `58c0f23`;
+- WSL checkout reached the correct commit.
+
+Observed result:
+- the command again compared the checkout with an incorrectly hand-expanded full SHA;
+- exact-source validation stopped before format, Clippy, tests, build, dataset preparation, or any experiment arm.
+
+Classification:
+- REPEATED_SOURCE_COORDINATE_SETUP_FAILURE
+- This is not a code or experiment result.
+- The source gate remains unchanged.
+
+Correction:
+- use the exact unmodified output of `git rev-parse HEAD`: `58c0f23fd84982c6beff2665e1e44716ab67378d`;
+- do not manually expand abbreviated Git identities in subsequent commands.

@@ -141,3 +141,25 @@ jobs:
           config/c0d-wsl-preflight-development.json
           artifacts/ci-c0d-wsl-preflight-independent-reconciliation.json
 
+      - name: Reconcile retained C0-D Development arms independently
+        shell: pwsh
+        run: >-
+          python tools/reconcile_c0d_development.py
+          config/c0d-native-adaptive-development.json
+          artifacts/development/c0d-native-adaptive/attempt-004/dataset/dataset-manifest.json
+          artifacts/development/c0d-native-adaptive/attempt-004/runs
+          artifacts/development/c0d-native-adaptive/attempt-004/development-report.json
+          artifacts/ci-c0d-development-independent-reconciliation.json
+
+      - name: Reconcile retained C0-D VeriTrail bundle independently
+        shell: pwsh
+        run: >-
+          python tools/reconcile_c0d_bundle.py
+          artifacts/development/c0d-native-adaptive/attempt-004/veritrail-run-002
+          artifacts/development/c0d-native-adaptive/attempt-004/development-report.json
+          artifacts/development/c0d-native-adaptive/attempt-004/independent-reconciliation.json
+          config/c0d-native-adaptive-development.json
+          veritrail/c0d-native-adaptive-development-plan-v2.sealed.json
+          artifacts/development/c0d-native-adaptive/attempt-004/veritrail-evidence-v2.json
+          artifacts/ci-c0d-bundle-independent-reconciliation.json
+

@@ -1,0 +1,20 @@
+C0-D VeriTrail plan first seal setup failure
+
+Command boundary:
+- global `veritrail.exe` launcher at `D:\python-3.10.6\Scripts`;
+- candidate plan version 1 had not yet been sealed.
+
+Observed result:
+- launcher failed with `ModuleNotFoundError: No module named 'veritrail'`;
+- no sealed plan or evaluation output was created.
+
+Classification:
+- INSTALLED_PRODUCT_ENVIRONMENT_DRIFT
+- This is not a plan-content validation result and not an experiment result.
+- The seal gate remains required.
+
+Correction:
+- bind remote VeriTrail main and the immutable public `v0.13.0` wheel;
+- verify wheel SHA-256 `95cb00c08fa4a29c21c798c7ca5a8200bb83f71cd11b31b1dea01c19ec5a8a04`;
+- install that wheel in an isolated D: virtual environment with no source path;
+- use the fresh installed-product CLI for seal and evaluate.

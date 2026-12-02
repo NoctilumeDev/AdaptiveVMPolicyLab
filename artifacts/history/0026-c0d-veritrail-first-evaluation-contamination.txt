@@ -1,0 +1,18 @@
+C0-D formal Development VeriTrail evaluation first failure
+
+Date: 2026-12-02
+Run: c0d-native-adaptive-development-run-001
+Sealed plan digest: cbcc1bc85896fb9ca39c8670fe7c6ecdc3593be5df140254583e346c83236b7d
+Evidence digest: e090146a4f960c80aadf98d459d153a8c539ac8871b192039cb87c300e7728a1
+Verdict: INCONCLUSIVE
+
+All ten hard assertions passed. VeriTrail nevertheless blocked causal
+attribution with UNKNOWN_VARIABLE because the evidence adapter emitted
+source_ref under observed_variables. The sealed plan already binds source_ref
+as the subject identity; it is not an experimental variable.
+
+Minimal correction: retain this bundle and evidence, move source_ref to
+metadata, keep the sealed plan and all experiment artifacts unchanged, and
+evaluate a new evidence artifact under a new run identity.
+
+No workload, strategy, result, threshold, plan, or capability boundary changed.
