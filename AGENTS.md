@@ -2,7 +2,7 @@
 
 ## Current state
 
-This repository has a qualified `M0 DEVELOPMENT` baseline, an isolated `M1 DEVELOPMENT` Predictor witness, an evidence-directed `M3 DEVELOPMENT` Feedback-retention witness, and one formally reconciled C0-D Native/Adaptive Development comparison. M2 is intentionally deferred. All contracts remain candidates. Each harness is qualified only for the exact source/config/E0 coordinates published in `README.md`; this does not authorize confirmation or universal strategy-effect claims.
+This repository has a qualified `M0 DEVELOPMENT` baseline, an isolated `M1 DEVELOPMENT` Predictor witness, an evidence-directed `M3 DEVELOPMENT` Feedback-retention witness, one formally reconciled C0-D Native/Adaptive Development comparison, and one bounded C0-D sidecar-decomposition diagnostic. M2 is intentionally deferred. All contracts remain candidates. Each harness is qualified only for the exact source/config/E0 coordinates published in `README.md`; this does not authorize confirmation or universal strategy-effect claims.
 
 The user authorizes autonomous, evidence-driven progress through M5. Stop and return to the user only when a concrete counterexample breaks the research question or a core invariant, when the next step requires an ungranted risk/resource boundary, or when system-level value trade-offs cannot be mechanically decided. Ordinary implementation failures and negative experimental results are retained and handled inside the loop.
 
@@ -62,6 +62,16 @@ The user authorizes autonomous, evidence-driven progress through M5. Stop and re
 - Only 7,428 of 296,381 attributable actions were issued before the next demand; 288,953 were late. This timing is a diagnosis for this coordinate, not a universal causal proof.
 - No CapabilityCertificate exists. A0, an AuthorityLease, Confirmation, neighbor protection, bare-metal claims, and production authority remain unauthorized.
 - Do not tune the policy, workload, arrival rate, or timing against attempt-004 and then present the same Worlds as confirmation. Any follow-up is a new Development contract and must preserve this result.
+
+## C0-D sidecar-decomposition Development boundary
+
+- The diagnostic is bound only to source `c51e2698f3948bd7271fe48dd84f4edffd0f211c`, config `8df9410d0436d79a7ae0d681af00b2790c63fd151c4cddf5e69ceacb47cd9dcc`, dataset `196a4385d301d359e7eb2d757fac120eb70c3305cfc345cad7ad0341a451c798`, and sealed plan version 1.
+- `SHADOW` executes the complete observed sidecar path but suppresses the action immediately before `readahead`. It is a mechanism-decomposition arm, not a deployment mode or third candidate policy.
+- Attempt-001 contains twelve valid arms and four frozen Native/Shadow/Adaptive trios. VeriTrail run-001 and both independent reconciliations pass without missing evidence or contamination.
+- In all four trios, Shadow regresses against Native, Adaptive improves against Shadow, and Adaptive still regresses against Native. The two Worlds are therefore `SIDECAR_OVERHEAD_CONSISTENT`, while action overhead is not consistent.
+- This diagnostic does not uniquely identify queueing, scheduling, IPC, instrumentation, or any other internal sidecar component as the cause. It does not prove an inline path would win.
+- No CapabilityCertificate exists. A0, Confirmation, inline execution, altered failure isolation, neighbor protection, bare-metal claims, and production authority remain unauthorized.
+- This is the sole late-action follow-up authorized by the Native/Adaptive result. Any architectural move from sidecar to inline execution requires a new evidence-directed contract and explicit treatment of the changed fault-isolation boundary.
 
 ## Read order
 

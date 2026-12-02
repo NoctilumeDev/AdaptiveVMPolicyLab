@@ -163,3 +163,25 @@ jobs:
           artifacts/development/c0d-native-adaptive/attempt-004/veritrail-evidence-v2.json
           artifacts/ci-c0d-bundle-independent-reconciliation.json
 
+      - name: Reconcile retained C0-D sidecar decomposition independently
+        shell: pwsh
+        run: >-
+          python tools/reconcile_c0d_sidecar_decomposition.py
+          config/c0d-sidecar-decomposition-development.json
+          artifacts/development/c0d-sidecar-decomposition/attempt-001/dataset/dataset-manifest.json
+          artifacts/development/c0d-sidecar-decomposition/attempt-001/runs
+          artifacts/development/c0d-sidecar-decomposition/attempt-001/sidecar-decomposition-report.json
+          artifacts/ci-c0d-sidecar-independent-reconciliation.json
+
+      - name: Reconcile retained C0-D sidecar VeriTrail bundle independently
+        shell: pwsh
+        run: >-
+          python tools/reconcile_c0d_sidecar_bundle.py
+          artifacts/development/c0d-sidecar-decomposition/attempt-001/veritrail-run-001
+          artifacts/development/c0d-sidecar-decomposition/attempt-001/sidecar-decomposition-report.json
+          artifacts/development/c0d-sidecar-decomposition/attempt-001/independent-reconciliation.json
+          config/c0d-sidecar-decomposition-development.json
+          veritrail/c0d-sidecar-decomposition-development-plan-v1.sealed.json
+          artifacts/development/c0d-sidecar-decomposition/attempt-001/veritrail-evidence.json
+          artifacts/ci-c0d-sidecar-bundle-independent-reconciliation.json
+
