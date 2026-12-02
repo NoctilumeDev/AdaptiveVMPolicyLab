@@ -1,0 +1,18 @@
+C0-D policy-stage first delivery-gate PowerShell parse failure
+
+Command boundary:
+- intended gates: Windows Rust gates, Python syntax, two retained-run reconciliations, and retained bundle reconciliation;
+- shell: non-login PowerShell.
+
+Observed result:
+- PowerShell rejected the command at parse time because `$attempt:` in an error string was interpreted as a scoped variable reference;
+- no Rust, Python, retained-run, or bundle gate in that invocation executed;
+- no temporary reconciliation output was created.
+
+Classification:
+- SETUP_DELIVERY_GATE_COMMAND_PARSE_FAILURE
+- This is not a source, test, reconciliation, harness, experiment, or effect result.
+
+Correction:
+- delimit the loop variable as `${attempt}` in the diagnostic string;
+- rerun the complete delivery gate rather than resuming after the parse point.

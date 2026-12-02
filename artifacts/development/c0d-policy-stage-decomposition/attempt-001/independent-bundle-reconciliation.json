@@ -1,0 +1,47 @@
+{
+  "arms_reconciled": 16,
+  "assertions_passed": 14,
+  "boundary": "Byte and identity reconciliation only; no tuning, Confirmation, capability, A0, inline execution, readahead action, or universal-cause claim.",
+  "bundle_run_id": "c0d-policy-stage-decomposition-development-run-001",
+  "capability_certificate_allowed": false,
+  "checked_bundle_files": [
+    {
+      "path": "evidence/001-automated.test-summary-37e2710a1eaa.json",
+      "sha256": "37e2710a1eaa512029ca7267dd2221bf3be2d69b854fbe4c153bca26c3b0a51c",
+      "size": 6741
+    },
+    {
+      "path": "evidence-manifest.json",
+      "sha256": "d8b2ff07a4eca266654cc6a1b0db47aea450a84faac13e570411193332ac33a6",
+      "size": 653
+    },
+    {
+      "path": "report.json",
+      "sha256": "41492a702e26b555198b338eed8507d18590d6d9ef8b2a9c075300d8597ba5a3",
+      "size": 7466
+    },
+    {
+      "path": "report.md",
+      "sha256": "3fec122bee9aa0e56604c499d2665da18c22dfb734a082227c4b0091adbcbec2",
+      "size": 3287
+    },
+    {
+      "path": "sealed-plan.json",
+      "sha256": "643c140211b4a84439a3d4324e083807877e7e274d7749ab9b3dd11f5f15b2d2",
+      "size": 5795
+    }
+  ],
+  "classifications": {
+    "C0P-FROZEN-PHASE-SHIFT-V1": "GRID_OVERHEAD_CONSISTENT",
+    "C0P-STABLE-LOCALITY-V1": "MIXED_OR_NULL"
+  },
+  "config_sha256": "3b14f2d71ef5334243320250ff5ff4df9aff794f10531cbbc143a9bdc49662ff",
+  "dataset_sha256": "196a4385d301d359e7eb2d757fac120eb70c3305cfc345cad7ad0341a451c798",
+  "diagnostic_gates_passed": 6,
+  "evidence_sha256": "37e2710a1eaa512029ca7267dd2221bf3be2d69b854fbe4c153bca26c3b0a51c",
+  "plan_sha256": "70b3bafbf92d4878878d501b343761d37bc2a724c954c1abd1b09690c464f8fd",
+  "schema_version": "c0d-policy-stage-bundle-independent-reconciliation/0.1",
+  "source_ref": "b1ab5e0b27d7189c92d5828ba1a7d4467c899db6",
+  "status": "PASS",
+  "verdict": "PASS"
+}

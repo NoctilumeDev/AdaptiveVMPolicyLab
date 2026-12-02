@@ -212,3 +212,30 @@ jobs:
           artifacts/development/c0d-observer-decomposition/attempt-001/veritrail-evidence.json
           artifacts/ci-c0d-observer-bundle-independent-reconciliation.json
 
+      - name: Reconcile retained C0-D policy-stage decomposition runs independently
+        shell: pwsh
+        run: |
+          $attempts = @("preseal-002", "attempt-001")
+          foreach ($attempt in $attempts) {
+            $root = "artifacts/development/c0d-policy-stage-decomposition/$attempt"
+            python tools/reconcile_c0d_policy_stage_decomposition.py `
+              config/c0d-policy-stage-decomposition-development.json `
+              "$root/dataset/dataset-manifest.json" `
+              "$root/runs" `
+              "$root/policy-stage-decomposition-report.json" `
+              "artifacts/ci-c0d-policy-stage-$attempt-independent-reconciliation.json"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Reconcile retained C0-D policy-stage VeriTrail bundle independently
+        shell: pwsh
+        run: >-
+          python tools/reconcile_c0d_policy_stage_bundle.py
+          artifacts/development/c0d-policy-stage-decomposition/attempt-001/veritrail-run-001
+          artifacts/development/c0d-policy-stage-decomposition/attempt-001/policy-stage-decomposition-report.json
+          artifacts/development/c0d-policy-stage-decomposition/attempt-001/independent-reconciliation.json
+          config/c0d-policy-stage-decomposition-development.json
+          veritrail/c0d-policy-stage-decomposition-development-plan-v2.sealed.json
+          artifacts/development/c0d-policy-stage-decomposition/attempt-001/veritrail-evidence.json
+          artifacts/ci-c0d-policy-stage-bundle-independent-reconciliation.json
+

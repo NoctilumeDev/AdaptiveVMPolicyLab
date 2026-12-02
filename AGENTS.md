@@ -2,7 +2,7 @@
 
 ## Current state
 
-This repository has a qualified `M0 DEVELOPMENT` baseline, an isolated `M1 DEVELOPMENT` Predictor witness, an evidence-directed `M3 DEVELOPMENT` Feedback-retention witness, one formally reconciled C0-D Native/Adaptive Development comparison, and bounded C0-D sidecar- and observer-decomposition diagnostics. M2 is intentionally deferred. All contracts remain candidates. Each harness is qualified only for the exact source/config/E0 coordinates published in `README.md`; this does not authorize confirmation or universal strategy-effect claims.
+This repository has a qualified `M0 DEVELOPMENT` baseline, an isolated `M1 DEVELOPMENT` Predictor witness, an evidence-directed `M3 DEVELOPMENT` Feedback-retention witness, one formally reconciled C0-D Native/Adaptive Development comparison, and bounded C0-D sidecar-, observer-, and policy-stage-decomposition diagnostics. M2 is intentionally deferred. All contracts remain candidates. Each harness is qualified only for the exact source/config/E0 coordinates published in `README.md`; this does not authorize confirmation or universal strategy-effect claims.
 
 The user authorizes autonomous, evidence-driven progress through M5. Stop and return to the user only when a concrete counterexample breaks the research question or a core invariant, when the next step requires an ungranted risk/resource boundary, or when system-level value trade-offs cannot be mechanically decided. Ordinary implementation failures and negative experimental results are retained and handled inside the loop.
 
@@ -84,13 +84,17 @@ The user authorizes autonomous, evidence-driven progress through M5. Stop and re
 - Both formal Worlds are `COMBINED_OVERHEAD_CONSISTENT`. The pre-seal setup run has one negative ObserverOnly-minus-Native marginal, so do not generalize observer overhead across runs. `SHADOW - OBSERVER_ONLY` regresses in all eight retained trios and is the stable mechanism observation.
 - No CapabilityCertificate exists. A0, inline execution, policy tuning, Confirmation, native-Linux claims, and production authority remain unauthorized.
 
-## C0-D policy-stage-decomposition Development candidate boundary
+## C0-D policy-stage-decomposition Development boundary
 
 - This candidate is opened only by the retained observation that `SHADOW - OBSERVER_ONLY` regressed in all eight observer-decomposition trios.
 - It changes only background-thread stage depth. `LEARN_ONLY` adds the unchanged cumulative first-order Grid update to `OBSERVER_ONLY`, but performs no mapping, ranking, residency check, qualification, proposal recording, or action.
 - The frozen arms are Native, ObserverOnly, LearnOnly, and Shadow in two mirrored quartets per World. Adaptive and `readahead` are absent.
 - Dataset, workload, schedule, environment, cgroup, cache preparation, policy parameters, event semantics, and channel capacity remain unchanged. Do not tune against earlier results or search for a positive result.
 - The plan may assert identities, execution validity, arm semantics, independent agreement, and no authority. It must not preregister an effect direction.
+- The first pre-seal run at source `774d48e5db09454eeab2b3d5f4e63027be263428` is invalid because the runtime emitted the old arm-report schema and the Rust reconciler rejected it. Its sixteen arm reports remain retained and are not effect evidence.
+- The diagnostic is qualified only for source `b1ab5e0b27d7189c92d5828ba1a7d4467c899db6`, config `3b14f2d71ef5334243320250ff5ff4df9aff794f10531cbbc143a9bdc49662ff`, dataset `196a4385d301d359e7eb2d757fac120eb70c3305cfc345cad7ad0341a451c798`, and sealed plan version 2 with digest `70b3bafbf92d4878878d501b343761d37bc2a724c954c1abd1b09690c464f8fd`.
+- Formal attempt-001 contains sixteen valid arms, exact Rust/Python agreement, and VeriTrail `COMPLETED / PASS` with fourteen hard assertions, no missing evidence, and no contamination. The retained bundle also passes independent byte and identity reconciliation.
+- Stable locality is `MIXED_OR_NULL`. Frozen phase shift is `GRID_OVERHEAD_CONSISTENT`. The complete Shadow path regresses against Native in all four formal quartets, while the internal observer, Grid, and decision marginals do not support a universal-cause claim.
 - No CapabilityCertificate exists. A0, inline execution, policy tuning, Confirmation, native-Linux claims, and production authority remain unauthorized.
 
 ## Read order
