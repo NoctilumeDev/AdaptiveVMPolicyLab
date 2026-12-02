@@ -15,7 +15,7 @@ fn main() {
 fn run() -> Result<(), String> {
     let args: Vec<_> = env::args_os().collect();
     if args.len() != 11 {
-        return Err("usage: c0d_run_arm <config> <manifest> <dataset> <world-id> <NATIVE|SHADOW|ADAPTIVE> <order-index> <run-id> <source-ref> <captured-at> <new-output-dir>".into());
+        return Err("usage: c0d_run_arm <config> <manifest> <dataset> <world-id> <NATIVE|OBSERVER_ONLY|SHADOW|ADAPTIVE> <order-index> <run-id> <source-ref> <captured-at> <new-output-dir>".into());
     }
     let config_path = PathBuf::from(&args[1]);
     let manifest_path = PathBuf::from(&args[2]);
@@ -23,6 +23,7 @@ fn run() -> Result<(), String> {
     let world_id = args[4].to_string_lossy();
     let arm = match args[5].to_string_lossy().as_ref() {
         "NATIVE" => C0dArm::Native,
+        "OBSERVER_ONLY" => C0dArm::ObserverOnly,
         "SHADOW" => C0dArm::Shadow,
         "ADAPTIVE" => C0dArm::Adaptive,
         other => return Err(format!("unknown C0-D arm: {other}")),

@@ -1,7 +1,7 @@
 use crate::c0d_linux::{
     LinuxMmap, issue_readahead, monotonic_raw_ns, open_readahead_file, thread_rusage,
 };
-use crate::c0d_model::{C0D_PAGE_SIZE, C0dPolicyConfig, C0dPolicyReport};
+use crate::c0d_model::{C0D_PAGE_SIZE, C0dArm, C0dPolicyConfig, C0dPolicyReport};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -76,8 +76,11 @@ impl C0dPolicySession {
         run_id: &str,
         world_id: &str,
         knowledge: C0dKnowledgeState,
-        issue_actions: bool,
+        arm: C0dArm,
     ) -> Result<Self, String> {
+        if arm == C0dArm::Native {
+            return Err("Native must not start a C0-D policy thread".into());
+        }
         let capacity = policy.observer_channel_capacity;
         let (sender, receiver) = mpsc::sync_channel(capacity);
         let path = dataset_path.to_path_buf();
@@ -96,7 +99,7 @@ impl C0dPolicySession {
                     expected_run,
                     expected_world,
                     knowledge,
-                    issue_actions,
+                    arm,
                     receiver,
                 )
             })
@@ -186,12 +189,23 @@ fn run_policy_thread(
     expected_run: Arc<str>,
     expected_world: Arc<str>,
     mut knowledge: C0dKnowledgeState,
-    issue_actions: bool,
+    arm: C0dArm,
     receiver: mpsc::Receiver<ObserverEvent>,
 ) -> Result<C0dPolicyPhaseOutcome, String> {
     let cpu_start = thread_rusage()?;
-    let mapping = LinuxMmap::map_read_only(&dataset_path, dataset_length)?;
-    let file = open_readahead_file(&dataset_path)?;
+    let mapping = if arm == C0dArm::ObserverOnly {
+        None
+    } else {
+        Some(LinuxMmap::map_read_only(&dataset_path, dataset_length)?)
+    };
+    let file = if arm == C0dArm::ObserverOnly {
+        None
+    } else {
+        Some(open_readahead_file(&dataset_path)?)
+    };
+    if arm == C0dArm::ObserverOnly {
+        knowledge = C0dKnowledgeState::default();
+    }
     let mut predecessors: HashMap<u64, (u32, u32)> = HashMap::new();
     let mut report = C0dPolicyReport::default();
     let mut actions = Vec::new();
@@ -220,13 +234,15 @@ fn run_policy_thread(
                     Some((previous_ordinal, previous_page))
                         if ordinal == previous_ordinal.saturating_add(1) =>
                     {
-                        update_knowledge(
-                            &policy,
-                            &mut knowledge,
-                            previous_page,
-                            current_page,
-                            &mut report,
-                        );
+                        if arm != C0dArm::ObserverOnly {
+                            update_knowledge(
+                                &policy,
+                                &mut knowledge,
+                                previous_page,
+                                current_page,
+                                &mut report,
+                            );
+                        }
                         report.contiguous_transitions =
                             report.contiguous_transitions.saturating_add(1);
                         predecessors.insert(query_id, (ordinal, current_page));
@@ -240,19 +256,21 @@ fn run_policy_thread(
                         predecessors.remove(&query_id);
                     }
                 }
-                decide_and_issue(
-                    &policy,
-                    &knowledge,
-                    &mapping,
-                    &file,
-                    query_id,
-                    ordinal,
-                    current_page,
-                    observed_at_ns,
-                    issue_actions,
-                    &mut report,
-                    &mut actions,
-                )?;
+                if arm != C0dArm::ObserverOnly {
+                    decide_and_issue(
+                        &policy,
+                        &knowledge,
+                        mapping.as_ref().ok_or("policy mapping missing")?,
+                        file.as_ref().ok_or("policy action file missing")?,
+                        query_id,
+                        ordinal,
+                        current_page,
+                        observed_at_ns,
+                        arm == C0dArm::Adaptive,
+                        &mut report,
+                        &mut actions,
+                    )?;
+                }
             }
             ObserverEvent::Complete {
                 run_id,

@@ -108,7 +108,9 @@ pub fn run_arm(
     let gates_passed = gates.iter().filter(|gate| gate.passed).count();
     let gates_failed = gates.len() - gates_passed;
     Ok(C0dArmReport {
-        schema_version: if config.is_sidecar_decomposition() {
+        schema_version: if config.is_observer_decomposition() {
+            "c0d-arm-report/0.3".into()
+        } else if config.is_sidecar_decomposition() {
             "c0d-arm-report/0.2".into()
         } else {
             "c0d-arm-report/0.1".into()
@@ -168,7 +170,7 @@ fn execute_phase(
             run_id,
             &world.world_id,
             knowledge,
-            arm == C0dArm::Adaptive,
+            arm,
         )?)
     } else {
         None
@@ -568,7 +570,9 @@ fn arm_gates(
     policy_error: Option<&str>,
 ) -> Vec<C0dGateResult> {
     let mut gates = Vec::new();
-    let contract: &[u8] = if config.is_sidecar_decomposition() {
+    let contract: &[u8] = if config.is_observer_decomposition() {
+        include_bytes!("../docs/c0d-observer-decomposition-development-contract.md")
+    } else if config.is_sidecar_decomposition() {
         include_bytes!("../docs/c0d-sidecar-decomposition-development-contract.md")
     } else {
         include_bytes!("../docs/c0d-native-adaptive-development-contract.md")
@@ -635,9 +639,40 @@ fn arm_gates(
         .saturating_mul(10_000)
         .checked_div(demand_bytes)
         .unwrap_or_default();
+    let expected_transitions = warmup
+        .logical_demand_pages
+        .saturating_add(evaluation.logical_demand_pages)
+        .saturating_sub(
+            u64::try_from(
+                warmup
+                    .completed_requests
+                    .saturating_add(evaluation.completed_requests),
+            )
+            .unwrap_or(u64::MAX),
+        );
     let policy_gate = match arm {
         C0dArm::Native => {
             total_events == 0 && policy.prefetch_bytes == 0 && policy.shadow_actions_suppressed == 0
+        }
+        C0dArm::ObserverOnly => {
+            policy_error.is_none()
+                && !policy.thread_failed
+                && policy.observer_events_dropped == 0
+                && policy.observer_events_processed == policy.observer_events_sent
+                && policy.contiguous_transitions == expected_transitions
+                && policy.gap_resets == 0
+                && policy.stale_resets == 0
+                && policy.unknown_decisions == 0
+                && policy.resident_candidate_skips == 0
+                && policy.qualification_passes == 0
+                && policy.shadow_actions_suppressed == 0
+                && policy.readahead_attempts == 0
+                && policy.readahead_successes == 0
+                && policy.readahead_failures == 0
+                && policy.metadata_rows == 0
+                && policy.metadata_edges == 0
+                && policy.metadata_rejections == 0
+                && policy.prefetch_bytes == 0
         }
         C0dArm::Shadow => {
             policy_error.is_none()

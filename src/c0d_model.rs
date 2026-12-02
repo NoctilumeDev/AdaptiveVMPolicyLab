@@ -37,6 +37,9 @@ impl C0dConfig {
             "c0d-sidecar-decomposition-development/0.1" => {
                 self.contract_status == "REAL_LINUX_MECHANISM_DIAGNOSTIC_CANDIDATE"
             }
+            "c0d-observer-decomposition-development/0.1" => {
+                self.contract_status == "REAL_LINUX_MECHANISM_DIAGNOSTIC_CANDIDATE"
+            }
             _ => false,
         };
         if !identity_valid
@@ -58,7 +61,11 @@ impl C0dConfig {
         let mut ids = BTreeSet::new();
         let mut kinds = BTreeSet::new();
         for world in &self.worlds {
-            world.validate(&self.schedule, self.is_sidecar_decomposition())?;
+            world.validate(
+                &self.schedule,
+                self.is_sidecar_decomposition(),
+                self.is_observer_decomposition(),
+            )?;
             if !ids.insert(world.world_id.as_str()) || !kinds.insert(world.world_kind) {
                 return Err("C0-D World identities and kinds must be unique".into());
             }
@@ -80,6 +87,14 @@ impl C0dConfig {
 
     pub fn is_sidecar_decomposition(&self) -> bool {
         self.schema_version == "c0d-sidecar-decomposition-development/0.1"
+    }
+
+    pub fn is_observer_decomposition(&self) -> bool {
+        self.schema_version == "c0d-observer-decomposition-development/0.1"
+    }
+
+    pub fn is_mechanism_diagnostic(&self) -> bool {
+        self.is_sidecar_decomposition() || self.is_observer_decomposition()
     }
 }
 
@@ -265,6 +280,7 @@ pub enum C0dWorldKind {
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
 pub enum C0dArm {
     Native,
+    ObserverOnly,
     Shadow,
     Adaptive,
 }
@@ -291,8 +307,16 @@ impl C0dWorldConfig {
         &self,
         schedule: &C0dScheduleConfig,
         sidecar_decomposition: bool,
+        observer_decomposition: bool,
     ) -> Result<(), String> {
-        let expected_arm_count = if sidecar_decomposition { 6 } else { 4 };
+        if sidecar_decomposition && observer_decomposition {
+            return Err("C0-D diagnostic identities cannot overlap".into());
+        }
+        let expected_arm_count = if sidecar_decomposition || observer_decomposition {
+            6
+        } else {
+            4
+        };
         if self.world_id.trim().is_empty()
             || self.arm_order.len() != expected_arm_count
             || [
@@ -316,12 +340,24 @@ impl C0dWorldConfig {
             .iter()
             .filter(|arm| **arm == C0dArm::Shadow)
             .count();
+        let observer_only = self
+            .arm_order
+            .iter()
+            .filter(|arm| **arm == C0dArm::ObserverOnly)
+            .count();
         let adaptive = self
             .arm_order
             .iter()
             .filter(|arm| **arm == C0dArm::Adaptive)
             .count();
-        if native != 2 || adaptive != 2 || shadow != usize::from(sidecar_decomposition) * 2 {
+        let arm_counts_valid = if sidecar_decomposition {
+            native == 2 && observer_only == 0 && shadow == 2 && adaptive == 2
+        } else if observer_decomposition {
+            native == 2 && observer_only == 2 && shadow == 2 && adaptive == 0
+        } else {
+            native == 2 && observer_only == 0 && shadow == 0 && adaptive == 2
+        };
+        if !arm_counts_valid {
             return Err("each C0-D World has an invalid frozen arm count".into());
         }
         let stable_order = if sidecar_decomposition {
@@ -331,6 +367,15 @@ impl C0dWorldConfig {
                 C0dArm::Adaptive,
                 C0dArm::Adaptive,
                 C0dArm::Shadow,
+                C0dArm::Native,
+            ]
+        } else if observer_decomposition {
+            vec![
+                C0dArm::Native,
+                C0dArm::ObserverOnly,
+                C0dArm::Shadow,
+                C0dArm::Shadow,
+                C0dArm::ObserverOnly,
                 C0dArm::Native,
             ]
         } else {
@@ -349,6 +394,15 @@ impl C0dWorldConfig {
                 C0dArm::Native,
                 C0dArm::Shadow,
                 C0dArm::Adaptive,
+            ]
+        } else if observer_decomposition {
+            vec![
+                C0dArm::Shadow,
+                C0dArm::ObserverOnly,
+                C0dArm::Native,
+                C0dArm::Native,
+                C0dArm::ObserverOnly,
+                C0dArm::Shadow,
             ]
         } else {
             vec![
@@ -537,7 +591,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn accepts_both_frozen_c0d_contracts() {
+    fn accepts_all_frozen_c0d_contracts() {
         C0dConfig::from_bytes(include_bytes!(
             "../config/c0d-native-adaptive-development.json"
         ))
@@ -546,12 +600,26 @@ mod tests {
             "../config/c0d-sidecar-decomposition-development.json"
         ))
         .unwrap();
+        C0dConfig::from_bytes(include_bytes!(
+            "../config/c0d-observer-decomposition-development.json"
+        ))
+        .unwrap();
     }
 
     #[test]
     fn sidecar_order_is_not_permutable() {
         let mut config = C0dConfig::from_bytes(include_bytes!(
             "../config/c0d-sidecar-decomposition-development.json"
+        ))
+        .unwrap();
+        config.worlds[0].arm_order.swap(0, 1);
+        assert!(config.validate().is_err());
+    }
+
+    #[test]
+    fn observer_order_is_not_permutable() {
+        let mut config = C0dConfig::from_bytes(include_bytes!(
+            "../config/c0d-observer-decomposition-development.json"
         ))
         .unwrap();
         config.worlds[0].arm_order.swap(0, 1);

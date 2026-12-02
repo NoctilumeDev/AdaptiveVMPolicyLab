@@ -69,9 +69,17 @@ The user authorizes autonomous, evidence-driven progress through M5. Stop and re
 - `SHADOW` executes the complete observed sidecar path but suppresses the action immediately before `readahead`. It is a mechanism-decomposition arm, not a deployment mode or third candidate policy.
 - Attempt-001 contains twelve valid arms and four frozen Native/Shadow/Adaptive trios. VeriTrail run-001 and both independent reconciliations pass without missing evidence or contamination.
 - In all four trios, Shadow regresses against Native, Adaptive improves against Shadow, and Adaptive still regresses against Native. The two Worlds are therefore `SIDECAR_OVERHEAD_CONSISTENT`, while action overhead is not consistent.
-- This diagnostic does not uniquely identify queueing, scheduling, IPC, instrumentation, or any other internal sidecar component as the cause. It does not prove an inline path would win.
+- This diagnostic does not uniquely identify queueing, scheduling, channel handoff, instrumentation, or any other internal sidecar component as the cause. It does not prove an inline path would win.
 - No CapabilityCertificate exists. A0, Confirmation, inline execution, altered failure isolation, neighbor protection, bare-metal claims, and production authority remain unauthorized.
 - This is the sole late-action follow-up authorized by the Native/Adaptive result. Any architectural move from sidecar to inline execution requires a new evidence-directed contract and explicit treatment of the changed fault-isolation boundary.
+
+## C0-D observer-decomposition Development boundary
+
+- The C0-D "sidecar" is a background thread behind a bounded non-blocking Rust channel in the same process. It is not process isolation. Describe its boundary as thread/panic containment and critical-path decoupling.
+- The observer-decomposition candidate changes only the background-thread work: `OBSERVER_ONLY` retains event transport, identity checks, query-local continuity, and drain behavior but performs no Grid, ranking, residency, qualification, or action work.
+- The frozen arms are Native, ObserverOnly, and Shadow. Adaptive and `readahead` are absent. No result can grant action authority.
+- This is the only follow-up opened by `SIDECAR_OVERHEAD_CONSISTENT`. Do not add inline execution, tune the workload or policy, or search for a positive result inside this contract.
+- The candidate is unqualified until a frozen plan, exact-source Linux gates, all twelve formal arms, Rust reconciliation, independent Python reconciliation, VeriTrail evaluation, and independent bundle readback all pass.
 
 ## Read order
 

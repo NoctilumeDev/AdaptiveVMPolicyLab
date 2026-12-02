@@ -116,6 +116,7 @@ pub fn reconcile_sidecar_decomposition(
                     && report.policy.prefetch_bytes == 0
                     && report.policy.shadow_actions_suppressed == 0
             }
+            C0dArm::ObserverOnly => false,
             C0dArm::Shadow => {
                 report.policy.readahead_attempts == 0
                     && report.policy.readahead_successes == 0
@@ -138,6 +139,7 @@ pub fn reconcile_sidecar_decomposition(
                     && report.policy.issue_lead_p50_ns == 0
                     && report.policy.proposal_lead_p50_ns == 0
             }
+            C0dArm::ObserverOnly => false,
             C0dArm::Shadow => {
                 report.policy.issue_lead_p50_ns == 0
                     && report.policy.issue_lead_p99_ns == 0
@@ -300,6 +302,7 @@ fn regresses(comparison: &C0dMarginalComparison) -> bool {
 fn arm_name(arm: C0dArm) -> &'static str {
     match arm {
         C0dArm::Native => "NATIVE",
+        C0dArm::ObserverOnly => "OBSERVER_ONLY",
         C0dArm::Shadow => "SHADOW",
         C0dArm::Adaptive => "ADAPTIVE",
     }
