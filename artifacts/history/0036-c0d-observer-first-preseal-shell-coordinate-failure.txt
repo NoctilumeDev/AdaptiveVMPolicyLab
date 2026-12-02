@@ -1,0 +1,16 @@
+scope: C0-D observer-decomposition pre-seal Development start
+classification: ordinary orchestration-shell failure
+retained_at: 2026-12-02T18:24:00+08:00
+
+observed failure:
+  fatal: detected dubious ownership in repository at
+  '/mnt/c/Users/lenovo/Desktop/GitHubProjects/AdaptiveVMPolicyLab'
+
+cause:
+  A redundant nested command substitution evaluated the HEAD check against the
+  Windows-mounted working directory under the root WSL identity.
+
+resolution:
+  Remove the redundant outer check. The orchestration script itself resolves
+  and checks the ext4 checkout as the non-root avmlab user before creating an
+  output root. No arm or retained output had started before the failure.
