@@ -31,5 +31,6 @@ Would prefetching pay off if the worker had more useful work to do between page 
 ## Explore the experiment
 
 - [Read the research report](docs/research-report.md) for the simulations, the Linux workload and the follow-up measurements.
+- [Follow one query through the Rust code](docs/reading-the-code.md) to see what the worker knows and what the predictor has to guess.
 - [Check the numbers or run the workload](docs/reproduce-c0d.md). The first check needs only Python and the released files.
 - [Find the code, data and checks for a result](docs/evidence-index.md) or browse the [original experiment contracts](docs/archive/).

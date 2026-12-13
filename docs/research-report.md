@@ -1,6 +1,8 @@
 # Why our queries got slower with predictive prefetching
 
-In an early simulation, we cut the number of page faults from **12 to 1**. We also read an extra page. Had we made the program faster, or just moved the same work around?
+In our simulator, a page fault means the program asked for a page that wasn’t in memory. Fetching it early can prevent the fault. It still costs a read.
+
+In one test, we cut page faults from **12 to 1** and read **one extra page**. Had we made the program faster, or just moved the work around?
 
 We built a small read-only index service to find out. On our WSL2 machine, the service with predictive prefetching took longer to finish the same queries. The surprise came when we left the predictor running and stopped it from requesting pages. **Queries got slower still.**
 
@@ -18,7 +20,9 @@ For each page, the predictor keeps a running count of which pages followed it wi
 - The most likely page outside the cache accounts for at least 60% of **all** transitions from that page.
 - It leads the next eligible choice by at least 20 percentage points.
 
-The [Linux protocol](archive/c0d-native-adaptive-development-contract.md) calls this setup `P1 + Abstention + CUMULATIVE`. The experiment files use the name `C0-D`.
+The experiment files call the Linux tests `C0-D`. The [protocol](archive/c0d-native-adaptive-development-contract.md) calls this predictor `P1 + Abstention + CUMULATIVE`.
+
+[Follow one query through the Rust code](reading-the-code.md) to see why the worker can reach the next page before the predictor asks Linux for it.
 
 ## Did queries finish sooner?
 
@@ -54,7 +58,7 @@ In a new experiment we added a third version, **Shadow**. It received the same e
 
 Take the first row. The [original service](../artifacts/development/c0d-sidecar-decomposition/attempt-001/runs/C0S-STABLE-LOCALITY-V1/00-NATIVE/arm-report.json) had a p99 of **27.23 s**. Running [the predictor alone](../artifacts/development/c0d-sidecar-decomposition/attempt-001/runs/C0S-STABLE-LOCALITY-V1/01-SHADOW/arm-report.json) raised it to **34.28 s**. [Letting it prefetch](../artifacts/development/c0d-sidecar-decomposition/attempt-001/runs/C0S-STABLE-LOCALITY-V1/02-ADAPTIVE/arm-report.json) brought it back down to **28.57 s**.
 
-The same ordering held in all four groups, both for p99 and for the time to finish the batch. Requesting pages recovered some of the time the service lost running the predictor. Leaving the whole addition off was still fastest. [Three-way results](evidence-index.md#what-the-prefetch-call-changed)
+In that group, prediction alone added **7.05 s** to p99. Prefetching recovered **5.71 s**. That left a **1.34 s** penalty compared with the original service. All four groups finished in the same order, both for p99 and for the time to finish the batch. [Three-way results](evidence-index.md#what-the-prefetch-call-changed)
 
 ## Did the predictor get a head start?
 
@@ -114,7 +118,11 @@ In [the cold-start test](../artifacts/development/e3/attempt-001/development-e3-
 | F2 | No | Yes | 13 | 1 | 13 |
 | F3 | Yes | Yes | 12 | 5 | 12 |
 
-F2 is the example at the start of this report. It avoided eleven faults, but needed one extra read and eviction. F3 saved that read and eviction at the price of four more faults than F2. The Linux version also kept learning and could skip weak guesses.
+**Where did the extra read come from?** The cache held one page. During warmup the program visited `0, 1, 0, 2, 0`. Page 0 had led to page 1 once and page 2 once. F2 had to choose. The [tie went to the lower page number](../src/qualification.rs#L140-L147), so it fetched page 1.
+
+The program asked for page 2. The cache [threw away page 1 unused](../artifacts/development/e3/attempt-001/F2/event-ledger.jsonl#L19-L27) and loaded page 2. The next eleven predictions were right. That accounts for all 13 reads — **one wrong guess, one read on demand and eleven useful prefetches**.
+
+F3 could skip a weak guess. It saved one read and one eviction at the price of four more faults than F2. The Linux version also kept learning and could skip weak guesses. [Replay this example](reproduce-c0d.md#replay-the-simulations).
 
 <details>
 <summary>How did these five versions behave on four other access patterns?</summary>

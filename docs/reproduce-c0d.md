@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | Recalculate the published p99 changes | [Check the first four comparisons](#check-the-first-four-comparisons) | Release ZIP and Python 3.10 or later |
 | Verify all four experiments and the saved evidence | [Check all the published results](#check-all-the-published-results) | The same files, Python and Bash |
+| Replay the page-cache simulations | [Run two small examples](#replay-the-simulations) | Rust 1.100.1 on Windows or Linux |
 | Time queries on my machine | [Run the workload](#run-the-workload) | A Git clone, Rust and Ubuntu 24.04 on WSL2 |
 
 ## Check the first four comparisons
@@ -125,6 +126,51 @@ Look for ten `PASS` messages. The files ending in `-result.json` contain recalcu
 
 The [CI workflow](../.github/workflows/ci.yml) also checks the earlier simulations and runs the Rust tests.
 
+## Replay the simulations
+
+Start with the example where predictive reads [cut demand faults from 12 to 1](research-report.md#can-we-avoid-faults-without-doing-more-reads). You can run it on Windows or Linux with Rust 1.100.1. From the project directory, run the command below in PowerShell or Bash. It works with a clone or the extracted C0-D release.
+
+```sh
+cargo run --locked --bin dev_e3 -- config/m0-composition-development.json target/cold-start artifacts/development/composition-e0/attempt-001/composition-e0-result.json
+```
+
+The first argument gives the page sequence and cache size. The second names a **new** output directory. The last is the saved simulator check for those inputs. The runner compares each policy with an independent calculation.
+
+Open `target/cold-start/development-e3-result.json` and look under `arms`. Compare these two entries with the [saved result](../artifacts/development/e3/attempt-001/development-e3-result.json).
+
+| Version | `demand_faults` | `backing_store_reads` |
+| --- | ---: | ---: |
+| P0, wait until a page is requested | 12 | 12 |
+| F2, keep learning and always make a choice when possible | 1 | 13 |
+
+Open `target/cold-start/F2/event-ledger.jsonl` and [look at lines 19–27](../artifacts/development/e3/attempt-001/F2/event-ledger.jsonl#L19-L27). Just after warmup, F2 fetched page 1. The program asked for page 2, so it had to read again.
+
+### Try a pattern that keeps reversing
+
+Does a shorter memory help when the next page changes every three visits? Run the [repeated reversals example](research-report.md#how-quickly-should-a-predictor-forget) with its own settings and simulator check.
+
+```sh
+cargo run --locked --bin dev_m3 -- config/m3-world-b1-burst-reversal.json target/reversals artifacts/development/m3-worlds/attempt-002/b1/e0/m3-e0-result.json
+```
+
+In `target/reversals/development-m3-result.json`, compare `CUMULATIVE` with `ROW_WINDOW_4`. Both should have 24 demand faults. The short history should raise reads from 48 to 62. [Compare the saved result](../artifacts/development/m3-worlds/attempt-002/b1/run/development-m3-result.json).
+
+<details>
+<summary>Run the other simulations</summary>
+
+Use the same argument order and a fresh directory for each run. The [simulation index](evidence-index.md#simulations-and-setup) links the original results.
+
+| Question | Cargo binary | Configuration | Saved simulator check |
+| --- | --- | --- | --- |
+| When should the predictor skip a guess? | `dev_e1` | [Weak predictions](../config/m0-development.json) | [E1 check](../artifacts/development/e0/attempt-002/e0-result.json) |
+| Does learning after warmup help? | `dev_e2` | [Online updates](../config/m0-feedback-development.json) | [E2 check](../artifacts/development/feedback-e0/attempt-001/feedback-e0-result.json) |
+| Does the previous page help? | `dev_m1` | [Ambiguous sequence](../config/m1-predictor-development.json) | [M1 check](../artifacts/development/m1-e0/attempt-001/m1-e0-result.json) |
+| What if a change lasts? | `dev_m3` | [Lasting change](../config/m3-feedback-retention-development.json) | [M3 check](../artifacts/development/m3-e0/attempt-001/m3-e0-result.json) |
+
+If you compare whole files, expect two differences in these older results. `dev_e1` now writes two extra counters, `feedback_updates` and `feedback_skipped_max_generation`. Both are zero. In the lasting-change example, `dev_m3` uses [more general wording](../artifacts/history/0007-m3-b1-first-report-boundary-mismatch.txt) in `boundary`. The numerical results should match.
+
+</details>
+
 ## Run the workload
 
 Use this route to **collect new timings**. The original run used Ubuntu 24.04 on WSL2, systemd, ext4, 4 KiB pages and cgroup v2. It could observe I/O at the root cgroup but could not set a child I/O weight. The preflight checks for that particular setup. A machine with different capabilities can fail even if it has more features.
@@ -148,7 +194,7 @@ echo "Results and checking tools go in $trial"
 git archive c0d-development-v1 tools | tar -x -C "$trial"
 test -f "$trial/tools/reconcile_c0d_development.py" || exit 1
 
-rustup toolchain install 1.100.1 --profile minimal --component clippy,rustfmt
+rustup toolchain install 1.100.1 --profile minimal --component clippy,rustfmt || exit 1
 export CARGO_TARGET_DIR="$PWD/target"
 ```
 
