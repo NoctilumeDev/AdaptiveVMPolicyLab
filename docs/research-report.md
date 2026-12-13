@@ -1,322 +1,171 @@
-# Adaptive VM Policy Lab — Current Research Report
+# Why our queries got slower with predictive prefetching
 
-## Executive summary
+In an early simulation, we cut the number of page faults from **12 to 1**. We also read an extra page. Had we made the program faster, or just moved the same work around?
 
-Adaptive VM Policy Lab asks one systems question:
+We built a small read-only index service to find out. On our WSL2 machine, the service with predictive prefetching took longer to finish the same queries. The surprise came when we left the predictor running and stopped it from requesting pages. **Queries got slower still.**
 
-> How much of a local optimization survives after it is integrated into a complete workload?
+[Check the published numbers](reproduce-c0d.md#check-the-first-four-comparisons) · [Find the raw data](evidence-index.md) · [See how the simulations worked](#what-the-simulations-taught-us)
 
-The current qualified Development evidence gives a negative answer for one narrow coordinate: Ubuntu 24.04 under WSL2, an ext4-backed read-only `mmap` query workload, a one-millisecond open-loop arrival schedule, one serial worker, and a same-process background policy thread implementing fixed `P1 + Abstention + CUMULATIVE` behavior.
+## What a query does
 
-The Native/Adaptive comparison regressed in all four frozen pairs. Later diagnostics found that enabling the frozen action arm improved Adaptive relative to matched Shadow in all four trios, but not enough to recover the cost of the complete control path. Further decomposition showed that the internal marginals vary by World and mirrored order. The full Shadow path nevertheless remained slower than Native in every formal quartet.
+A query starts at a page in a 256 MiB memory-mapped file. Each 4 KiB page contains four links. The request key tells the worker which link to follow, but the worker has to read the page to find out where that link goes. It visits 32 pages and returns a result that we check independently after timing the run.
 
-The result is therefore:
+The predictor runs on a second thread in the same Rust process. We call this thread the **sidecar**. It sees page numbers after the worker touches each page. It never sees the key or the links. If the worker visits A, B and C but the channel drops B, the predictor skips that transition. Learning A → C would teach it something that never happened.
 
-> The current implementation has negative net workload value in the qualified WSL2 definition domain. No CapabilityCertificate exists.
+For each page, the predictor keeps a running count of which pages followed it within the same query. It skips pages already in memory. It asks Linux to fetch one page with `readahead` only when all three conditions hold.
 
-This is a useful result. The project is not trying to prove that an adaptive mechanism is clever. It is trying to determine when the mechanism pays its own complexity bill.
+- It has seen at least four transitions from the current page.
+- The most likely page outside the cache accounts for at least 60% of **all** transitions from that page.
+- It leads the next eligible choice by at least 20 percentage points.
 
-## 1. Research question
+The [Linux protocol](archive/c0d-native-adaptive-development-contract.md) calls this setup `P1 + Abstention + CUMULATIVE`. The experiment files use the name `C0-D`.
 
-A policy can improve a local metric while making the system worse.
+## Did queries finish sooner?
 
-For example, it may reduce demand faults by moving the same physical reads earlier. It may improve prediction accuracy while increasing memory pressure. It may produce a useful prefetch while spending more CPU and scheduling time than the action saves.
+We compared the same service with ordinary Linux paging (**Native**) and with the predictor and prefetching enabled (**Adaptive**). We tried two access patterns. In one, queries kept favoring the same link. In the other, the preferred link changed halfway through measurement. For each pattern, we ran Native first in one pair and Adaptive first in the other.
 
-The relevant quantity is not a local win:
+Each run included 4,096 warmup queries and 8,192 measured queries. After warmup we removed the index pages from the cache and checked that none remained. The predictor kept what it had learned.
 
-```text
-net workload effect
-    = action benefit
-    - observation cost
-    - state-maintenance cost
-    - policy and scheduling cost
-    - execution cost
-    - resource externality
-    - failure and operating cost
-```
+**Why are these times in seconds?** We scheduled a query every millisecond, even when the only worker was busy. Requests piled up. We timed each query from scheduled arrival to completion, including time in the queue.
 
-Correctness, availability, fault isolation, and resource bounds are not points in a synthetic score. They are admission gates. Only after they hold does workload utility matter.
+For p99, we sorted the 8,192 latencies from shortest to longest and took the 8,111th value. The completion span runs from the first scheduled arrival to the last completion.
 
-## 2. Evidence method
+| Access pattern | Pair | Native p99 | Adaptive p99 | Change in p99 | Change in completion span |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stable locality | 0 | `25.197 s` | `32.056 s` | `+27.224%` | `+20.595%` |
+| Stable locality | 1 | `26.311 s` | `30.363 s` | `+15.401%` | `+11.803%` |
+| Pattern changes | 0 | `27.654 s` | `31.132 s` | `+12.578%` | `+9.888%` |
+| Pattern changes | 1 | `27.527 s` | `34.334 s` | `+24.731%` | `+19.168%` |
 
-The working loop is deliberately small:
+**The predictor increased p99 and the time to finish the batch in all four pairs.** The changes above compare each Adaptive run with its own Native run. Positive percentages mean longer waits. [Results and individual runs](evidence-index.md#native-vs-adaptive)
 
-1. Freeze the next question, primary variable, inputs, metrics, boundaries, and stop conditions.
-2. Run the smallest controlled comparison that can answer it.
-3. Preserve first failures, invalid attempts, and counterexamples.
-4. Reconcile the result with an implementation independent of the production calculation path.
-5. Reopen only the premise that the evidence actually overturns.
+## What did prefetching buy us?
 
-Several states remain separate:
+Were the prefetch calls slowing us down, or was it the work we did before making them?
 
-- **content correct:** the implementation or document says what was intended;
-- **execution complete:** the declared run finished;
-- **evidence admissible:** identities, artifacts, and declared assertions reconcile;
-- **qualification established:** the retained contract and gates support the narrow claim;
-- **authority granted:** the result is strong enough to authorize the next action.
+In a new experiment we added a third version, **Shadow**. It received the same events, updated counts, chose a page and checked the cache just as Adaptive did. It recorded the proposal but skipped the call to `readahead`.
 
-A green test or VeriTrail verdict does not automatically upgrade the later states. VeriTrail mechanically evaluates the assertions and evidence identities declared in a sealed plan. Qualification comes from the contract, completed execution, independent reconciliation, retained artifacts, and explicit boundary together.
+| Access pattern | Group | Shadow vs. Native | Adaptive vs. Shadow | Adaptive vs. Native |
+| --- | ---: | ---: | ---: | ---: |
+| Stable locality | 0 | `+25.910%` | `-16.669%` | `+4.922%` |
+| Stable locality | 1 | `+30.875%` | `-10.099%` | `+17.658%` |
+| Pattern changes | 0 | `+38.603%` | `-4.681%` | `+32.115%` |
+| Pattern changes | 1 | `+38.210%` | `-2.412%` | `+34.877%` |
 
-## 3. M0: local mechanisms do not define system value
+Take the first row. The [original service](../artifacts/development/c0d-sidecar-decomposition/attempt-001/runs/C0S-STABLE-LOCALITY-V1/00-NATIVE/arm-report.json) had a p99 of **27.23 s**. Running [the predictor alone](../artifacts/development/c0d-sidecar-decomposition/attempt-001/runs/C0S-STABLE-LOCALITY-V1/01-SHADOW/arm-report.json) raised it to **34.28 s**. [Letting it prefetch](../artifacts/development/c0d-sidecar-decomposition/attempt-001/runs/C0S-STABLE-LOCALITY-V1/02-ADAPTIVE/arm-report.json) brought it back down to **28.57 s**.
 
-M0 fixed a first-order transition predictor and isolated Abstention, Feedback, and their composition.
+The same ordering held in all four groups, both for p99 and for the time to finish the batch. Requesting pages recovered some of the time the service lost running the predictor. Leaving the whole addition off was still fastest. [Three-way results](evidence-index.md#what-the-prefetch-call-changed)
 
-In the constructed cold-start composition World, the `(backing-store reads / demand faults / evictions)` results were:
+## Did the predictor get a head start?
 
-| Arm | Reads / faults / evictions |
-| --- | --- |
-| P0 demand-only | `12 / 12 / 12` |
-| F0 forced, frozen | `18 / 6 / 18` |
-| F1 abstain, frozen | `12 / 12 / 12` |
-| F2 forced, feedback | `13 / 1 / 13` |
-| F3 abstain, feedback | `12 / 5 / 12` |
+In the first experiment, we matched each successful prefetch call to the next access in the same query, when one existed. Across warmup and measurement, the worker had already started that access in **288,953 of 296,381 cases (97.5%)**. The remaining 7,428 calls went out before or at the start of that access.
 
-Feedback reduced faults. Abstention protected F3 from one extra cold-start read and eviction relative to F2. No policy arm reduced physical reads below P0. A useful prefetch did not automatically become net benefit.
+The clock matters here. The worker [recorded the observation](https://github.com/NoctilumeDev/AdaptiveVMPolicyLab/blob/58c0f23fd84982c6beff2665e1e44716ab67378d/src/c0d_runtime.rs#L250-L264) just after touching a page, **before** trying to send the event. The median time from that timestamp to the next access was about 10.4 microseconds. By the time the background thread issued the prefetch, the next access had typically started 5.7 to 6.0 microseconds earlier.
 
-The four-World matrix then held Predictor, Qualification, Feedback, and execution semantics fixed while changing only the Trace World:
+The [archived protocol](archive/c0d-native-adaptive-development-contract.md) describes a window starting at a successful send and suggests late calls are skipped. In the implementation, the window starts before sending and the code [checks for lateness afterward](https://github.com/NoctilumeDev/AdaptiveVMPolicyLab/blob/58c0f23fd84982c6beff2665e1e44716ab67378d/src/c0d_runtime.rs#L288-L333), so a late request can still go out. This comparison tracks the next access by position in the query. It cannot tell us whether the predictor guessed the correct page or when that page reached the cache.
 
-| World | P0 | F0 | F1 | F2 | F3 |
+## Where did the time go?
+
+We took the prefetch call out of the next two experiments and changed how much work the background thread did. Each column below shows the percentage change in p99 relative to the version named after “vs.” Each row compares runs from the same group.
+
+### Just passing page numbers
+
+**ObserverOnly** sends and checks events, keeps track of which query they belong to and drains the queue. It never learns a pattern or picks a page.
+
+| Access pattern | Group | ObserverOnly vs. Native | Shadow vs. ObserverOnly | Shadow vs. Native |
+| --- | ---: | ---: | ---: | ---: |
+| Stable locality | 0 | `+10.500%` | `+12.487%` | `+24.298%` |
+| Stable locality | 1 | `+16.935%` | `+11.469%` | `+30.347%` |
+| Pattern changes | 0 | `+14.015%` | `+14.702%` | `+30.777%` |
+| Pattern changes | 1 | `+4.612%` | `+18.229%` | `+23.681%` |
+
+In these four groups, even collecting events increased p99. The process used 34.9% to 49.8% more CPU time than Native. But in [an earlier trial](../artifacts/development/c0d-observer-decomposition/preseal-001/observer-decomposition-report.json), collecting events **lowered** p99 by 9.72% in one group, despite using more CPU time.
+
+One result did hold across all eight comparisons. Adding the rest of the predictor to ObserverOnly always made p99 worse. [Event collection results](evidence-index.md#the-cost-of-collecting-events)
+
+### Counting transitions and choosing pages
+
+We added a fourth version, **LearnOnly**, that counts transitions but stops before choosing a page. The measurements below come from a new set of runs.
+
+| Access pattern | Group | ObserverOnly vs. Native | LearnOnly vs. ObserverOnly | Shadow vs. LearnOnly | Shadow vs. Native |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stable locality | 0 | `+23.228%` | `+0.552%` | `-4.849%` | `+17.901%` |
+| Stable locality | 1 | `-8.064%` | `+15.071%` | `-0.586%` | `+5.172%` |
+| Pattern changes | 0 | `+9.215%` | `+19.947%` | `+3.388%` | `+35.437%` |
+| Pattern changes | 1 | `+10.008%` | `+16.682%` | `-0.133%` | `+28.188%` |
+
+When the access pattern changed, adding the counts raised p99 by 19.9% and 16.7%. With a stable pattern the same step cost 0.6% in one comparison and 15.1% in the other. Even the direction of the change from collecting events flipped between those two runs.
+
+Maintaining the table took about 171–279 ms of additional background CPU time per run. It grew to about 65,000 rows and 138,000–166,000 distinct transitions. The full predictor was consistently slower than Native, but the cost of individual steps varied. We can’t pin the whole slowdown on any one of them. [Counting and decision results](evidence-index.md#the-cost-of-learning-and-choosing)
+
+## What the simulations taught us
+
+The Linux tests grew out of small, repeatable page access sequences. In the simulator a prefetch finishes before the next access. That makes it easy to count faults and reads, but it gives a prediction all the time it needs. On Linux the worker can reach the next page while the predictor is still deciding.
+
+### Can we avoid faults without doing more reads?
+
+In [the cold-start test](../artifacts/development/e3/attempt-001/development-e3-result.json), we compared waiting for a page request with four ways of predicting the next page. We changed whether the predictor could skip a weak guess and whether it kept learning during the test.
+
+| Version | Can skip a weak guess? | Keeps learning? | Reads | Demand faults | Evictions |
+| --- | --- | --- | ---: | ---: | ---: |
+| P0, demand only | — | — | 12 | 12 | 12 |
+| F0 | No | No | 18 | 6 | 18 |
+| F1 | Yes | No | 12 | 12 | 12 |
+| F2 | No | Yes | 13 | 1 | 13 |
+| F3 | Yes | Yes | 12 | 5 | 12 |
+
+F2 is the example at the start of this report. It avoided eleven faults, but needed one extra read and eviction. F3 saved that read and eviction at the price of four more faults than F2. The Linux version also kept learning and could skip weak guesses.
+
+<details>
+<summary>How did these five versions behave on four other access patterns?</summary>
+
+Each cell gives reads / demand faults / evictions. [Full results](../artifacts/development/world-matrix/attempt-001/)
+
+| Access pattern | P0 | F0 | F1 | F2 | F3 |
 | --- | --- | --- | --- | --- | --- |
 | T1-B repeated loop | `24/24/24` | `24/0/24` | `24/24/24` | `24/0/24` | `24/12/24` |
 | T3 first-order ambiguity | `24/24/24` | `30/6/30` | `24/24/24` | `30/6/30` | `24/18/24` |
 | T4 cold goto | `2/2/2` | `4/2/4` | `3/2/3` | `4/2/4` | `3/2/3` |
 | T5 phase shift | `40/40/40` | `60/20/60` | `60/40/60` | `47/7/47` | `43/22/43` |
 
-These Worlds refuted a universal ranking. Forced action can be useful in one World and polluting in another. Abstention can avoid an ambiguous action but cannot protect against a stale action that still qualifies as `KNOWN`.
+On the repeated loop F0 eliminated faults at no extra read cost. On the phase shift F1 kept making confident predictions based on an old pattern. It read 20 extra pages without preventing a single fault.
 
-## 4. M1: more context is conditional, not inherently better
+</details>
 
-M1 compared a first-order predictor P1 with a wider-context P2 while keeping Abstention on, Feedback off, and every other declared input fixed.
+### Does the previous page help?
 
-In the specially constructed first-order ambiguity World, P2 resolved the ambiguity and moved all 24 reads before demand. It did not reduce physical reads or evictions.
+Look at the repeating sequence `0, 1, 0, 2, 0, 1, 0, 2`. What comes after 0? If you only see the current page, 1 and 2 are equally likely. If you arrived from 1, the next page is 2. If you arrived from 2, it’s 1.
 
-Two counterexample Worlds then changed the conclusion:
+That’s the difference between our first-order predictor (P1) and our second-order predictor (P2). We trained both on the warmup and left the counts unchanged for the test. [On that sequence](../artifacts/development/m1/attempt-001/development-m1-result.json), P2 moved all 24 reads ahead of demand. It still read 24 pages.
 
-| World / arm | Top1 | KNOWN / UNKNOWN | Reads / faults / evictions | Useful / wasted prefetches |
-| --- | --- | --- | --- | --- |
-| First-order-sufficient / P1 | `20/20` | `20/0` | `20/0/20` | `20/0` |
-| First-order-sufficient / P2 | `20/20` | `20/0` | `20/0/20` | `20/0` |
-| Frozen phase shift / P1 | `20/40` | `20/20` | `60/40/60` | `0/20` |
-| Frozen phase shift / P2 | `20/40` | `1/39` | `41/40/41` | `0/1` |
+Then we tried two more sequences.
 
-P2 had no incremental value in the first World. In the phase-shift World, it did not improve Top1 or faults; its wider identity caused more stale actions to abstain, avoiding reads and evictions. Prediction accuracy and system cost remained different questions.
+| Sequence | Predictor | Correct guesses | Prefetches used / wasted | Reads | Faults | Evictions |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| [Simple loop](../artifacts/development/m1-worlds/attempt-001/s1/run/development-m1-result.json) | P1 | 20/20 | 20 / 0 | 20 | 0 | 20 |
+| Simple loop | P2 | 20/20 | 20 / 0 | 20 | 0 | 20 |
+| [Pattern changes](../artifacts/development/m1-worlds/attempt-001/s2/run/development-m1-result.json) | P1 | 20/40 | 0 / 20 | 60 | 40 | 60 |
+| Pattern changes | P2 | 20/40 | 0 / 1 | 41 | 40 | 41 |
 
-## 5. M3: faster adaptation can be faster overreaction
+The simple loop gave P2 nothing to improve. When the pattern switched from `0, 1` to `0, 2`, P2 saw a pair of pages it hadn’t seen in training. It skipped more guesses. Both predictors got the same number of answers right, yet P2 avoided 19 wasted reads.
 
-M3 held P1, Abstention, Qualification, LRU, and execution fixed while changing only Feedback retention.
+### How quickly should a predictor forget?
 
-In a sustained phase shift, a four-observation row window shortened adaptation and reduced faults:
+We went back to P1 and let it update its counts. One version remembered the full history. The other remembered only the last four transitions **from each page**.
 
-| Arm | Top1 | KNOWN / UNKNOWN | Reads / faults / evictions | Useful / wasted |
-| --- | --- | --- | --- | --- |
-| P0 | n/a | n/a | `40/40/40` | `0/0` |
-| CUMULATIVE | `33/40` | `21/19` | `43/22/43` | `18/3` |
-| ROW_WINDOW_4 | `37/40` | `35/5` | `42/7/42` | `33/2` |
+| Access pattern | History | Correct guesses | Prefetches used / wasted | Reads | Faults | Evictions |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| [One lasting change](../artifacts/development/m3/attempt-001/development-m3-result.json) | All | 33/40 | 18 / 3 | 43 | 22 | 43 |
+| One lasting change | Last four | 37/40 | 33 / 2 | 42 | 7 | 42 |
+| [Repeated reversals](../artifacts/development/m3-worlds/attempt-002/b1/run/development-m3-result.json) | All | 36/48 | 24 / 0 | 48 | 24 | 48 |
+| Repeated reversals | Last four | 30/48 | 24 / 14 | 62 | 24 | 62 |
 
-The same window was then tested in a frozen repeated-burst reversal World:
+When the change lasted, a short memory cut faults from 22 to 7. When the next page after 0 switched every three visits, the predictor kept catching up just as the pattern reversed. It wasted 14 reads and prevented no extra faults. We kept the full history in the Linux tests.
 
-| Arm | Top1 | KNOWN / UNKNOWN | Reads / faults / evictions | Useful / wasted |
-| --- | --- | --- | --- | --- |
-| P0 | n/a | n/a | `48/48/48` | `0/0` |
-| CUMULATIVE | `36/48` | `24/24` | `48/24/48` | `24/0` |
-| ROW_WINDOW_4 | `30/48` | `38/10` | `62/24/62` | `24/14` |
+## Where the result applies
 
-The short window kept the same 24 faults and added 14 wasted prefetches, reads, and evictions. Faster forgetting helped sustained drift and harmed repeated reversal.
+We ran the service on Ubuntu 24.04 under WSL2 with ext4 and one worker. The worker and predictor shared a 128 MiB memory limit, a 96 MiB reclaim threshold, one CPU’s worth of quota and no swap. We measured I/O at the root of the cgroup hierarchy. We didn’t measure the effect on a neighboring service.
 
-At this point, more local simulation could not answer whether the complete mechanism was worth adding to a real system. That required C0.
+For this workload we would leave the predictor off. These are development measurements on one machine. A longer gap between page accesses or a more expensive miss could change the answer. A search index, remote memory or a storage device with its own processor would each need a fresh comparison with its usual behavior.
 
-## 6. C0: move from mechanism metrics to workload utility
-
-C0 introduced a deterministic, read-only index query workload with:
-
-- page contents that determine the next page;
-- an independent query Oracle;
-- an application-cooperative observer that receives only completed accesses;
-- query-local transition identity and ordinal continuity;
-- a frozen open-loop request schedule;
-- fixed cache preparation and arm order;
-- explicit resource and completion gates.
-
-The first Linux coordinate was Ubuntu 24.04 under WSL2 on ext4. The formal preflight qualified the `mmap`, file-specific cold-cache preparation, `readahead`, `mincore`, CPU, memory, swap, and task-limit plumbing.
-
-The environment qualified only as `ROOT_ACCOUNTING_ONLY`. Root block-I/O counters were observable, but child cgroup I/O control was not available. This coordinate can support a single-workload Development signal search. It cannot establish neighbor protection, per-cgroup I/O enforcement, bare-metal behavior, or a CapabilityCertificate.
-
-## 7. Metric semantics
-
-Each arm runs 4,096 warmup requests followed by 8,192 evaluation requests. Planned arrivals are one millisecond apart. A single worker processes requests serially.
-
-Evaluation latency is:
-
-```text
-request completion time - planned request arrival time
-```
-
-If the worker falls behind, later requests are already considered arrived. Queueing, observation, policy work, action cost, and page access waits are therefore included. The primary Development observations are nearest-rank P99 latency and total evaluation completion span.
-
-All scheduled requests must finish and reconcile against the independent Oracle. Completed request count, derived throughput, CPU, memory, root I/O, observer loss, and policy actions remain separate diagnostics. PSI was not collected and is not part of the current evidence.
-
-## 8. Native versus Adaptive: negative total effect
-
-The formal replay held the environment, kernel, dataset, resource envelope, arrival plan, cache protocol, arm order, and fixed policy constant. The primary variable was the one-page adaptive action path off or on.
-
-| World | Pair | Native P99 | Adaptive P99 | P99 change | Completion-span change |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Stable locality | 0 | `25.197 s` | `32.056 s` | `+27.224%` | `+20.595%` |
-| Stable locality | 1 | `26.311 s` | `30.363 s` | `+15.401%` | `+11.803%` |
-| Frozen phase shift | 0 | `27.654 s` | `31.132 s` | `+12.578%` | `+9.888%` |
-| Frozen phase shift | 1 | `27.527 s` | `34.334 s` | `+24.731%` | `+19.168%` |
-
-Positive percentages are regressions. Both Worlds classify as `CONSISTENT_NEGATIVE_SIGNAL`.
-
-Timing exposed an additional mechanism clue. Across the four Adaptive arms, only `7,428 / 296,381` attributable actions were issued before the next demand; `288,953` arrived after it. Median issue lead was roughly `-5.7` to `-6.0` microseconds while median observation opportunity was roughly `+10.4` microseconds.
-
-This supports a narrow statement: the current asynchronous control path consumed the small available lead in this coordinate. It does not show that lateness is the only cause or that inline execution would win.
-
-## 9. Native, Shadow, and Adaptive: the action arm recovers part of the loss
-
-Shadow retained the same observer, background thread, P1 Grid, qualification, feedback, residency checks, and accounting as Adaptive, but stopped before the `readahead` action.
-
-| World | Trio | Shadow vs Native P99 | Adaptive vs Shadow P99 | Adaptive vs Native P99 |
-| --- | ---: | ---: | ---: | ---: |
-| Stable locality | 0 | `+25.910%` | `-16.669%` | `+4.922%` |
-| Stable locality | 1 | `+30.875%` | `-10.099%` | `+17.658%` |
-| Frozen phase shift | 0 | `+38.603%` | `-4.681%` | `+32.115%` |
-| Frozen phase shift | 1 | `+38.210%` | `-2.412%` | `+34.877%` |
-
-Adaptive improved relative to matched Shadow in all four trios, but remained worse than Native in all four. Completion-span directions matched.
-
-This is evidence for a positive marginal of the enabled action arm under this experiment. It is not a universal causal claim about `readahead`, because it remains an arm-level comparison inside one complete implementation.
-
-## 10. ObserverOnly and Shadow: transport is not a universal explanation
-
-The C0-D sidecar is a same-process background thread behind a bounded non-blocking Rust channel. ObserverOnly retained event construction, transport, identity checks, query-local continuity, and drain behavior, but did not build a Grid, rank candidates, inspect residency, qualify proposals, or issue actions.
-
-Formal post-seal P99 marginals were:
-
-| World | Trio | ObserverOnly vs Native | Shadow vs ObserverOnly | Shadow vs Native |
-| --- | ---: | ---: | ---: | ---: |
-| Stable locality | 0 | `+10.500%` | `+12.487%` | `+24.298%` |
-| Stable locality | 1 | `+16.935%` | `+11.469%` | `+30.347%` |
-| Frozen phase shift | 0 | `+14.015%` | `+14.702%` | `+30.777%` |
-| Frozen phase shift | 1 | `+4.612%` | `+18.229%` | `+23.681%` |
-
-The formal ObserverOnly path regressed in all four trios. Process CPU increased by `34.9%` to `49.8%` relative to Native. The full Shadow path added another `1.9%` to `12.6%` relative to ObserverOnly.
-
-The retained pre-seal run matters: in one phase-shift trio, ObserverOnly was `9.72%` faster than Native even though process CPU was higher. That counterexample prevents a universal “observer transport is harmful” claim.
-
-Across pre-seal and formal runs, `Shadow - ObserverOnly` regressed in all eight retained trios. This made the policy path a more stable diagnostic target, not a proven universal cause.
-
-## 11. Policy-stage decomposition: no single universal culprit
-
-LearnOnly was inserted between ObserverOnly and Shadow. It performs the unchanged cumulative first-order Grid update but performs no dataset mapping, ranking, residency inspection, qualification, proposal recording, or action.
-
-| World | Quartet | ObserverOnly vs Native | LearnOnly vs ObserverOnly | Shadow vs LearnOnly | Shadow vs Native |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Stable locality | 0 | `+23.228%` | `+0.552%` | `-4.849%` | `+17.901%` |
-| Stable locality | 1 | `-8.064%` | `+15.071%` | `-0.586%` | `+5.172%` |
-| Frozen phase shift | 0 | `+9.215%` | `+19.947%` | `+3.388%` | `+35.437%` |
-| Frozen phase shift | 1 | `+10.008%` | `+16.682%` | `-0.133%` | `+28.188%` |
-
-Stable locality classified as `MIXED_OR_NULL`: observer and Grid marginals changed materially across mirrored quartets, and the later decision path did not regress in either quartet.
-
-Frozen phase shift classified as `GRID_OVERHEAD_CONSISTENT`: Grid maintenance exceeded the inherited one-percent diagnostic threshold in both quartets, while the decision-stage marginal remained mixed.
-
-The Grid added about 171–279 ms of policy-thread CPU per run, while the complete Shadow policy thread added about 1.57–1.68 seconds relative to Native. The Grid also built roughly 65,000 rows and 138,000–166,000 edges. These data are consistent with a combined CPU, metadata, cache-pressure, and open-loop queue-amplification problem. They do not support a single-stage universal cause.
-
-The complete Shadow path remained slower than Native in all four formal quartets.
-
-## 12. Qualification state
-
-The final policy-stage diagnostic retained:
-
-- 16 valid arms;
-- exact agreement between Rust and an independent Python reconciliation;
-- VeriTrail `COMPLETED / PASS` with 14 hard assertions;
-- zero missing evidence and zero contamination;
-- independent bundle-byte reconciliation `PASS`;
-- exact-main CI success for merge commit `c30448fce9dc3eff3c666b1cde4af7559f18b288`.
-
-This qualifies the narrow Development evidence chain. It does not transform a negative strategy result into a positive one.
-
-## 13. Current conclusion
-
-The smallest honest conclusion is:
-
-> In the frozen Ubuntu 24.04 WSL2, ext4, read-only `mmap`, one-millisecond open-loop, single-worker coordinate, the current Adaptive implementation has negative net workload value. The enabled action arm recovers part of the matched Shadow loss, but the complete control path costs more than it recovers. No CapabilityCertificate exists.
-
-The evidence does not authorize:
-
-- A0 applicability research as a deployment prerequisite;
-- Confirmation or a benefit commitment;
-- inline execution or failure-isolation changes;
-- native-Linux or bare-metal extrapolation;
-- threshold or workload tuning after seeing the result;
-- production use.
-
-## 14. Why a negative result is useful
-
-The experiment distinguishes two very different failures:
-
-```text
-the local action has no useful signal
-```
-
-and:
-
-```text
-the local action has a useful marginal,
-but integration costs erase it globally
-```
-
-The current evidence is closer to the second pattern. That does not make the implementation deployable. It tells future work what must change before the question is worth asking again.
-
-It also supports a general engineering rule:
-
-> Complexity must buy measurable net value inside a concrete definition domain. It does not receive a budget because its name sounds advanced.
-
-## 15. Candidate domains remain hypotheses
-
-The next useful domain should not be chosen by technology label. It should plausibly satisfy all of the following:
-
-- Native behavior leaves an expensive, measurable miss cost;
-- future access has structure that Native does not already exploit;
-- the policy receives real lead time;
-- observation, state, and action live close enough to the data path;
-- wrong actions have bounded cost;
-- the whole workload and protected neighbors can be measured.
-
-Search and index services, far-memory or CXL systems, tiered model memory, and DPU or specialized I/O devices are candidate hypotheses because they may change the ratio between miss cost and control cost. Nothing in the current evidence qualifies them.
-
-Any future test must define a new coordinate and repeat Native versus Native-plus-layer inside that coordinate. A result cannot be inherited merely because the mechanism name is unchanged.
-
-## 16. Future authority model is conceptual only
-
-If a future Confirmation experiment eventually establishes net benefit, the intended authority structure is:
-
-```text
-Capability
-    Was this exact implementation beneficial in a frozen domain?
-
-Applicability
-    Does the current runtime still match that domain using prefix-only facts?
-
-Lease
-    Is this bounded action allowed now, within scope, budget, and expiry?
-
-Any missing condition
-    Fall back to Native.
-```
-
-This is a future conceptual model. The repository does not implement an applicability classifier, lease manager, Linux control plane, automatic revocation, or production fallback system.
-
-## 17. Final statement
-
-This repository is not trying to answer “Which virtual-memory policy is best?”
-
-It is trying to answer:
-
-> For this business task, workload, hardware, and operating boundary, is this optional optimization worth existing?
-
-The current qualified answer is: **not in the tested WSL2 coordinate.**
-
-For exact sources, plans, artifacts, reconciliations, rejected attempts, and CI coordinates, see the [evidence index](evidence-index.md).
+[Check the numbers or rerun the workload](reproduce-c0d.md) · [Look up the source, original contracts and failed attempts](evidence-index.md)

@@ -147,7 +147,7 @@ pub fn run_c0d_preflight(
     output_dir: &Path,
     captured_at: &str,
 ) -> Result<C0dPreflightReport, String> {
-    let contract_bytes = fs::read("docs/c0d-wsl-preflight-development-contract.md")
+    let contract_bytes = fs::read("docs/archive/c0d-wsl-preflight-development-contract.md")
         .map_err(|error| format!("cannot read C0-D preflight contract: {error}"))?;
     let contract_identity = sha256_hex(&contract_bytes) == config.contract_source_sha256;
     let os_release = read_os_release()?;

@@ -264,6 +264,8 @@ fn run_request(
         let demand_start = monotonic_raw_ns()?;
         demand_starts[request_index * config.dataset.query_hops + ordinal] = demand_start;
         let page = mapping.touch_page(current_page)?;
+        // Timestamp the page touch before trying to send the event. The
+        // observation window includes time spent handing it to the channel.
         let observed_at = monotonic_raw_ns()?;
         if let Some(session) = policy.as_deref_mut() {
             session.observe(
@@ -321,6 +323,8 @@ fn correlate_actions(
             .checked_sub(base)
             .ok_or("policy action query id precedes phase base")?
             as usize;
+        // Compare with the next access in this query even if it went to a
+        // different page. This measures timing, not prediction accuracy.
         let next_ordinal = action.ordinal as usize + 1;
         let index = request_index
             .checked_mul(config.dataset.query_hops)
@@ -575,13 +579,13 @@ fn arm_gates(
 ) -> Vec<C0dGateResult> {
     let mut gates = Vec::new();
     let contract: &[u8] = if config.is_policy_stage_decomposition() {
-        include_bytes!("../docs/c0d-policy-stage-decomposition-development-contract.md")
+        include_bytes!("../docs/archive/c0d-policy-stage-decomposition-development-contract.md")
     } else if config.is_observer_decomposition() {
-        include_bytes!("../docs/c0d-observer-decomposition-development-contract.md")
+        include_bytes!("../docs/archive/c0d-observer-decomposition-development-contract.md")
     } else if config.is_sidecar_decomposition() {
-        include_bytes!("../docs/c0d-sidecar-decomposition-development-contract.md")
+        include_bytes!("../docs/archive/c0d-sidecar-decomposition-development-contract.md")
     } else {
-        include_bytes!("../docs/c0d-native-adaptive-development-contract.md")
+        include_bytes!("../docs/archive/c0d-native-adaptive-development-contract.md")
     };
     push_gate(
         &mut gates,
