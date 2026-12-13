@@ -1,143 +1,175 @@
-# Reproducing C0-D
+# Check the numbers or run the workload
 
-C0-D has three different reproduction targets. They must not be collapsed into one claim.
-
-| Target | What it establishes | Required source form |
+| I want to… | Start here | What I need |
 | --- | --- | --- |
-| Evidence reconciliation | Recomputes the retained conclusions from the retained reports, identities, plans, and raw arm evidence. It does not rerun the workload. | The `c0d-development-v1` release tag or its source archive is sufficient. |
-| Exact protocol rerun | Executes one frozen C0-D protocol again from its exact historical source into a fresh output root. | A Git clone and the slice-specific source ref are required. |
-| Cross-environment replication | Repeats the question in a new hardware, host, kernel, storage, or virtualization coordinate. | A Git clone, a newly qualified environment coordinate, paired runs, and independent reconciliation are required. |
+| Recalculate the published p99 changes | [Check the first four comparisons](#check-the-first-four-comparisons) | Release ZIP and Python 3.10 or later |
+| Verify all four experiments and the saved evidence | [Check all the published results](#check-all-the-published-results) | The same files, Python and Bash |
+| Time queries on my machine | [Run the workload](#run-the-workload) | A Git clone, Rust and Ubuntu 24.04 on WSL2 |
 
-The original retained evidence remains bound to the coordinates in the [evidence index](evidence-index.md). A new run creates a new observation. It does not inherit the qualification or verdict of the retained run.
+## Check the first four comparisons
 
-## Release archive or Git clone?
+Download the source ZIP from [the C0-D release](https://github.com/NoctilumeDev/AdaptiveVMPolicyLab/releases/tag/c0d-development-v1) and extract it. Open a terminal in the directory containing `tools/`, `config/` and `artifacts/`. If you already have a clone, you can use the files at the `c0d-development-v1` tag.
 
-The GitHub Release ZIP and TAR archives contain the tagged source, retained artifacts, sealed plans, and reconciliation tools. They are sufficient for an evidence audit.
+The checker reads the saved request timings. You can run it without Git, Linux or a Rust build. It uses only the [Python standard library](https://docs.python.org/3/library/functions.html#zip). Each check writes a new file. Pick another filename if `p99-check.json` already exists.
 
-They do not contain `.git`, pull-request refs, or historical commits. Use a Git clone for an exact protocol rerun:
+**Bash**
 
 ```bash
-git clone https://github.com/NoctilumeDev/AdaptiveVMPolicyLab.git
-cd AdaptiveVMPolicyLab
-git fetch --tags origin
+run=artifacts/development/c0d-native-adaptive/attempt-004
+python3 tools/reconcile_c0d_development.py \
+  config/c0d-native-adaptive-development.json \
+  "$run/dataset/dataset-manifest.json" "$run/runs" \
+  "$run/development-report.json" p99-check.json
 ```
 
-Deleting a merged experiment branch does not remove its pull request, commits, or retained evidence. The exact source commits below remain recoverable through GitHub pull-request refs.
+**PowerShell**
 
-## Audit retained evidence
-
-Check out the released research coordinate:
-
-```bash
-git switch --detach c0d-development-v1
-rustup toolchain install 1.100.1 --profile minimal --component clippy,rustfmt
-cargo fmt --check
-cargo clippy --locked --all-targets -- -D warnings
-cargo test --locked --all-targets
+```powershell
+$run = 'artifacts/development/c0d-native-adaptive/attempt-004'
+python tools/reconcile_c0d_development.py `
+  config/c0d-native-adaptive-development.json `
+  "$run/dataset/dataset-manifest.json" "$run/runs" `
+  "$run/development-report.json" p99-check.json
 ```
 
-The tag contains `rust-toolchain.toml`, so normal Cargo commands select Rust 1.100.1. The explicit `rustup` command makes the prerequisite visible instead of relying on an already installed local toolchain.
+Look for `C0-D independent reconciliation PASS`. Open `p99-check.json` and check that `arms_reconciled` is 8 and `measurement_valid` is true. In the first pair under `worlds`, `p99_change_percent` should round to **27.224**. A positive value means the service took longer. [Compare all four rows](research-report.md#did-queries-finish-sooner).
 
-The maintained full audit is [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). It independently reconciles every retained qualified slice. The following commands rerun the four C0-D result and bundle reconciliations into a fresh directory under the ignored `target/` tree:
+## Check all the published results
+
+The next commands check six sets of measurements, including two earlier trials, and four saved VeriTrail bundles. Each bundle contains a plan, the evidence checked against that plan and the resulting report. You can inspect the files using Python alone. The commands use the saved inputs to verify the bundles, so you don’t need the VeriTrail CLI.
+
+<details>
+<summary>Run the ten Python checks in Bash</summary>
+
+Run this block from the extracted release directory. If your Python 3 executable is named `python`, first run `export PYTHON=python`.
 
 ```bash
-mkdir -p target/reproduction-audit/c0d-development-v1
-python_cmd="${PYTHON:-python3}"
+(
+set -eu
+py="${PYTHON:-python3}"
+mkdir -p target
+out=$(mktemp -d target/c0d-audit.XXXXXX)
+echo "Writing reports to $out"
 
-"$python_cmd" tools/reconcile_c0d_development.py \
+"$py" tools/reconcile_c0d_development.py \
   config/c0d-native-adaptive-development.json \
   artifacts/development/c0d-native-adaptive/attempt-004/dataset/dataset-manifest.json \
   artifacts/development/c0d-native-adaptive/attempt-004/runs \
   artifacts/development/c0d-native-adaptive/attempt-004/development-report.json \
-  target/reproduction-audit/c0d-development-v1/native-adaptive-result.json
-"$python_cmd" tools/reconcile_c0d_bundle.py \
+  "$out/native-adaptive-result.json"
+"$py" tools/reconcile_c0d_bundle.py \
   artifacts/development/c0d-native-adaptive/attempt-004/veritrail-run-002 \
   artifacts/development/c0d-native-adaptive/attempt-004/development-report.json \
   artifacts/development/c0d-native-adaptive/attempt-004/independent-reconciliation.json \
   config/c0d-native-adaptive-development.json \
   veritrail/c0d-native-adaptive-development-plan-v2.sealed.json \
   artifacts/development/c0d-native-adaptive/attempt-004/veritrail-evidence-v2.json \
-  target/reproduction-audit/c0d-development-v1/native-adaptive-bundle.json
+  "$out/native-adaptive-bundle.json"
 
-"$python_cmd" tools/reconcile_c0d_sidecar_decomposition.py \
+"$py" tools/reconcile_c0d_sidecar_decomposition.py \
   config/c0d-sidecar-decomposition-development.json \
   artifacts/development/c0d-sidecar-decomposition/attempt-001/dataset/dataset-manifest.json \
   artifacts/development/c0d-sidecar-decomposition/attempt-001/runs \
   artifacts/development/c0d-sidecar-decomposition/attempt-001/sidecar-decomposition-report.json \
-  target/reproduction-audit/c0d-development-v1/sidecar-result.json
-"$python_cmd" tools/reconcile_c0d_sidecar_bundle.py \
+  "$out/sidecar-result.json"
+"$py" tools/reconcile_c0d_sidecar_bundle.py \
   artifacts/development/c0d-sidecar-decomposition/attempt-001/veritrail-run-001 \
   artifacts/development/c0d-sidecar-decomposition/attempt-001/sidecar-decomposition-report.json \
   artifacts/development/c0d-sidecar-decomposition/attempt-001/independent-reconciliation.json \
   config/c0d-sidecar-decomposition-development.json \
   veritrail/c0d-sidecar-decomposition-development-plan-v1.sealed.json \
   artifacts/development/c0d-sidecar-decomposition/attempt-001/veritrail-evidence.json \
-  target/reproduction-audit/c0d-development-v1/sidecar-bundle.json
+  "$out/sidecar-bundle.json"
 
 for attempt in preseal-001 attempt-001; do
   root="artifacts/development/c0d-observer-decomposition/$attempt"
-  "$python_cmd" tools/reconcile_c0d_observer_decomposition.py \
+  "$py" tools/reconcile_c0d_observer_decomposition.py \
     config/c0d-observer-decomposition-development.json \
     "$root/dataset/dataset-manifest.json" \
     "$root/runs" \
     "$root/observer-decomposition-report.json" \
-    "target/reproduction-audit/c0d-development-v1/observer-$attempt-result.json"
+    "$out/observer-$attempt-result.json"
 done
-"$python_cmd" tools/reconcile_c0d_observer_bundle.py \
+"$py" tools/reconcile_c0d_observer_bundle.py \
   artifacts/development/c0d-observer-decomposition/attempt-001/veritrail-run-001 \
   artifacts/development/c0d-observer-decomposition/attempt-001/observer-decomposition-report.json \
   artifacts/development/c0d-observer-decomposition/attempt-001/independent-reconciliation.json \
   config/c0d-observer-decomposition-development.json \
   veritrail/c0d-observer-decomposition-development-plan-v1.sealed.json \
   artifacts/development/c0d-observer-decomposition/attempt-001/veritrail-evidence.json \
-  target/reproduction-audit/c0d-development-v1/observer-bundle.json
+  "$out/observer-bundle.json"
 
 for attempt in preseal-002 attempt-001; do
   root="artifacts/development/c0d-policy-stage-decomposition/$attempt"
-  "$python_cmd" tools/reconcile_c0d_policy_stage_decomposition.py \
+  "$py" tools/reconcile_c0d_policy_stage_decomposition.py \
     config/c0d-policy-stage-decomposition-development.json \
     "$root/dataset/dataset-manifest.json" \
     "$root/runs" \
     "$root/policy-stage-decomposition-report.json" \
-    "target/reproduction-audit/c0d-development-v1/policy-stage-$attempt-result.json"
+    "$out/policy-stage-$attempt-result.json"
 done
-"$python_cmd" tools/reconcile_c0d_policy_stage_bundle.py \
+"$py" tools/reconcile_c0d_policy_stage_bundle.py \
   artifacts/development/c0d-policy-stage-decomposition/attempt-001/veritrail-run-001 \
   artifacts/development/c0d-policy-stage-decomposition/attempt-001/policy-stage-decomposition-report.json \
   artifacts/development/c0d-policy-stage-decomposition/attempt-001/independent-reconciliation.json \
   config/c0d-policy-stage-decomposition-development.json \
   veritrail/c0d-policy-stage-decomposition-development-plan-v2.sealed.json \
   artifacts/development/c0d-policy-stage-decomposition/attempt-001/veritrail-evidence.json \
-  target/reproduction-audit/c0d-development-v1/policy-stage-bundle.json
+  "$out/policy-stage-bundle.json"
+)
 ```
 
-These commands use Python 3; set `PYTHON=python` if that is the Python 3 executable on the local system. They must agree with the retained independent reconciliations. They do not grant a CapabilityCertificate or convert Development evidence into Confirmation.
+Look for ten `PASS` messages. The files ending in `-result.json` contain recalculated results. The ones ending in `-bundle.json` list the evidence files and assertions checked. The [evidence index](evidence-index.md) links to their published counterparts. Directory separators in recorded file paths can differ between Windows and Linux.
 
-## Prepare a Linux coordinate
+</details>
 
-The retained C0-D workload runs require Linux. The original environment was Ubuntu 24.04 under WSL2, with the repository and experiment files on ext4, systemd enabled, cgroup v2 controllers available, a 4096-byte base page, and Rust 1.100.1. The orchestration scripts also require `git`, `jq`, `python3`, and an `avmlab` user.
+The [CI workflow](../.github/workflows/ci.yml) also checks the earlier simulations and runs the Rust tests.
 
-The original VHD path and host settings identify the original evidence; a third party does not need to reproduce the same Windows drive path. A different machine or VHD is a new environment coordinate and must record its own host, kernel, filesystem, storage, cgroup, and cache-preparation facts.
+## Run the workload
 
-The [WSL preflight contract](c0d-wsl-preflight-development-contract.md) defines the minimum environment gates. Recover its exact source before using it as a qualification witness:
+Use this route to **collect new timings**. The original run used Ubuntu 24.04 on WSL2, systemd, ext4, 4 KiB pages and cgroup v2. It could observe I/O at the root cgroup but could not set a child I/O weight. The preflight checks for that particular setup. A machine with different capabilities can fail even if it has more features.
+
+You need Git, Bash, tar, jq, Python 3.10+, rustup, a C linker, and an `avmlab` account and group. Use a fresh directory on the Linux filesystem, such as `/home/avmlab`. The location of the Windows virtual disk can differ from ours. Keep the checkout, binaries and results off `/mnt/c` and `/mnt/d`.
+
+Run the following blocks in order in a fresh Bash subshell as `avmlab` (type `bash` to start one). A failed command with `exit 1` closes that subshell. The commands marked `sudo` require an administrator. They start temporary systemd services under `avmlab` and set limits on those services. The workload resets the cache for its own file. Record your host, kernel, storage, filesystem, WSL settings and background load before starting.
+
+### Keep a copy of the checking tools
+
+The measurement code and the programs that checked its output were committed at different times. Save the release tools outside the checkout before switching commits. Use a new clone so the example leaves your usual working directory alone.
 
 ```bash
-git fetch origin refs/pull/9/head:refs/remotes/origin/pr/9
-git merge-base --is-ancestor 787a70601528cb16e5909fec360cbae4a5886511 origin/pr/9 || exit 1
-git switch --detach 787a70601528cb16e5909fec360cbae4a5886511
+git clone https://github.com/NoctilumeDev/AdaptiveVMPolicyLab.git || exit 1
+cd AdaptiveVMPolicyLab || exit 1
+git fetch --tags origin || exit 1
+test "$(git rev-parse 'c0d-development-v1^{commit}')" = \
+  fbf6fac5bb24d46cd51764953b2df81fd391756e || exit 1
+trial=$(mktemp -d "$HOME/c0d.XXXXXXXX") || exit 1
+echo "Results and checking tools go in $trial"
+git archive c0d-development-v1 tools | tar -x -C "$trial"
+test -f "$trial/tools/reconcile_c0d_development.py" || exit 1
+
 rustup toolchain install 1.100.1 --profile minimal --component clippy,rustfmt
-cargo +1.100.1 build --release --locked
+export CARGO_TARGET_DIR="$PWD/target"
 ```
 
-Run `target/release/c0d_linux_preflight` inside a new transient systemd service with the limits frozen in the contract. Write its output to a new directory:
+The release pins Rust in `rust-toolchain.toml`. Earlier commits predate that file, so the examples select 1.100.1 explicitly.
+
+### Check the Linux setup first
+
+The original experiment branches have been merged. Fetching each pull request’s head also brings in the exact commit we ran. The ancestry check below stops if that commit is missing from the pull request.
 
 ```bash
-sudo install -d -o avmlab -g avmlab /home/avmlab/c0d-reproduction
-preflight_output="/home/avmlab/c0d-reproduction/preflight-$(date -u +%Y%m%dT%H%M%SZ)"
-captured_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-sudo systemd-run \
-  --quiet --wait --collect --pipe \
-  --unit "c0d-reproduction-preflight-$$" \
+checkout_experiment() {
+  git fetch origin "refs/pull/$1/head" &&
+    git merge-base --is-ancestor "$2" FETCH_HEAD &&
+    git switch --detach "$2"
+}
+
+checkout_experiment 9 787a70601528cb16e5909fec360cbae4a5886511 || exit 1
+cargo +1.100.1 build --release --locked || exit 1
+
+sudo systemd-run --quiet --wait --collect --pipe \
+  --unit "c0d-preflight-$$" \
   --property User=avmlab \
   --property "WorkingDirectory=$PWD" \
   --property MemoryHigh=67108864 \
@@ -147,67 +179,93 @@ sudo systemd-run \
   --property TasksMax=64 \
   "$PWD/target/release/c0d_linux_preflight" \
   "$PWD/config/c0d-wsl-preflight-development.json" \
-  "$preflight_output" \
-  "$captured_at"
+  "$trial/preflight" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" || exit 1
+jq -e '.overall_pass' "$trial/preflight/c0d-linux-preflight-report.json" || exit 1
 ```
 
-Do not reuse the retained formal artifact path. A passing preflight qualifies only the newly recorded environment facts; it does not establish workload benefit.
+If a check fails, look at the `gates` array in `$trial/preflight/c0d-linux-preflight-report.json`. Compare it with the [original report](../artifacts/development/c0d-wsl-preflight/attempt-003/c0d-linux-preflight-report.json) and [preflight requirements](archive/c0d-wsl-preflight-development-contract.md). A successful preflight shows that the machine can run this test. The query runner sets its own CPU and memory limits.
 
-## Recover an exact experiment source
+### Choose an experiment
 
-Each formal C0-D slice has its own source identity:
+Start with `pr=10` for the four pairs in the first table. The other numbers select the follow-ups. Use the [evidence index](evidence-index.md#linux-query-experiments) to see the source, configuration and original results for each one.
 
-| Slice | PR ref | Exact source ref | Runner |
-| --- | --- | --- | --- |
-| Native / Adaptive | `refs/pull/10/head` | `58c0f23fd84982c6beff2665e1e44716ab67378d` | `scripts/run_c0d_development.sh` |
-| Sidecar decomposition | `refs/pull/11/head` | `c51e2698f3948bd7271fe48dd84f4edffd0f211c` | `scripts/run_c0d_sidecar_decomposition.sh` |
-| Observer decomposition | `refs/pull/12/head` | `c09e04f7c69afaad27ce70b1211e20d1583fd3c5` | `scripts/run_c0d_observer_decomposition.sh` |
-| Policy-stage decomposition | `refs/pull/13/head` | `b1ab5e0b27d7189c92d5828ba1a7d4467c899db6` | `scripts/run_c0d_policy_stage_decomposition.sh` |
-
-For example:
+| PR | What changes | Runs |
+| --- | --- | ---: |
+| [10](https://github.com/NoctilumeDev/AdaptiveVMPolicyLab/pull/10) | Turn prediction and prefetching on or off | 8 |
+| [11](https://github.com/NoctilumeDev/AdaptiveVMPolicyLab/pull/11) | Add a version that predicts but never prefetches | 12 |
+| [12](https://github.com/NoctilumeDev/AdaptiveVMPolicyLab/pull/12) | Compare collecting events with running the full predictor without prefetching | 12 |
+| [13](https://github.com/NoctilumeDev/AdaptiveVMPolicyLab/pull/13) | Add a version that learns but never chooses a page | 16 |
 
 ```bash
-git fetch origin refs/pull/10/head:refs/remotes/origin/pr/10
-git merge-base --is-ancestor 58c0f23fd84982c6beff2665e1e44716ab67378d origin/pr/10 || exit 1
-git switch --detach 58c0f23fd84982c6beff2665e1e44716ab67378d
+pr=10
+case "$pr" in
+  10)
+    source_ref=58c0f23fd84982c6beff2665e1e44716ab67378d
+    name=c0d-native-adaptive
+    runner=run_c0d_development.sh
+    report=development-report.json
+    checker=reconcile_c0d_development.py
+    ;;
+  11)
+    source_ref=c51e2698f3948bd7271fe48dd84f4edffd0f211c
+    name=c0d-sidecar-decomposition
+    runner=run_c0d_sidecar_decomposition.sh
+    report=sidecar-decomposition-report.json
+    checker=reconcile_c0d_sidecar_decomposition.py
+    ;;
+  12)
+    source_ref=c09e04f7c69afaad27ce70b1211e20d1583fd3c5
+    name=c0d-observer-decomposition
+    runner=run_c0d_observer_decomposition.sh
+    report=observer-decomposition-report.json
+    checker=reconcile_c0d_observer_decomposition.py
+    ;;
+  13)
+    source_ref=b1ab5e0b27d7189c92d5828ba1a7d4467c899db6
+    name=c0d-policy-stage-decomposition
+    runner=run_c0d_policy_stage_decomposition.sh
+    report=policy-stage-decomposition-report.json
+    checker=reconcile_c0d_policy_stage_decomposition.py
+    ;;
+  *) echo "Choose PR 10, 11, 12 or 13" >&2; exit 1 ;;
+esac
+checkout_experiment "$pr" "$source_ref" || exit 1
 ```
 
-The historical source commits predate `rust-toolchain.toml`. Pin the toolchain explicitly instead of setting a persistent directory override:
+### Build and measure
+
+The runner verifies the Git commit, builds the dataset, runs the service versions in the recorded order, and writes a Rust report. The destination must be new. Keep earlier attempts so that a retry can’t hide a failure.
 
 ```bash
-rustup toolchain install 1.100.1 --profile minimal --component clippy,rustfmt
-cargo +1.100.1 fmt --check
-cargo +1.100.1 clippy --locked --all-targets -- -D warnings
-cargo +1.100.1 test --locked --all-targets
-cargo +1.100.1 build --release --locked
+cargo +1.100.1 fmt --check || exit 1
+cargo +1.100.1 clippy --locked --all-targets -- -D warnings || exit 1
+cargo +1.100.1 test --locked --all-targets || exit 1
+cargo +1.100.1 build --release --locked || exit 1
+run="$trial/$name"
+sudo "scripts/$runner" "$run" "$source_ref" || exit 1
+jq -e '.overall_valid' "$run/$report" || exit 1
 ```
 
-## Rerun into fresh output
+### Check the new measurements
 
-The runners enforce exact `HEAD == source_ref`, require root only for transient systemd cgroup and cache-control operations, execute the workload as `avmlab`, and refuse to overwrite an existing output root.
-
-For the Native / Adaptive slice:
+Use the Python checker you saved from the release, the configuration in the historical checkout and the files from **your run**.
 
 ```bash
-source_ref=58c0f23fd84982c6beff2665e1e44716ab67378d
-output_root=/home/avmlab/c0d-reproduction/native-adaptive-attempt-001
-sudo scripts/run_c0d_development.sh "$output_root" "$source_ref"
+python3 "$trial/tools/$checker" "config/$name-development.json" \
+  "$run/dataset/dataset-manifest.json" "$run/runs" \
+  "$run/$report" "$run/independent-reconciliation.json" || exit 1
+jq '{status, measurement_valid, arms_reconciled, worlds}' \
+  "$run/independent-reconciliation.json"
 ```
 
-Use the matching source ref and runner from the table for another slice. Keep every new output outside the retained `artifacts/development/` tree until its identity and status have been independently reconciled. Never replace a retained formal, rejected, pre-seal, or first-failure artifact.
+Expect `status` to be `PASS`, `measurement_valid` to be true and `arms_reconciled` to match the table. The Rust and Python calculations should agree with each other even when your timings differ from ours.
 
-After the runner completes, execute the matching independent result reconciler and bundle reconciler against the new output. The exact argument order is maintained in [CI](../.github/workflows/ci.yml); substitute only the new output root where the retained artifact root appears.
+**This completes the timing comparison.** The runner produces raw measurements and a Rust report. Creating a VeriTrail bundle is a separate step for a formal study.
 
-## Interpret a replication difference
+The [original evidence builder](../tools/build_c0d_veritrail_evidence.py) records the published slowdown in its metadata, and the [bundle checker](../tools/reconcile_c0d_bundle.py) expects the same outcome. Reserve those tools for the original record. A new study needs its own plan and checks that can accept a speedup, a slowdown or an inconclusive result.
 
-Do not compare raw P99 values across machines and call equality the target. CPU, storage, Windows host, WSL kernel, virtual disk, scheduler noise, and cache state can all change the absolute values.
+## If your result goes the other way
 
-A different direction is not automatically a counterexample and is not automatically a formal `INCONCLUSIVE` verdict. Apply this order:
+First check that the run finished, the queries returned the expected answers and the two calculations agreed. For a failed check, keep the failing report and address that specific problem before comparing performance.
 
-1. Check source, config, plan, dataset, arm order, and output identities.
-2. Check the environment preflight, cgroup limits, filesystem, cache preparation, and required tools.
-3. Repeat the frozen paired runs without tuning against the first result.
-4. Run the independent result and bundle reconciliations.
-5. Freeze the new environment coordinate and only then interpret the replication result.
-
-If an input or qualification gate fails, retain that specific failure and issue no effect verdict. If the gates pass but the frozen effect boundaries cannot decide a direction, the result may be `INCONCLUSIVE`. If the qualified result differs from the original WSL2 result, both coordinates remain valid evidence inside their own definition domains.
+Next compare the source, dataset digest, cache preparation, service limits, request schedule and run order against the [original experiment](evidence-index.md). Repeat the pairs in both orders with the same settings. Report each access pattern separately, along with any differences in the machine or storage. A repeatable speedup on another setup would tell us something new about where this approach helps.

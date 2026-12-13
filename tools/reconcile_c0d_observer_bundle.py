@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Independently reconcile the C0-D observer VeriTrail bundle and source reports."""
+"""Verify the published observer bundle and its recorded overhead classification.
+
+Use reconcile_c0d_observer_decomposition.py for new measurements.
+"""
 
 from __future__ import annotations
 

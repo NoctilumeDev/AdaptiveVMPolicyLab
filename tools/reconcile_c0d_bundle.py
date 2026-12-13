@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Independently reconcile a retained C0-D VeriTrail bundle and source reports."""
+"""Verify the published Native/Adaptive bundle, including its negative result.
+
+Use reconcile_c0d_development.py to evaluate a new run in either direction.
+"""
 
 from __future__ import annotations
 

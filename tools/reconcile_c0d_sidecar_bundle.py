@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Independently reconcile the C0-D sidecar VeriTrail bundle and source reports."""
+"""Verify the published sidecar bundle and its recorded overhead classification.
+
+Use reconcile_c0d_sidecar_decomposition.py for new measurements.
+"""
 
 from __future__ import annotations
 

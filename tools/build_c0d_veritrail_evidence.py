@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Build VeriTrail evidence from an already reconciled C0-D Development run.
+"""Build the evidence summary for the published Native/Adaptive comparison.
 
-This adapter does not decide whether the strategy is beneficial. It checks that
-the retained Rust report, independent reconciliation, and all eight arm reports
-agree on the frozen identities and qualification gates, then emits the narrow
-test-summary evidence consumed by the pre-sealed VeriTrail plan.
+This adapter checks the eight runs against the Rust and Python reports. It
+writes the original negative result into the metadata. For new measurements,
+use reconcile_c0d_development.py to calculate the outcome from the data.
 """
 
 from __future__ import annotations

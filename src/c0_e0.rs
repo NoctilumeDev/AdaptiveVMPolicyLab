@@ -55,7 +55,7 @@ pub fn run_c0_foundation_e0_suite(config: &C0FoundationConfig, config_sha256: &s
 }
 
 fn contract_identity(config: &C0FoundationConfig, _: &str) -> Result<(), String> {
-    let contract = include_bytes!("../docs/c0-foundation-development-contract.md");
+    let contract = include_bytes!("../docs/archive/c0-foundation-development-contract.md");
     let actual = sha256_hex(contract);
     if actual != config.contract_source_sha256 {
         return Err(format!(
