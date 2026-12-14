@@ -4,9 +4,9 @@ Start with the number you want to check. For the steps to recalculate it, see [R
 
 | Result in the [report](research-report.md) | Where to look |
 | --- | --- |
-| Skipping weak guesses prevented four faults in a two-page cache | [Compare the two decisions](#simulations-and-setup) |
+| Skipping prefetches prevented four faults with the same 4/8 ranking score | [Compare the two decisions](#simulations-and-setup) |
 | Learning cut faults from 12 to 5 with the same 12 reads | [One-page cache](../artifacts/development/e2/attempt-001/development-e2-result.json) |
-| Always guessing cut faults from 12 to 1 and added a read | [All five versions](../artifacts/development/e3/attempt-001/development-e3-result.json) |
+| Learning and prefetching every time cut faults from 12 to 1 and added a read | [All five versions](../artifacts/development/e3/attempt-001/development-e3-result.json) |
 | Shorter history cut faults from 22 to 7 on one pattern and wasted 14 reads on another | [Two ways the pattern changed](#simulations-and-setup) |
 | Query p99 rose by 12.6% to 27.2% | [Four pairs with and without the predictor](#native-vs-adaptive) |
 | 27.23 s, 34.28 s and 28.57 s | [The first three-way comparison](#what-the-prefetch-call-changed) |
@@ -37,7 +37,9 @@ The service took longer to finish the batch and p99 increased in all four pairs.
 
 [Source `58c0f23f`](https://github.com/NoctilumeDev/AdaptiveVMPolicyLab/tree/58c0f23fd84982c6beff2665e1e44716ab67378d) · [Configuration](../config/c0d-native-adaptive-development.json) · [Contract](archive/c0d-native-adaptive-development-contract.md) · [Plan](../veritrail/c0d-native-adaptive-development-plan-v2.sealed.json) · [All files](../artifacts/development/c0d-native-adaptive/attempt-004/)
 
-[The first VeriTrail check](../artifacts/development/c0d-native-adaptive/attempt-004/veritrail-run-001-rejected/) could not evaluate the run because the adapter supplied an undeclared variable. The corrected adapter passed with the same experiment and plan. The earlier [rejected plan](../veritrail/c0d-native-adaptive-development-plan-v1-rejected.json) is also available.
+The [first plan](../veritrail/c0d-native-adaptive-development-plan-v1-rejected.json) used `A_B`. [VeriTrail required `SINGLE_VARIABLE`](../artifacts/history/0025-c0d-veritrail-plan-v1-experiment-type-failure.txt), so we corrected the plan before running the checks.
+
+[VeriTrail finished all ten checks](../artifacts/development/c0d-native-adaptive/attempt-004/veritrail-run-001-rejected/report.md) and each passed. It returned `INCONCLUSIVE` because the adapter listed the source commit as an extra experimental variable. Moving the commit into the run description resolved the issue. We used the same measurements and plan.
 
 <details>
 <summary>Checksums and results for 8 runs and 10 checks</summary>
@@ -102,12 +104,14 @@ Counting transitions had a more consistent cost when the preferred link changed 
 
 [Source `b1ab5e0b`](https://github.com/NoctilumeDev/AdaptiveVMPolicyLab/tree/b1ab5e0b27d7189c92d5828ba1a7d4467c899db6) · [Configuration](../config/c0d-policy-stage-decomposition-development.json) · [Contract](archive/c0d-policy-stage-decomposition-development-contract.md) · [Plan](../veritrail/c0d-policy-stage-decomposition-development-plan-v2.sealed.json) · [All files](../artifacts/development/c0d-policy-stage-decomposition/attempt-001/)
 
-The Rust checker rejected the [first trial](../artifacts/development/c0d-policy-stage-decomposition/preseal-001/) because it used an older report format. We kept those files alongside the [second trial](../artifacts/development/c0d-policy-stage-decomposition/preseal-002/). Only the final run contributed to the table in the report. The [rejected plan](../veritrail/c0d-policy-stage-decomposition-development-plan-v1.rejected.json) records an earlier version of the checks.
+The Rust checker rejected the [first trial](../artifacts/development/c0d-policy-stage-decomposition/preseal-001/) because it used an older report format. We kept those files alongside the [second trial](../artifacts/development/c0d-policy-stage-decomposition/preseal-002/). Only the final run contributed to the table in the report.
+
+VeriTrail [rejected the first plan](../artifacts/history/0044-c0d-policy-stage-plan-v1-identifier-length-failure.txt) because its ID was 65 characters long, one over the limit. [Version 2](../veritrail/c0d-policy-stage-decomposition-development-plan.json) shortened the [original ID](../veritrail/c0d-policy-stage-decomposition-development-plan-v1.rejected.json) and kept all 14 checks.
 
 <details>
 <summary>Checksums and results for 16 runs and 14 checks</summary>
 
-The stable pattern produced `MIXED_OR_NULL`. The changing pattern produced `GRID_OVERHEAD_CONSISTENT`.
+These [classifications](../src/c0d_policy_stage_reconcile.rs#L214-L249) describe the extra cost of counting transitions or choosing pages. The stable pattern produced `MIXED_OR_NULL` for those steps. Shadow’s p99 still exceeded Native’s by 17.9% and 5.2% in the two stable groups. The changing pattern produced `GRID_OVERHEAD_CONSISTENT` for counting transitions.
 
 - Source commit `b1ab5e0b27d7189c92d5828ba1a7d4467c899db6`
 - Configuration SHA-256 `3b14f2d71ef5334243320250ff5ff4df9aff794f10531cbbc143a9bdc49662ff`
@@ -123,15 +127,17 @@ Open the first link in the last column for the measurements. The files marked **
 
 | Question | Original contract | Measurements and checks |
 | --- | --- | --- |
-| What if both pages already fit? | [M0](archive/m0-development-contract.md) | [E1](../artifacts/development/e1/attempt-001/development-e1-result.json) · [E0](../artifacts/development/e0/) |
-| Can we cut faults from 12 to 5? | [M0](archive/m0-development-contract.md) | [E2](../artifacts/development/e2/attempt-001/development-e2-result.json) · [E0](../artifacts/development/feedback-e0/) |
-| How did faults fall from 12 to 1? | [M0](archive/m0-development-contract.md) | [E3](../artifacts/development/e3/attempt-001/development-e3-result.json) · [E0](../artifacts/development/composition-e0/) · [Four more patterns](../artifacts/development/world-matrix/attempt-001/) |
-| Does remembering the previous page help? | [M1](archive/m1-predictor-development-contract.md) | [Repeating sequence](../artifacts/development/m1/attempt-001/development-m1-result.json) · [E0](../artifacts/development/m1-e0/) |
-| What if the sequence changes? | [M1 follow-up](archive/m1-predictor-worlds-development-contract.md) | [Simple loop](../artifacts/development/m1-worlds/attempt-001/s1/) · [Change after warmup](../artifacts/development/m1-worlds/attempt-001/s2/) |
-| How did a short memory cut faults from 22 to 7? | [M3](archive/m3-feedback-retention-development-contract.md) | [Lasting change](../artifacts/development/m3/attempt-001/development-m3-result.json) · [E0](../artifacts/development/m3-e0/) |
-| Why did reads rise from 48 to 62? | [M3 follow-up](archive/m3-burst-counterexample-development-contract.md) | [Repeated reversals](../artifacts/development/m3-worlds/attempt-002/b1/run/development-m3-result.json) · [E0](../artifacts/development/m3-worlds/attempt-002/b1/e0/) |
+| What if both pages already fit? | [M0](archive/m0-development-contract.md) | [E1](../artifacts/development/e1/attempt-001/development-e1-result.json) · [E0](../artifacts/development/e0/attempt-002/e0-result.json) |
+| Can we cut faults from 12 to 5? | [M0](archive/m0-development-contract.md) | [E2](../artifacts/development/e2/attempt-001/development-e2-result.json) · [E0](../artifacts/development/feedback-e0/attempt-001/feedback-e0-result.json) |
+| How did faults fall from 12 to 1? | [M0](archive/m0-development-contract.md) | [E3](../artifacts/development/e3/attempt-001/development-e3-result.json) · [E0](../artifacts/development/composition-e0/attempt-001/composition-e0-result.json) · [Four more patterns](../artifacts/development/world-matrix/attempt-001/) |
+| Does remembering the previous page help? | [M1](archive/m1-predictor-development-contract.md) | [Repeating sequence](../artifacts/development/m1/attempt-001/development-m1-result.json) · [E0](../artifacts/development/m1-e0/attempt-001/m1-e0-result.json) |
+| What if the sequence changes? | [M1 follow-up](archive/m1-predictor-worlds-development-contract.md) | [Simple loop](../artifacts/development/m1-worlds/attempt-001/s1/run/development-m1-result.json) · [Change after warmup](../artifacts/development/m1-worlds/attempt-001/s2/run/development-m1-result.json) |
+| How did a short memory cut faults from 22 to 7? | [M3](archive/m3-feedback-retention-development-contract.md) | [Lasting change](../artifacts/development/m3/attempt-001/development-m3-result.json) · [E0](../artifacts/development/m3-e0/attempt-001/m3-e0-result.json) |
+| Why did reads rise from 48 to 62? | [M3 follow-up](archive/m3-burst-counterexample-development-contract.md) | [Repeated reversals](../artifacts/development/m3-worlds/attempt-002/b1/run/development-m3-result.json) · [E0](../artifacts/development/m3-worlds/attempt-002/b1/e0/m3-e0-result.json) |
 | Can we verify query results independently? | [C0](archive/c0-foundation-development-contract.md) | [Index and query checks](../artifacts/development/c0-foundation/attempt-002/c0-foundation-e0-result.json) |
 | Could this machine run the experiment? | [WSL preflight](archive/c0d-wsl-preflight-development-contract.md) | [Environment report](../artifacts/development/c0d-wsl-preflight/attempt-003/c0d-linux-preflight-report.json) |
+
+If you’re looking at the M1 follow-up folders, the first check returned `INCONCLUSIVE` because the plan hadn’t declared `run_class`. The second reports show the checks that passed for the [simple loop](../artifacts/development/m1-worlds/attempt-001/s1/veritrail-run-002/report.md) and the [pattern change](../artifacts/development/m1-worlds/attempt-001/s2/veritrail-run-002/report.md).
 
 <details>
 <summary>Source commits and configurations for these experiments</summary>

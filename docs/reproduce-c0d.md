@@ -7,11 +7,13 @@
 | Verify all four experiments and the saved evidence | [Check all the published results](#check-all-the-published-results) | The same files, Python and Bash |
 | Time queries on my machine | [Run the workload](#run-the-workload) | A Git clone, Rust and Ubuntu 24.04 on WSL2 |
 
-Download the source ZIP from [the C0-D release](https://github.com/NoctilumeDev/AdaptiveVMPolicyLab/releases/tag/c0d-development-v1) and extract it. Open a terminal in the directory containing `tools/`, `config/` and `artifacts/`. If you already have a clone, you can use the files at the `c0d-development-v1` tag.
+If you’re using the [release ZIP](https://github.com/NoctilumeDev/AdaptiveVMPolicyLab/releases/tag/c0d-development-v1) on Windows, extract it near the root of a drive, such as `D:\avm`. Long paths can cause the unzip step to miss files deep under `artifacts/`. To collect new Linux timings, go to [Run the workload](#run-the-workload).
 
 ## Replay the simulations
 
-Use Rust 1.100.1 on Windows or Linux. From the project directory, run these commands in PowerShell or Bash. Each command takes a configuration, a **new** output directory and a saved check of the simulator. If you repeat a run, choose a different output directory. The runner checks each policy against an independent calculation.
+Extract the [release ZIP](https://github.com/NoctilumeDev/AdaptiveVMPolicyLab/releases/tag/c0d-development-v1) to a short path or use a clone at `c0d-development-v1`. Open PowerShell or Bash in the folder containing `Cargo.toml`. You’ll need Rust 1.100.1 on Windows or Linux.
+
+Each command takes a configuration, a **new** output directory and a saved check of the simulator. If you repeat a run, choose a different output directory. Each runner checks faults, reads and evictions against a separate implementation.
 
 ### Two pages fit. Can a bad guess cause a fault?
 
@@ -24,10 +26,10 @@ Open `target/two-pages/development-e1-result.json`. Under `arms`, compare `deman
 | Strategy | Faults | Reads |
 | --- | ---: | ---: |
 | Wait for the program (P0) | 0 | 0 |
-| Force a guess (F0) | 4 | 12 |
-| Skip weak guesses (F1) | 0 | 0 |
+| Prefetch at every step (F0) | 4 | 12 |
+| Prefetch only when confident (F1) | 0 | 0 |
 
-To see why, compare [what F0 threw out](../artifacts/development/e1/attempt-001/F0/event-ledger.jsonl#L14-L21) with [what F1 left in memory](../artifacts/development/e1/attempt-001/F1/event-ledger.jsonl#L14-L22). [Walk through the first two requests](research-report.md#can-a-guess-cause-a-page-fault).
+For both F0 and F1, `global_top1_correct` is **4** and `global_top1_predictions` is **8**. Every step counts, even when the predictor leaves memory alone. To see why the fault counts differ, compare [what F0 threw out](../artifacts/development/e1/attempt-001/F0/event-ledger.jsonl#L14-L21) with [what F1 left in memory](../artifacts/development/e1/attempt-001/F1/event-ledger.jsonl#L14-L22). [Walk through the first two requests](research-report.md#can-a-guess-cause-a-page-fault).
 
 ### One page fits. Can the predictor learn when to act?
 
@@ -35,22 +37,24 @@ To see why, compare [what F0 threw out](../artifacts/development/e1/attempt-001/
 cargo run --locked --bin dev_e2 -- config/m0-feedback-development.json target/one-page artifacts/development/feedback-e0/attempt-001/feedback-e0-result.json
 ```
 
-Open `target/one-page/development-e2-result.json`. Both versions can skip a guess. With fixed counts (F1) you should see **12 faults**. With continuous updates (F3) you should see **5 faults** and `useful_prefetches` equal to `7`. Both versions read 12 pages. [Compare the saved result](../artifacts/development/e2/attempt-001/development-e2-result.json).
+Open `target/one-page/development-e2-result.json`. Both versions can skip a prefetch. With fixed counts (F1), `global_top1_correct` is **6** and `demand_faults` is **12**. With continuous updates (F3), those counts are **11** and **5**. Look for `useful_prefetches` equal to **7**. Both versions read 12 pages. [Compare the saved result](../artifacts/development/e2/attempt-001/development-e2-result.json).
 
-### What did we give up by skipping guesses?
+### What did we give up by skipping prefetches?
 
 ```sh
 cargo run --locked --bin dev_e3 -- config/m0-composition-development.json target/cold-start artifacts/development/composition-e0/attempt-001/composition-e0-result.json
 ```
 
-In `target/cold-start/development-e3-result.json`, compare the two versions that keep learning. Forcing a guess (F2) gives **1 fault and 13 reads**. Skipping weak guesses (F3) gives **5 faults and 12 reads**. [See all five versions](../artifacts/development/e3/attempt-001/development-e3-result.json).
+In `target/cold-start/development-e3-result.json`, compare the two versions that keep learning. Both rank the right page first **11 times out of 12**. Prefetching every time (F2) gives **1 fault and 13 reads**. Acting only on strong guesses (F3) gives **5 faults and 12 reads**. [See all five versions](../artifacts/development/e3/attempt-001/development-e3-result.json).
 
 Open `target/cold-start/F2/event-ledger.jsonl` and [look at lines 19–27](../artifacts/development/e3/attempt-001/F2/event-ledger.jsonl#L19-L27). Just after warmup, F2 fetched page 1. The program asked for page 2, so it had to read again.
 
 <details>
 <summary>Try more context, a lasting change and repeated reversals</summary>
 
-Run any of these three commands from the same directory.
+Run any of these three commands from the same directory. Each writes a result file and a subfolder for each strategy.
+
+When reading `event-ledger.jsonl`, use the folder name to identify the strategy. The `arm` field in `DECISION_SEALED` tells you which prefetch rule it used. Both [M1 predictors](../src/m1.rs#L183-L193) use `F1`. Both [M3 learning strategies](../src/m3.rs#L148-L195) use `F3`.
 
 ```sh
 cargo run --locked --bin dev_m1 -- config/m1-predictor-development.json target/context artifacts/development/m1-e0/attempt-001/m1-e0-result.json
@@ -67,15 +71,19 @@ cargo run --locked --bin dev_m3 -- config/m3-world-b1-burst-reversal.json target
 </details>
 
 <details>
-<summary>Why do two of the older files look different?</summary>
+<summary>Why do some files differ from the originals?</summary>
 
-`dev_e1` now writes two extra counters, `feedback_updates` and `feedback_skipped_max_generation`. Both are zero. In the lasting-change example, `dev_m3` uses [more general wording](../artifacts/history/0007-m3-b1-first-report-boundary-mismatch.txt) in `boundary`. The numerical results should match the [saved simulations](evidence-index.md#simulations-and-setup).
+Compare the [saved measurements](evidence-index.md#simulations-and-setup) first. The numbers should match. If you compare files line by line, you’ll see a few changes in what the programs record.
+
+- `dev_e1` writes two extra counters, `feedback_updates` and `feedback_skipped_max_generation`. Both are zero. Its `summary.json` files also include the final table and generation.
+- `dev_e2` adds `grid_content_sha256` to the twelve updates in F3’s event log and its copy in `summary.json`.
+- In the lasting-change example, `dev_m3` uses [more general wording](../artifacts/history/0007-m3-b1-first-report-boundary-mismatch.txt) in `boundary`.
 
 </details>
 
 ## Check the first four comparisons
 
-This checker reads the saved Linux request timings from the [release ZIP](https://github.com/NoctilumeDev/AdaptiveVMPolicyLab/releases/tag/c0d-development-v1). You can run it without Git, Linux or a Rust build. It uses only the [Python standard library](https://docs.python.org/3/library/functions.html#zip). Each check writes a new file. Pick another filename if `p99-check.json` already exists.
+This checker reads the saved Linux request timings from the [release ZIP](https://github.com/NoctilumeDev/AdaptiveVMPolicyLab/releases/tag/c0d-development-v1). Extract it and open a terminal in the directory containing `tools/`, `config/` and `artifacts/`. Python 3.10 or newer includes everything the checker needs. Each check writes a new file. Pick another filename if `p99-check.json` already exists.
 
 **Bash**
 
@@ -184,17 +192,17 @@ done
 )
 ```
 
-Look for ten `PASS` messages. The files ending in `-result.json` contain recalculated results. The ones ending in `-bundle.json` list the evidence files and assertions checked. The [evidence index](evidence-index.md) links to their published counterparts. Directory separators in recorded file paths can differ between Windows and Linux.
+Look for ten `PASS` messages. The files ending in `-result.json` contain recalculated results. The ones ending in `-bundle.json` list the files checked and the number of assertions that passed. For individual checks, open the corresponding VeriTrail `report.md`. The [evidence index](evidence-index.md) links to their published counterparts. Directory separators in recorded file paths can differ between Windows and Linux.
 
 </details>
 
-The [CI workflow](../.github/workflows/ci.yml) also checks the earlier simulations and runs the Rust tests.
+The [Windows CI job](../.github/workflows/ci.yml) also runs the Rust tests and checks saved E0 results for the simulations, query index and Linux setup.
 
 ## Run the workload
 
 Use this route to **collect new timings**. The original run used Ubuntu 24.04 on WSL2, systemd, ext4, 4 KiB pages and cgroup v2. It could observe I/O at the root cgroup but could not set a child I/O weight. The preflight checks for that particular setup. A machine with different capabilities can fail even if it has more features.
 
-You need Git, Bash, tar, jq, Python 3.10+, rustup, a C linker, and an `avmlab` account and group. Use a fresh directory on the Linux filesystem, such as `/home/avmlab`. The location of the Windows virtual disk can differ from ours. Keep the checkout, binaries and results off `/mnt/c` and `/mnt/d`.
+You need Git, Bash, tar, jq, `runuser`, Python 3.10+, rustup, a C linker, and an `avmlab` account and group. Keep the checkout and the `avmlab` home directory on WSL’s ext4 filesystem. The commands below create the results directory under `$HOME`. The Windows virtual disk can live on any drive.
 
 Run the following blocks in order in a fresh Bash subshell as `avmlab` (type `bash` to start one). A failed command with `exit 1` closes that subshell. The commands marked `sudo` require an administrator. They start temporary systemd services under `avmlab` and set limits on those services. The workload resets the cache for its own file. Record your host, kernel, storage, filesystem, WSL settings and background load before starting.
 
@@ -248,11 +256,11 @@ sudo systemd-run --quiet --wait --collect --pipe \
 jq -e '.overall_pass' "$trial/preflight/c0d-linux-preflight-report.json" || exit 1
 ```
 
-If a check fails, look at the `gates` array in `$trial/preflight/c0d-linux-preflight-report.json`. Compare it with the [original report](../artifacts/development/c0d-wsl-preflight/attempt-003/c0d-linux-preflight-report.json) and [preflight requirements](archive/c0d-wsl-preflight-development-contract.md). A successful preflight shows that the machine can run this test. The query runner sets its own CPU and memory limits.
+If the subshell exits, find the results directory printed earlier. If it contains `preflight/c0d-linux-preflight-report.json`, inspect `gates` and compare with the [original report](../artifacts/development/c0d-wsl-preflight/attempt-003/c0d-linux-preflight-report.json) and [preflight requirements](archive/c0d-wsl-preflight-development-contract.md). If the report is missing, start with the first error printed by `systemd-run`. The query runner sets its own CPU and memory limits.
 
 ### Choose an experiment
 
-Start with `pr=10` for the four pairs in the first table. The other numbers select the follow-ups. Use the [evidence index](evidence-index.md#linux-query-experiments) to see the source, configuration and original results for each one.
+Start with `pr=10` for [the first four Native and Adaptive pairs](research-report.md#did-queries-finish-sooner). The other numbers select the follow-ups. Use the [evidence index](evidence-index.md#linux-query-experiments) to see the source, configuration and original results for each one.
 
 | PR | What changes | Runs |
 | --- | --- | ---: |
@@ -325,9 +333,14 @@ jq '{status, measurement_valid, arms_reconciled, worlds}' \
 
 Expect `status` to be `PASS`, `measurement_valid` to be true and `arms_reconciled` to match the table. The Rust and Python calculations should agree with each other even when your timings differ from ours.
 
+Two details are worth checking before you interpret the timings.
+
+- **Native vs. Adaptive (PR 10)** — Check `adaptive_resource_gate_passed` for each pair. The [overall timing check](../src/c0d_reconcile.rs#L61-L69) treats resource limits separately. All four published pairs met them.
+- **Learning and decision costs (PR 13)** — Open `policy` in each non-Native `arm-report.json`. The [protocol](archive/c0d-policy-stage-decomposition-development-contract.md?plain=1#L42-L49) requires every event to arrive. The [Shadow check](../src/c0d_runtime.rs#L709-L723) allows some drops. In all twelve published runs with the observer on, `observer_events_sent` and `observer_events_processed` were both 405,504. Check that `observer_events_dropped`, `gap_resets` and `stale_resets` are zero and `thread_failed` is false.
+
 **This completes the timing comparison.** The runner produces raw measurements and a Rust report. Creating a VeriTrail bundle is a separate step for a formal study.
 
-The [original evidence builder](../tools/build_c0d_veritrail_evidence.py) records the published slowdown in its metadata, and the [bundle checker](../tools/reconcile_c0d_bundle.py) expects the same outcome. Reserve those tools for the original record. A new study needs its own plan and checks that can accept a speedup, a slowdown or an inconclusive result.
+Use the measurement checker selected above for fresh timings. The [Native/Adaptive](../tools/reconcile_c0d_bundle.py#L164-L168), [sidecar](../tools/reconcile_c0d_sidecar_bundle.py#L153-L157) and [observer](../tools/reconcile_c0d_observer_bundle.py#L153-L157) bundle checkers expect the outcomes of the published experiments. The [original evidence builder](../tools/build_c0d_veritrail_evidence.py) also records the published slowdown in its metadata.
 
 ## If your result goes the other way
 
