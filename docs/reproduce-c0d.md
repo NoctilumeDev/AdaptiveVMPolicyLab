@@ -2,15 +2,80 @@
 
 | I want to… | Start here | What I need |
 | --- | --- | --- |
+| Try the page predictor | [Replay the simulations](#replay-the-simulations) | Rust 1.100.1 on Windows or Linux |
 | Recalculate the published p99 changes | [Check the first four comparisons](#check-the-first-four-comparisons) | Release ZIP and Python 3.10 or later |
 | Verify all four experiments and the saved evidence | [Check all the published results](#check-all-the-published-results) | The same files, Python and Bash |
 | Time queries on my machine | [Run the workload](#run-the-workload) | A Git clone, Rust and Ubuntu 24.04 on WSL2 |
 
-## Check the first four comparisons
-
 Download the source ZIP from [the C0-D release](https://github.com/NoctilumeDev/AdaptiveVMPolicyLab/releases/tag/c0d-development-v1) and extract it. Open a terminal in the directory containing `tools/`, `config/` and `artifacts/`. If you already have a clone, you can use the files at the `c0d-development-v1` tag.
 
-The checker reads the saved request timings. You can run it without Git, Linux or a Rust build. It uses only the [Python standard library](https://docs.python.org/3/library/functions.html#zip). Each check writes a new file. Pick another filename if `p99-check.json` already exists.
+## Replay the simulations
+
+Use Rust 1.100.1 on Windows or Linux. From the project directory, run these commands in PowerShell or Bash. Each command takes a configuration, a **new** output directory and a saved check of the simulator. If you repeat a run, choose a different output directory. The runner checks each policy against an independent calculation.
+
+### Two pages fit. Can a bad guess cause a fault?
+
+```sh
+cargo run --locked --bin dev_e1 -- config/m0-development.json target/two-pages artifacts/development/e0/attempt-002/e0-result.json
+```
+
+Open `target/two-pages/development-e1-result.json`. Under `arms`, compare `demand_faults` and `backing_store_reads` with the [saved result](../artifacts/development/e1/attempt-001/development-e1-result.json).
+
+| Strategy | Faults | Reads |
+| --- | ---: | ---: |
+| Wait for the program (P0) | 0 | 0 |
+| Force a guess (F0) | 4 | 12 |
+| Skip weak guesses (F1) | 0 | 0 |
+
+To see why, compare [what F0 threw out](../artifacts/development/e1/attempt-001/F0/event-ledger.jsonl#L14-L21) with [what F1 left in memory](../artifacts/development/e1/attempt-001/F1/event-ledger.jsonl#L14-L22). [Walk through the first two requests](research-report.md#can-a-guess-cause-a-page-fault).
+
+### One page fits. Can the predictor learn when to act?
+
+```sh
+cargo run --locked --bin dev_e2 -- config/m0-feedback-development.json target/one-page artifacts/development/feedback-e0/attempt-001/feedback-e0-result.json
+```
+
+Open `target/one-page/development-e2-result.json`. Both versions can skip a guess. With fixed counts (F1) you should see **12 faults**. With continuous updates (F3) you should see **5 faults** and `useful_prefetches` equal to `7`. Both versions read 12 pages. [Compare the saved result](../artifacts/development/e2/attempt-001/development-e2-result.json).
+
+### What did we give up by skipping guesses?
+
+```sh
+cargo run --locked --bin dev_e3 -- config/m0-composition-development.json target/cold-start artifacts/development/composition-e0/attempt-001/composition-e0-result.json
+```
+
+In `target/cold-start/development-e3-result.json`, compare the two versions that keep learning. Forcing a guess (F2) gives **1 fault and 13 reads**. Skipping weak guesses (F3) gives **5 faults and 12 reads**. [See all five versions](../artifacts/development/e3/attempt-001/development-e3-result.json).
+
+Open `target/cold-start/F2/event-ledger.jsonl` and [look at lines 19–27](../artifacts/development/e3/attempt-001/F2/event-ledger.jsonl#L19-L27). Just after warmup, F2 fetched page 1. The program asked for page 2, so it had to read again.
+
+<details>
+<summary>Try more context, a lasting change and repeated reversals</summary>
+
+Run any of these three commands from the same directory.
+
+```sh
+cargo run --locked --bin dev_m1 -- config/m1-predictor-development.json target/context artifacts/development/m1-e0/attempt-001/m1-e0-result.json
+cargo run --locked --bin dev_m3 -- config/m3-feedback-retention-development.json target/lasting-change artifacts/development/m3-e0/attempt-001/m3-e0-result.json
+cargo run --locked --bin dev_m3 -- config/m3-world-b1-burst-reversal.json target/reversals artifacts/development/m3-worlds/attempt-002/b1/e0/m3-e0-result.json
+```
+
+| What changed? | Output to open | What to compare |
+| --- | --- | --- |
+| [Remember the previous page](research-report.md#does-the-previous-page-help) | `target/context/development-m1-result.json` | Faults fall from 12 to 0. Both predictors read 24 pages. |
+| [The new pattern lasts](research-report.md#how-quickly-should-a-predictor-forget) | `target/lasting-change/development-m3-result.json` | With a shorter history, faults fall from 22 to 7. |
+| [The pattern keeps reversing](../artifacts/development/m3-worlds/attempt-002/b1/run/development-m3-result.json) | `target/reversals/development-m3-result.json` | Both versions have 24 faults. The shorter history increases reads from 48 to 62. |
+
+</details>
+
+<details>
+<summary>Why do two of the older files look different?</summary>
+
+`dev_e1` now writes two extra counters, `feedback_updates` and `feedback_skipped_max_generation`. Both are zero. In the lasting-change example, `dev_m3` uses [more general wording](../artifacts/history/0007-m3-b1-first-report-boundary-mismatch.txt) in `boundary`. The numerical results should match the [saved simulations](evidence-index.md#simulations-and-setup).
+
+</details>
+
+## Check the first four comparisons
+
+This checker reads the saved Linux request timings from the [release ZIP](https://github.com/NoctilumeDev/AdaptiveVMPolicyLab/releases/tag/c0d-development-v1). You can run it without Git, Linux or a Rust build. It uses only the [Python standard library](https://docs.python.org/3/library/functions.html#zip). Each check writes a new file. Pick another filename if `p99-check.json` already exists.
 
 **Bash**
 
@@ -148,7 +213,7 @@ echo "Results and checking tools go in $trial"
 git archive c0d-development-v1 tools | tar -x -C "$trial"
 test -f "$trial/tools/reconcile_c0d_development.py" || exit 1
 
-rustup toolchain install 1.100.1 --profile minimal --component clippy,rustfmt
+rustup toolchain install 1.100.1 --profile minimal --component clippy,rustfmt || exit 1
 export CARGO_TARGET_DIR="$PWD/target"
 ```
 

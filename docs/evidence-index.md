@@ -4,18 +4,23 @@ Start with the number you want to check. For the steps to recalculate it, see [R
 
 | Result in the [report](research-report.md) | Where to look |
 | --- | --- |
+| Skipping weak guesses prevented four faults in a two-page cache | [Compare the two decisions](#simulations-and-setup) |
+| Learning cut faults from 12 to 5 with the same 12 reads | [One-page cache](../artifacts/development/e2/attempt-001/development-e2-result.json) |
+| Always guessing cut faults from 12 to 1 and added a read | [All five versions](../artifacts/development/e3/attempt-001/development-e3-result.json) |
+| Shorter history cut faults from 22 to 7 on one pattern and wasted 14 reads on another | [Two ways the pattern changed](#simulations-and-setup) |
 | Query p99 rose by 12.6% to 27.2% | [Four pairs with and without the predictor](#native-vs-adaptive) |
 | 27.23 s, 34.28 s and 28.57 s | [The first three-way comparison](#what-the-prefetch-call-changed) |
 | Collecting events sometimes helped in an early trial | [Observer measurements](#the-cost-of-collecting-events) |
 | The cost of counting changed with the access pattern | [Learning and decision measurements](#the-cost-of-learning-and-choosing) |
-| Simulated faults fell from 12 to 1, or from 22 to 7 | [Simulations](#simulations-and-setup) |
 | A run failed, got rejected or preceded the final test | [Earlier attempts](#earlier-attempts) |
 
 ## Linux query experiments
 
-All four experiments used the same index file. Each run directory contains one `arm-report.json` per service version and run order. To calculate p99 yourself, sort `evaluation.latencies_ns` and take the 8,111th value out of 8,192. Divide by a billion to get seconds.
+To check the **27.23 s** on the [homepage](../README.md), open the [Native measurement](../artifacts/development/c0d-sidecar-decomposition/attempt-001/runs/C0S-STABLE-LOCALITY-V1/00-NATIVE/arm-report.json#L4133-L4147). The file lists p99 twice. The first value is for warmup. Under `evaluation`, `p99_latency_ns` is `27228980965`. Divide by a billion to get seconds. Compare [Shadow](../artifacts/development/c0d-sidecar-decomposition/attempt-001/runs/C0S-STABLE-LOCALITY-V1/01-SHADOW/arm-report.json#L4133-L4147) and [Adaptive](../artifacts/development/c0d-sidecar-decomposition/attempt-001/runs/C0S-STABLE-LOCALITY-V1/02-ADAPTIVE/arm-report.json#L4133-L4147) in the same group.
 
-The Rust report compares runs. A separate Python program recomputes the numbers. VeriTrail checks the rules recorded in the plan, and a second Python check verifies the files in the resulting bundle. **A passing check means the measurements agree with the record.** The slower service passed these checks too.
+Each `arm-report.json` covers one run of one service version. To calculate p99 from scratch, sort `evaluation.latencies_ns` from smallest to largest and take the 8,111th value out of 8,192. [See how the code times a query](reading-the-code.md#did-the-predictor-get-there-in-time).
+
+For each experiment below, **Results** links to the Rust comparison. **Python results** shows a separate calculation from the same measurements. VeriTrail checks the experiment against its plan. The bundle check verifies the saved files. The slower service passed these checks too.
 
 <details>
 <summary>Dataset and hash conventions</summary>
@@ -26,7 +31,7 @@ The SHA-256 of the generated dataset is `196a4385d301d359e7eb2d757fac120eb70c330
 
 ### Native vs. Adaptive
 
-The service took longer to finish the batch and p99 increased in all four pairs.
+The service took longer to finish the batch and p99 increased in all four pairs. To check [how often the predictor was late](research-report.md#did-the-predictor-get-a-head-start), add up `policy.actions_after_next_demand` and `policy.actions_with_next_demand` across the four Adaptive reports. The totals should be 288,953 and 296,381 respectively.
 
 [Results](../artifacts/development/c0d-native-adaptive/attempt-004/development-report.json) · [Raw runs](../artifacts/development/c0d-native-adaptive/attempt-004/runs/) · [Python results](../artifacts/development/c0d-native-adaptive/attempt-004/independent-reconciliation.json) · [VeriTrail checks](../artifacts/development/c0d-native-adaptive/attempt-004/veritrail-run-002/report.md) · [Bundle check](../artifacts/development/c0d-native-adaptive/attempt-004/independent-bundle-reconciliation.json)
 
@@ -35,7 +40,7 @@ The service took longer to finish the batch and p99 increased in all four pairs.
 [The first VeriTrail check](../artifacts/development/c0d-native-adaptive/attempt-004/veritrail-run-001-rejected/) could not evaluate the run because the adapter supplied an undeclared variable. The corrected adapter passed with the same experiment and plan. The earlier [rejected plan](../veritrail/c0d-native-adaptive-development-plan-v1-rejected.json) is also available.
 
 <details>
-<summary>File identities and verdicts for 8 runs and 10 checks</summary>
+<summary>Checksums and results for 8 runs and 10 checks</summary>
 
 Both access patterns produced `CONSISTENT_NEGATIVE_SIGNAL`.
 
@@ -56,7 +61,7 @@ Once the predictor was running, enabling prefetch lowered p99 in all four compar
 [Source `c51e2698`](https://github.com/NoctilumeDev/AdaptiveVMPolicyLab/tree/c51e2698f3948bd7271fe48dd84f4edffd0f211c) · [Configuration](../config/c0d-sidecar-decomposition-development.json) · [Contract](archive/c0d-sidecar-decomposition-development-contract.md) · [Plan](../veritrail/c0d-sidecar-decomposition-development-plan-v1.sealed.json) · [All files](../artifacts/development/c0d-sidecar-decomposition/attempt-001/)
 
 <details>
-<summary>File identities and verdicts for 12 runs and 12 checks</summary>
+<summary>Checksums and results for 12 runs and 12 checks</summary>
 
 Both access patterns produced `SIDECAR_OVERHEAD_CONSISTENT`.
 
@@ -77,7 +82,7 @@ In all four comparisons, sending and checking events raised p99. In one [earlier
 [Source `c09e04f7`](https://github.com/NoctilumeDev/AdaptiveVMPolicyLab/tree/c09e04f7c69afaad27ce70b1211e20d1583fd3c5) · [Configuration](../config/c0d-observer-decomposition-development.json) · [Contract](archive/c0d-observer-decomposition-development-contract.md) · [Plan](../veritrail/c0d-observer-decomposition-development-plan-v1.sealed.json) · [All files](../artifacts/development/c0d-observer-decomposition/attempt-001/)
 
 <details>
-<summary>File identities and verdicts for 12 runs and 13 checks</summary>
+<summary>Checksums and results for 12 runs and 13 checks</summary>
 
 Both formal access patterns produced `COMBINED_OVERHEAD_CONSISTENT`.
 
@@ -100,7 +105,7 @@ Counting transitions had a more consistent cost when the preferred link changed 
 The Rust checker rejected the [first trial](../artifacts/development/c0d-policy-stage-decomposition/preseal-001/) because it used an older report format. We kept those files alongside the [second trial](../artifacts/development/c0d-policy-stage-decomposition/preseal-002/). Only the final run contributed to the table in the report. The [rejected plan](../veritrail/c0d-policy-stage-decomposition-development-plan-v1.rejected.json) records an earlier version of the checks.
 
 <details>
-<summary>File identities and verdicts for 16 runs and 14 checks</summary>
+<summary>Checksums and results for 16 runs and 14 checks</summary>
 
 The stable pattern produced `MIXED_OR_NULL`. The changing pattern produced `GRID_OVERHEAD_CONSISTENT`.
 
@@ -114,12 +119,12 @@ The stable pattern produced `MIXED_OR_NULL`. The changing pattern produced `GRID
 
 ## Simulations and setup
 
-An **E0** run checks that the simulator or test setup works. Follow the measurement link for the numbers in the report.
+Open the first link in the last column for the measurements. The files marked **E0** check the simulator or test setup. You can [replay six examples](reproduce-c0d.md#replay-the-simulations) on Windows or Linux.
 
 | Question | Original contract | Measurements and checks |
 | --- | --- | --- |
-| Does skipping a weak prediction help? | [M0](archive/m0-development-contract.md) | [E1](../artifacts/development/e1/attempt-001/development-e1-result.json) · [E0](../artifacts/development/e0/) |
-| Does learning from new accesses help? | [M0](archive/m0-development-contract.md) | [E2](../artifacts/development/e2/attempt-001/development-e2-result.json) · [E0](../artifacts/development/feedback-e0/) |
+| What if both pages already fit? | [M0](archive/m0-development-contract.md) | [E1](../artifacts/development/e1/attempt-001/development-e1-result.json) · [E0](../artifacts/development/e0/) |
+| Can we cut faults from 12 to 5? | [M0](archive/m0-development-contract.md) | [E2](../artifacts/development/e2/attempt-001/development-e2-result.json) · [E0](../artifacts/development/feedback-e0/) |
 | How did faults fall from 12 to 1? | [M0](archive/m0-development-contract.md) | [E3](../artifacts/development/e3/attempt-001/development-e3-result.json) · [E0](../artifacts/development/composition-e0/) · [Four more patterns](../artifacts/development/world-matrix/attempt-001/) |
 | Does remembering the previous page help? | [M1](archive/m1-predictor-development-contract.md) | [Repeating sequence](../artifacts/development/m1/attempt-001/development-m1-result.json) · [E0](../artifacts/development/m1-e0/) |
 | What if the sequence changes? | [M1 follow-up](archive/m1-predictor-worlds-development-contract.md) | [Simple loop](../artifacts/development/m1-worlds/attempt-001/s1/) · [Change after warmup](../artifacts/development/m1-worlds/attempt-001/s2/) |
@@ -149,7 +154,25 @@ The M0 file records the part of the original design used by the simulator. Its c
 
 ## Earlier attempts
 
-The [history folder](../artifacts/history/) records the first time a build, run or check failed. The run folders also keep earlier trials. For example, [the first Linux comparison](../artifacts/development/c0d-native-adaptive/) includes incomplete attempts and a practice run. We used `attempt-004` for the published figures. A trial labeled `preseal` took place before we fixed the final checks.
+The [first Linux comparison](../artifacts/development/c0d-native-adaptive/) includes a practice run and incomplete attempts. We used [attempt 004](../artifacts/development/c0d-native-adaptive/attempt-004/) for the published figures. A folder named `preseal` contains a trial from before we finalized the checks.
+
+The [17 notes here](../artifacts/history/) explain problems with the experiments and the checks. The [release keeps all 47 original notes](https://github.com/NoctilumeDev/AdaptiveVMPolicyLab/tree/fbf6fac5bb24d46cd51764953b2df81fd391756e/artifacts/history), including routine build and setup errors.
+
+<details>
+<summary>What went wrong, and which results did it affect?</summary>
+
+| What happened | How we handled it |
+| --- | --- |
+| [A report described the wrong access pattern.](../artifacts/history/0007-m3-b1-first-report-boundary-mismatch.txt) | The measurements were for repeated reversals. We corrected the description and repeated the run. |
+| [Two tests reused the same query number.](../artifacts/history/0010-c0-foundation-observer-identity-counterexample.txt) | We included the run and the access pattern when matching visits, so the observer could no longer learn a jump between tests. |
+| [The host reported I/O statistics but the service lacked an I/O weight setting.](../artifacts/history/0015-c0d-wsl-transient-cgroup-io-weight-failure.txt) | We reported the available counters and made no claim that the service had an I/O limit. |
+| [Queries were still finishing after the 30-second deadline.](../artifacts/history/0022-c0d-development-attempt-002-drain-bound-failure.txt) | We set aside both runs, allowed 60 seconds and repeated all eight runs. |
+| [All ten checks passed, but the comparison listed the source commit as an extra variable.](../artifacts/history/0026-c0d-veritrail-first-evaluation-contamination.txt) | We moved the commit to the description of the run and checked the same measurements again. |
+| [Two files encoded the same JSON with different spacing.](../artifacts/history/0028-c0d-bundle-reconciler-canonical-byte-form-failure.txt) | We compared parsed values across formats and kept checking each saved file against its own checksum. |
+| [Sixteen runs finished with the wrong report format.](../artifacts/history/0041-c0d-policy-stage-preseal-001-schema-reconciliation-failure.txt) | We corrected the format and reran all sixteen. |
+| [A Windows command reported success without running Cargo.](../artifacts/history/0042-c0d-policy-stage-first-windows-gate-path-false-green.txt) | We checked that Cargo started and verified the exit code of each command. |
+
+</details>
 
 The [original contracts](archive/) preserve the text used during the experiments. The [report](research-report.md#did-the-predictor-get-a-head-start) explains where the recorded timestamps differ from the wording in the first Linux protocol.
 
