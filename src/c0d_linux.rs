@@ -346,3 +346,23 @@ mod non_linux {
 
 #[cfg(not(target_os = "linux"))]
 pub use non_linux::*;
+
+#[cfg(all(test, target_os = "linux"))]
+#[test]
+fn read_two_pages_through_the_linux_interfaces() -> Result<(), String> {
+    use crate::c0d_model::C0D_PAGE_SIZE as PAGE;
+    use std::path::Path;
+
+    // Use an ordinary file already in the checkout. No cgroup or cache reset is needed.
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("LICENSE");
+    let expected = include_bytes!("../LICENSE");
+    let mapping = LinuxMmap::map_read_only(&path, 2 * PAGE)?;
+    issue_readahead(&open_readahead_file(&path)?, 1)?;
+    // Neither syscall success nor residency tells us whether a read saved time.
+    mapping.is_page_resident(0)?;
+    assert_eq!(mapping.touch_page(0)?, &expected[..PAGE]);
+    assert_eq!(mapping.touch_page(1)?, &expected[PAGE..2 * PAGE]);
+    assert!(mapping.touch_page(2).is_err());
+    assert!(mapping.is_page_resident(2).is_err());
+    Ok(())
+}

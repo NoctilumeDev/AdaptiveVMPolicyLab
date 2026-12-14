@@ -2,7 +2,6 @@ use crate::c0d_model::{
     C0dArm, C0dArmReport, C0dConfig, C0dDatasetManifest, C0dDevelopmentReport, C0dGateResult,
     C0dPairComparison, C0dWorldComparison,
 };
-use std::fs;
 use std::path::Path;
 
 pub fn reconcile_development(
@@ -11,24 +10,19 @@ pub fn reconcile_development(
     manifest: &C0dDatasetManifest,
     run_root: &Path,
     expected_source_ref: &str,
+    mode: crate::c0d_checks::RunMode,
 ) -> Result<C0dDevelopmentReport, String> {
     if config.is_mechanism_diagnostic() {
         return Err("mechanism decomposition requires its dedicated reconciler".into());
     }
-    let mut reports = Vec::new();
-    for world in &config.worlds {
-        for (order_index, arm) in world.arm_order.iter().enumerate() {
-            let path = run_root
-                .join(&world.world_id)
-                .join(format!("{order_index:02}-{}", arm_name(*arm)))
-                .join("arm-report.json");
-            let bytes = fs::read(&path)
-                .map_err(|error| format!("cannot read {}: {error}", path.display()))?;
-            let report: C0dArmReport = serde_json::from_slice(&bytes)
-                .map_err(|error| format!("cannot decode {}: {error}", path.display()))?;
-            reports.push(report);
-        }
-    }
+    let reports = crate::c0d_checks::load_reports(
+        config,
+        config_sha256,
+        manifest,
+        run_root,
+        expected_source_ref,
+        mode,
+    )?;
     let mut gates = Vec::new();
     push_gate(
         &mut gates,
@@ -175,16 +169,6 @@ pub fn reconcile_development(
         interpretation: interpretation.into(),
         boundary: "No CapabilityCertificate, A0 admission, neighbor-protection, bare-metal, or universal-effect claim.".into(),
     })
-}
-
-fn arm_name(arm: C0dArm) -> &'static str {
-    match arm {
-        C0dArm::Native => "NATIVE",
-        C0dArm::ObserverOnly => "OBSERVER_ONLY",
-        C0dArm::LearnOnly => "LEARN_ONLY",
-        C0dArm::Shadow => "SHADOW",
-        C0dArm::Adaptive => "ADAPTIVE",
-    }
 }
 
 fn resource_gate(report: &C0dArmReport) -> bool {

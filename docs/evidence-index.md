@@ -111,7 +111,7 @@ VeriTrail [rejected the first plan](../artifacts/history/0044-c0d-policy-stage-p
 <details>
 <summary>Checksums and results for 16 runs and 14 checks</summary>
 
-These [classifications](../src/c0d_policy_stage_reconcile.rs#L214-L249) describe the extra cost of counting transitions or choosing pages. The stable pattern produced `MIXED_OR_NULL` for those steps. Shadow’s p99 still exceeded Native’s by 17.9% and 5.2% in the two stable groups. The changing pattern produced `GRID_OVERHEAD_CONSISTENT` for counting transitions.
+These [classifications](../src/c0d_policy_stage_reconcile.rs#L207-L243) describe the extra cost of counting transitions or choosing pages. The stable pattern produced `MIXED_OR_NULL` for those steps. Shadow’s p99 still exceeded Native’s by 17.9% and 5.2% in the two stable groups. The changing pattern produced `GRID_OVERHEAD_CONSISTENT` for counting transitions.
 
 - Source commit `b1ab5e0b27d7189c92d5828ba1a7d4467c899db6`
 - Configuration SHA-256 `3b14f2d71ef5334243320250ff5ff4df9aff794f10531cbbc143a9bdc49662ff`

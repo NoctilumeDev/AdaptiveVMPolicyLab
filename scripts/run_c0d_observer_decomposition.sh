@@ -93,7 +93,7 @@ for ((world_index=0; world_index<world_count; world_index++)); do
   done
 done
 
-runuser -u avmlab -- "$reconcile" \
+runuser -u avmlab -- "$reconcile" --new-run \
   "$config" \
   "$manifest" \
   "$output_root/runs" \

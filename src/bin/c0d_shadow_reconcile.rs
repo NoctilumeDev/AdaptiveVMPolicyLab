@@ -13,9 +13,10 @@ fn main() {
 }
 
 fn run() -> Result<(), String> {
-    let args: Vec<_> = env::args_os().collect();
+    let mut args: Vec<_> = env::args_os().collect();
+    let mode = adaptive_vm_policy_lab::c0d_checks::RunMode::from_args(&mut args);
     if args.len() != 6 {
-        return Err("usage: c0d_shadow_reconcile <config> <manifest> <run-root> <source-ref> <new-report.json>".into());
+        return Err("usage: c0d_shadow_reconcile [--new-run] <config> <manifest> <run-root> <source-ref> <new-report.json>".into());
     }
     let config_path = PathBuf::from(&args[1]);
     let manifest_path = PathBuf::from(&args[2]);
@@ -39,6 +40,7 @@ fn run() -> Result<(), String> {
         &manifest,
         &run_root,
         &source_ref,
+        mode,
     )?;
     let parent = output_path.parent().ok_or("report path has no parent")?;
     fs::create_dir_all(parent)

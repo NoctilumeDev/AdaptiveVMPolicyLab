@@ -10,6 +10,11 @@ import sys
 from pathlib import Path
 from typing import Any
 
+# Isolated Python omits the script directory from the import path.
+if sys.flags.isolated or getattr(sys.flags, "safe_path", False):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from c0d_checks import check_result, read_arm, run_checker, sealed_source
+
 
 def load(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
@@ -56,23 +61,19 @@ def fail(message: str) -> None:
     raise ValueError(message)
 
 
-def main() -> int:
-    if len(sys.argv) != 6:
-        print(
-            "usage: reconcile_c0d_development.py <config> <manifest> "
-            "<runs-root> <rust-report> <new-output>",
-            file=sys.stderr,
-        )
-        return 2
-    config_path, manifest_path, runs_root, rust_report_path, output_path = map(
-        Path, sys.argv[1:]
-    )
-    if output_path.exists():
-        fail(f"refusing to overwrite {output_path}")
+def reconcile(
+    config_path: Path,
+    manifest_path: Path,
+    runs_root: Path,
+    rust_report_path: Path,
+    *,
+    new_run: bool = False,
+) -> dict[str, Any]:
     config = load(config_path)
     manifest = load(manifest_path)
     rust_report = load(rust_report_path)
     config_sha = sha256(config_path)
+    source_ref = sealed_source(config_sha, manifest, rust_report, "C0D")
     reports: dict[tuple[str, int], dict[str, Any]] = {}
     report_files: list[dict[str, Any]] = []
 
@@ -80,7 +81,8 @@ def main() -> int:
         world_id = world["world_id"]
         for order_index, arm in enumerate(world["arm_order"]):
             path = runs_root / world_id / f"{order_index:02}-{arm}" / "arm-report.json"
-            report = load(path)
+            relative = Path("runs") / path.relative_to(runs_root)
+            report, identity = read_arm(path, relative, config, source_ref)
             if report["schema_version"] != "c0d-arm-report/0.1":
                 fail(f"unexpected arm schema: {path}")
             if report["config_sha256"] != config_sha:
@@ -100,21 +102,8 @@ def main() -> int:
                 fail(f"P50 mismatch: {path}")
             if percentile(latencies, 99) != report["evaluation"]["p99_latency_ns"]:
                 fail(f"P99 mismatch: {path}")
-            if report["evaluation"]["result_mismatches"] != 0:
-                fail(f"query correctness mismatch: {path}")
-            if (
-                report["evaluation"]["results_sha256"]
-                != report["evaluation"]["reference_results_sha256"]
-            ):
-                fail(f"result digest mismatch: {path}")
             reports[(world_id, order_index)] = report
-            report_files.append(
-                {
-                    "path": str(path.relative_to(runs_root.parent)),
-                    "sha256": sha256(path),
-                    "size": path.stat().st_size,
-                }
-            )
+            report_files.append(identity)
 
     all_measurement_valid = all(measurement_valid(report) for report in reports.values())
     worlds = []
@@ -177,7 +166,7 @@ def main() -> int:
             }
         )
 
-    output = {
+    result = {
         "schema_version": "c0d-independent-reconciliation/0.1",
         "status": "PASS",
         "run_class": "DEVELOPMENT_ONLY",
@@ -192,15 +181,8 @@ def main() -> int:
         "capability_certificate_allowed": False,
         "boundary": "Independent byte and metric reconciliation only; no Confirmation or capability claim.",
     }
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
-    print(f"C0-D independent reconciliation PASS: {output_path}")
-    return 0
+    return check_result(rust_report_path, result, new_run)
 
 
 if __name__ == "__main__":
-    try:
-        raise SystemExit(main())
-    except Exception as error:
-        print(f"C0-D independent reconciliation failed: {error}", file=sys.stderr)
-        raise SystemExit(1) from error
+    raise SystemExit(run_checker(reconcile, "C0-D independent reconciliation"))

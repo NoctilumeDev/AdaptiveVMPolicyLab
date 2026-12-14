@@ -1,6 +1,5 @@
 use crate::c0d_model::{C0dArm, C0dArmReport, C0dConfig, C0dDatasetManifest, C0dGateResult};
 use serde::{Deserialize, Serialize};
-use std::fs;
 use std::path::Path;
 
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq)]
@@ -61,25 +60,19 @@ pub fn reconcile_policy_stage_decomposition(
     manifest: &C0dDatasetManifest,
     run_root: &Path,
     expected_source_ref: &str,
+    mode: crate::c0d_checks::RunMode,
 ) -> Result<C0dPolicyStageDiagnosticReport, String> {
     if !config.is_policy_stage_decomposition() {
         return Err("policy-stage diagnostic requires its dedicated config".into());
     }
-    let mut reports = Vec::new();
-    for world in &config.worlds {
-        for (order_index, arm) in world.arm_order.iter().enumerate() {
-            let path = run_root
-                .join(&world.world_id)
-                .join(format!("{order_index:02}-{}", arm_name(*arm)))
-                .join("arm-report.json");
-            let bytes = fs::read(&path)
-                .map_err(|error| format!("cannot read {}: {error}", path.display()))?;
-            let report: C0dArmReport = serde_json::from_slice(&bytes)
-                .map_err(|error| format!("cannot decode {}: {error}", path.display()))?;
-            reports.push(report);
-        }
-    }
-
+    let reports = crate::c0d_checks::load_reports(
+        config,
+        config_sha256,
+        manifest,
+        run_root,
+        expected_source_ref,
+        mode,
+    )?;
     let mut gates = Vec::new();
     push_gate(
         &mut gates,
@@ -357,16 +350,6 @@ fn signed_delta(baseline: u64, treatment: u64) -> i64 {
 
 fn regresses(comparison: &C0dPolicyStageMarginalComparison) -> bool {
     comparison.p99_change_percent > 1.0 && comparison.completion_span_change_percent > 1.0
-}
-
-fn arm_name(arm: C0dArm) -> &'static str {
-    match arm {
-        C0dArm::Native => "NATIVE",
-        C0dArm::ObserverOnly => "OBSERVER_ONLY",
-        C0dArm::LearnOnly => "LEARN_ONLY",
-        C0dArm::Shadow => "SHADOW",
-        C0dArm::Adaptive => "ADAPTIVE",
-    }
 }
 
 fn percentile(values: &[u64], percentile: usize) -> u64 {
