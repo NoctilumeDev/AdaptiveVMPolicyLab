@@ -23,11 +23,17 @@ Meanwhile, the background thread tries to answer a different question. **When th
 - [`update_knowledge`](../src/c0d_policy.rs#L314-L340) counts how often each page leads to another. When `112` arrives right after `57729`, the count for that pair goes up by one.
 - [`decide_and_issue`](../src/c0d_policy.rs#L343-L425) looks up the page just reported, skips destinations [already in memory](../src/c0d_linux.rs#L59-L82) and [checks the strength of the pattern](research-report.md#what-a-query-does). Scroll to `if !issue_actions` to see where **Shadow** records a guess and returns. **Adaptive** can go on to [call Linux](../src/c0d_linux.rs#L113-L125). **Native** [never starts the thread](../src/c0d_runtime.rs#L167-L181).
 
+## Where does the code say “I don’t know”?
+
+In the [two-page simulation](research-report.md#can-a-guess-cause-a-page-fault), both versions make the same assessment. [`qualify`](../src/qualification.rs#L66-L92) returns `Unknown`. Look at the two [`Unknown` branches in `decide`](../src/qualification.rs#L110-L119). One leaves the cache alone. The other fetches the first available candidate anyway.
+
+The Linux predictor [returns early when the evidence is weak](../src/c0d_policy.rs#L378-L394). See how much work happens [before that decision](../src/c0d_policy.rs#L356-L377). Even a guess the predictor skips can involve sorting pages and asking Linux which ones are in memory.
+
 ## Did the predictor get there in time?
 
 [`correlate_actions`](../src/c0d_runtime.rs#L302-L348) compares the time of a prefetch request with the start of the worker’s next access. For the first step above, it uses the moment the worker started reading `112`, whatever page the predictor guessed.
 
-**Even a correct guess can arrive late.** If the worker had already started reading `112` when the predictor asked Linux for it, `issue_lead` would be negative. In the first experiment, we could match 296,381 prefetch calls to a next access. [97.5% came late](research-report.md#did-the-predictor-get-a-head-start). To check prediction accuracy, we would also have to compare the two page numbers.
+**Even a correct guess can arrive late.** If the worker had already started reading `112` when the predictor asked Linux for it, `issue_lead` would be negative. In the first Linux comparison, we matched 296,381 prefetch calls to the next access in the same query. [97.5% came late](research-report.md#did-the-predictor-get-a-head-start). To check prediction accuracy, we would also have to compare the two page numbers.
 
 Once all queries finish, [`build_phase_report`](../src/c0d_runtime.rs#L358-L425) checks each query against [an independent calculation](../src/c0d_reference.rs#L16-L80). It measures latency from the scheduled arrival, so time spent waiting behind other queries counts toward [p99](evidence-index.md#linux-query-experiments).
 
@@ -36,7 +42,7 @@ Once all queries finish, [`build_phase_report`](../src/c0d_runtime.rs#L358-L425)
 | Question | Starting point |
 | --- | --- |
 | What runs the Linux tests (`C0-D`)? | [Choose a service version](../src/bin/c0d_run_arm.rs#L15-L62) → [warm up and reset the cache](../src/c0d_runtime.rs#L53-L92) → [schedule the queries](../src/c0d_runtime.rs#L150-L216). The earlier [C0 prototype](../src/c0.rs#L52-L90) used a small in-memory index. |
-| How did the simulator avoid eleven faults and still read an extra page (`M0`)? | [Count page pairs](../src/grid.rs#L5-L22) → [choose whether to prefetch](../src/qualification.rs#L94-L119) → [load and evict pages](../src/simulator.rs#L310-L409). [Replay the example](reproduce-c0d.md#replay-the-simulations). |
+| How do skipped guesses change faults and reads (`M0`)? | [Count page pairs](../src/grid.rs#L5-L22) → [choose whether to prefetch](../src/qualification.rs#L94-L119) → [load and evict pages](../src/simulator.rs#L310-L409). [Replay the example](reproduce-c0d.md#replay-the-simulations). |
 | Does the previous page help (`M1`)? | [`SecondOrderGrid`](../src/m1.rs#L12-L44) counts what follows a pair of pages. |
 | How quickly should old observations expire (`M3`)? | [`RowWindowGrid`](../src/m3.rs#L12-L43) keeps a separate recent history for each page. |
 

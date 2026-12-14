@@ -4,11 +4,14 @@ Start with the number you want to check. For the steps to recalculate it, see [R
 
 | Result in the [report](research-report.md) | Where to look |
 | --- | --- |
+| Skipping weak guesses prevented four faults in a two-page cache | [Compare the two decisions](#simulations-and-setup) |
+| Learning cut faults from 12 to 5 with the same 12 reads | [One-page cache](../artifacts/development/e2/attempt-001/development-e2-result.json) |
+| Always guessing cut faults from 12 to 1 and added a read | [All five versions](../artifacts/development/e3/attempt-001/development-e3-result.json) |
+| Shorter history cut faults from 22 to 7 on one pattern and wasted 14 reads on another | [Two ways the pattern changed](#simulations-and-setup) |
 | Query p99 rose by 12.6% to 27.2% | [Four pairs with and without the predictor](#native-vs-adaptive) |
 | 27.23 s, 34.28 s and 28.57 s | [The first three-way comparison](#what-the-prefetch-call-changed) |
 | Collecting events sometimes helped in an early trial | [Observer measurements](#the-cost-of-collecting-events) |
 | The cost of counting changed with the access pattern | [Learning and decision measurements](#the-cost-of-learning-and-choosing) |
-| Simulated faults fell from 12 to 1, or from 22 to 7 | [Simulations](#simulations-and-setup) |
 | A run failed, got rejected or preceded the final test | [Earlier attempts](#earlier-attempts) |
 
 ## Linux query experiments
@@ -28,7 +31,7 @@ The SHA-256 of the generated dataset is `196a4385d301d359e7eb2d757fac120eb70c330
 
 ### Native vs. Adaptive
 
-The service took longer to finish the batch and p99 increased in all four pairs.
+The service took longer to finish the batch and p99 increased in all four pairs. To check [how often the predictor was late](research-report.md#did-the-predictor-get-a-head-start), add up `policy.actions_after_next_demand` and `policy.actions_with_next_demand` across the four Adaptive reports. The totals should be 288,953 and 296,381 respectively.
 
 [Results](../artifacts/development/c0d-native-adaptive/attempt-004/development-report.json) · [Raw runs](../artifacts/development/c0d-native-adaptive/attempt-004/runs/) · [Python results](../artifacts/development/c0d-native-adaptive/attempt-004/independent-reconciliation.json) · [VeriTrail checks](../artifacts/development/c0d-native-adaptive/attempt-004/veritrail-run-002/report.md) · [Bundle check](../artifacts/development/c0d-native-adaptive/attempt-004/independent-bundle-reconciliation.json)
 
@@ -116,12 +119,12 @@ The stable pattern produced `MIXED_OR_NULL`. The changing pattern produced `GRID
 
 ## Simulations and setup
 
-Open the first link in the last column for the measurements. The files marked **E0** check the simulator or test setup. You can [replay two examples](reproduce-c0d.md#replay-the-simulations) on Windows or Linux.
+Open the first link in the last column for the measurements. The files marked **E0** check the simulator or test setup. You can [replay six examples](reproduce-c0d.md#replay-the-simulations) on Windows or Linux.
 
 | Question | Original contract | Measurements and checks |
 | --- | --- | --- |
-| Does skipping a weak prediction help? | [M0](archive/m0-development-contract.md) | [E1](../artifacts/development/e1/attempt-001/development-e1-result.json) · [E0](../artifacts/development/e0/) |
-| Does learning from new accesses help? | [M0](archive/m0-development-contract.md) | [E2](../artifacts/development/e2/attempt-001/development-e2-result.json) · [E0](../artifacts/development/feedback-e0/) |
+| What if both pages already fit? | [M0](archive/m0-development-contract.md) | [E1](../artifacts/development/e1/attempt-001/development-e1-result.json) · [E0](../artifacts/development/e0/) |
+| Can we cut faults from 12 to 5? | [M0](archive/m0-development-contract.md) | [E2](../artifacts/development/e2/attempt-001/development-e2-result.json) · [E0](../artifacts/development/feedback-e0/) |
 | How did faults fall from 12 to 1? | [M0](archive/m0-development-contract.md) | [E3](../artifacts/development/e3/attempt-001/development-e3-result.json) · [E0](../artifacts/development/composition-e0/) · [Four more patterns](../artifacts/development/world-matrix/attempt-001/) |
 | Does remembering the previous page help? | [M1](archive/m1-predictor-development-contract.md) | [Repeating sequence](../artifacts/development/m1/attempt-001/development-m1-result.json) · [E0](../artifacts/development/m1-e0/) |
 | What if the sequence changes? | [M1 follow-up](archive/m1-predictor-worlds-development-contract.md) | [Simple loop](../artifacts/development/m1-worlds/attempt-001/s1/) · [Change after warmup](../artifacts/development/m1-worlds/attempt-001/s2/) |

@@ -1,20 +1,116 @@
-# Why our queries got slower with predictive prefetching
+# We avoided seven page faults. Would the program run faster?
 
-In our simulator, a page fault means the program asked for a page that wasn’t in memory. Fetching it early can prevent the fault. It still costs a read.
+I was reading about virtual memory when I started wondering how much trouble a bad guess could cause. If we bring a page into memory early, we might spare the program a wait. If memory is full, we have to make room. What if we throw out the very page the program needs next?
 
-In one test, we cut page faults from **12 to 1** and read **one extra page**. Had we made the program faster, or just moved the work around?
+In [Qingye’s four-gate design](https://github.com/NoctilumeDev/Qingye/blob/c02e222848d8408e072a96113eb6836ebef68c6d/README.md?plain=1#L33-L40), an assistant can ask for clarification when it has too little information to act. I wanted to try the same idea with a page predictor. Give it an **“I don’t know”** option. When it takes that option, skip the prefetch and let the program’s next access tell us what it needed.
 
-We built a small read-only index service to find out. On our WSL2 machine, the service with predictive prefetching took longer to finish the same queries. The surprise came when we left the predictor running and stopped it from requesting pages. **Queries got slower still.**
+[Replay the examples](reproduce-c0d.md#replay-the-simulations) · [Jump to the Linux results](#did-queries-finish-sooner) · [Find the measurements](evidence-index.md)
 
-[Check the published numbers](reproduce-c0d.md#check-the-first-four-comparisons) · [Find the raw data](evidence-index.md) · [See how the simulations worked](#what-the-simulations-taught-us)
+## What the simulations taught us
+
+The first experiments were small enough to work through by hand. Our simulator counts a **fault** when the program asks for a page missing from memory. It counts a **read** whenever it loads a page, including a page fetched early. When memory fills up, the page used least recently leaves first.
+
+The predictor keeps a tally for each page. Every time the program goes from page `0` to page `2`, for example, it adds one to the count for `0 → 2`. We can freeze those counts after warmup or keep updating them.
+
+### Can a guess cause a page fault?
+
+Give the simulator room for two pages. During warmup the program visits `0, 1, 0, 2, 0`. That leaves `0` and `2` in memory. Freeze the counts and let the program visit `2, 0, 2, 0, 2, 0, 2, 0`.
+
+With no prefetching, all eight requests hit. Now make the predictor fetch something after every visit.
+
+1. It has seen `0 → 1` and `0 → 2` once each. Page `2` is already in memory, so it [fetches page 1 and evicts page 2](../artifacts/development/e1/attempt-001/F0/event-ledger.jsonl#L14-L18).
+2. The program asks for `2`. Loading it back [evicts page 0](../artifacts/development/e1/attempt-001/F0/event-ledger.jsonl#L19-L21).
+3. The predictor [brings page 0 back](../artifacts/development/e1/attempt-001/F0/event-ledger.jsonl#L23-L30) just before the program uses it.
+
+That last prefetch counts as useful. But page `0` would still have been in memory if we’d left the cache alone.
+
+We saw that cycle four times. The predictor made [four useful prefetches and four wasted ones](../artifacts/development/e1/attempt-001/development-e1-result.json). Add four reads on demand and we’d done **twelve reads for a job that originally took none**.
+
+With the [option to skip a weak guess](../artifacts/development/e1/attempt-001/F1/event-ledger.jsonl#L14-L22), the predictor left the cache alone all eight times. Faults fell from **4 to 0** and reads from **12 to 0**. We’d learned how to avoid making things worse. Could we do better than waiting for a request?
+
+### Can we avoid faults without doing more reads?
+
+In [the next test](../config/m0-feedback-development.json), only one page fit. After the same warmup, the program alternated between `2` and `0` for twelve accesses. Waiting for each request meant twelve faults and twelve reads.
+
+We let both predictors skip weak guesses. One kept the counts from warmup. The other learned from every new access. [The first skipped all twelve guesses](../artifacts/development/e2/attempt-001/development-e2-result.json). It never saw enough evidence to act.
+
+After four measured accesses, the second predictor had seen `0 → 2` three times and `0 → 1` once, counting warmup. Three out of four met the [75% threshold for this test](../config/m0-feedback-development.json#L18-L23). The predictor [fetched page 2 in time for the fifth request](../artifacts/development/e2/attempt-001/F3/event-ledger.jsonl#L51-L57).
+
+By the end, seven of the twelve requests found their page waiting in memory. **Faults fell from 12 to 5. Reads stayed at 12.**
+
+What if we kept learning and always made a guess? We [ran all five versions together](../artifacts/development/e3/attempt-001/development-e3-result.json) on that same sequence. The short labels match the result files.
+
+| Version | Can skip a weak guess? | Keeps learning? | Reads | Demand faults | Evictions |
+| --- | --- | --- | ---: | ---: | ---: |
+| P0, demand only | — | — | 12 | 12 | 12 |
+| F0 | No | No | 18 | 6 | 18 |
+| F1 | Yes | No | 12 | 12 | 12 |
+| F2 | No | Yes | 13 | 1 | 13 |
+| F3 | Yes | Yes | 12 | 5 | 12 |
+
+**Why did the version with just one fault read an extra page?** On its first choice, F2 saw a tie. Pages `1` and `2` were both outside the cache. The [lower page number won](../src/qualification.rs#L140-L147), so it fetched `1`. The program wanted `2`. The simulator [discarded page 1 unused](../artifacts/development/e3/attempt-001/F2/event-ledger.jsonl#L19-L27) and loaded `2` on demand. The next eleven guesses were right.
+
+Letting F3 skip uncertain guesses saved one read and one eviction at the price of four more faults than F2. [Try both versions](reproduce-c0d.md#replay-the-simulations).
+
+<details>
+<summary>How did these five versions behave on four other access patterns?</summary>
+
+Each cell gives reads / demand faults / evictions. [Full results](../artifacts/development/world-matrix/attempt-001/)
+
+| Access pattern | P0 | F0 | F1 | F2 | F3 |
+| --- | --- | --- | --- | --- | --- |
+| T1-B repeated loop | `24/24/24` | `24/0/24` | `24/24/24` | `24/0/24` | `24/12/24` |
+| T3 first-order ambiguity | `24/24/24` | `30/6/30` | `24/24/24` | `30/6/30` | `24/18/24` |
+| T4 cold goto | `2/2/2` | `4/2/4` | `3/2/3` | `4/2/4` | `3/2/3` |
+| T5 phase shift | `40/40/40` | `60/20/60` | `60/40/60` | `47/7/47` | `43/22/43` |
+
+On the repeated loop F0 eliminated faults at no extra read cost. On the phase shift F1 kept making confident predictions based on an old pattern. It read 20 extra pages without preventing a single fault.
+
+</details>
+
+### Does the previous page help?
+
+Sometimes the predictor hesitated because it had forgotten where the program came from. Look at the repeating sequence `0, 1, 0, 2, 0, 1, 0, 2`. What comes after 0? If you only see the current page, 1 and 2 are equally likely. If you arrived from 1, the next page is 2. If you arrived from 2, it’s 1.
+
+That’s the difference between our first-order predictor (P1) and our second-order predictor (P2). We trained both on the warmup and left the counts unchanged for the test. [On that sequence](../artifacts/development/m1/attempt-001/development-m1-result.json), P1 saw 12 faults and P2 saw none. Both read 24 pages.
+
+Then we tried two more sequences.
+
+| Sequence | Predictor | Correct guesses | Prefetches used / wasted | Reads | Faults | Evictions |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| [Simple loop](../artifacts/development/m1-worlds/attempt-001/s1/run/development-m1-result.json) | P1 | 20/20 | 20 / 0 | 20 | 0 | 20 |
+| Simple loop | P2 | 20/20 | 20 / 0 | 20 | 0 | 20 |
+| [Pattern changes](../artifacts/development/m1-worlds/attempt-001/s2/run/development-m1-result.json) | P1 | 20/40 | 0 / 20 | 60 | 40 | 60 |
+| Pattern changes | P2 | 20/40 | 0 / 1 | 41 | 40 | 41 |
+
+The simple loop gave P2 nothing to improve. When the pattern switched from `0, 1` to `0, 2`, P2 saw a pair of pages it hadn’t seen in training. It skipped more guesses. Both predictors got the same number of answers right, yet P2 avoided 19 wasted reads.
+
+### How quickly should a predictor forget?
+
+Both predictors still relied on the old counts after the switch. Would learning from recent visits help? We went back to P1 and let it update its counts. One version remembered the full history. The other remembered only the last four transitions **from each page**.
+
+| Access pattern | History | Correct guesses | Prefetches used / wasted | Reads | Faults | Evictions |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| [One lasting change](../artifacts/development/m3/attempt-001/development-m3-result.json) | All | 33/40 | 18 / 3 | 43 | 22 | 43 |
+| One lasting change | Last four | 37/40 | 33 / 2 | 42 | 7 | 42 |
+| [Repeated reversals](../artifacts/development/m3-worlds/attempt-002/b1/run/development-m3-result.json) | All | 36/48 | 24 / 0 | 48 | 24 | 48 |
+| Repeated reversals | Last four | 30/48 | 24 / 14 | 62 | 24 | 62 |
+
+When the change lasted, a short memory cut faults from 22 to 7. When the next page after 0 switched every three visits, the predictor kept catching up just as the pattern reversed. It wasted 14 reads and prevented no extra faults. We kept the simpler rule of counting every transition for the Linux tests.
+
+## Would seven fewer faults save any time?
+
+The one-page example looked promising. We did the same twelve reads and moved seven of them ahead of demand. Our simulator counted reads but charged no time for making a prediction. It also let every prefetch finish before the next access.
+
+What if the program reached the next page while the predictor was still thinking? We built a small query service to find out. Linux managed the page cache. We timed each query with and without help from the predictor.
 
 ## What a query does
 
-A query starts at a page in a 256 MiB memory-mapped file. Each 4 KiB page contains four links. The request key tells the worker which link to follow, but the worker has to read the page to find out where that link goes. It visits 32 pages and returns a result that we check independently after timing the run.
+We ran a read-only index service on Ubuntu 24.04 under WSL2. The index occupied 256 MiB, twice the service’s 128 MiB memory budget. A query starts at one page in the memory-mapped index. Each 4 KiB page contains four links. The request key tells the worker which link to follow, but the worker has to read the page to find out where that link goes. It visits 32 pages and returns a result that we check independently after timing the run.
 
 The predictor runs on a second thread in the same Rust process. We call this thread the **sidecar**. It sees page numbers after the worker touches each page. It never sees the key or the links. If the worker visits A, B and C but the channel drops B, the predictor skips that transition. Learning A → C would teach it something that never happened.
 
-For each page, the predictor keeps a running count of which pages followed it within the same query. It skips pages already in memory. It asks Linux to fetch one page with `readahead` only when all three conditions hold.
+As in F3, the predictor keeps learning and can skip weak guesses. The Linux version counts consecutive visits within a query, skips pages already in memory and asks Linux to fetch one page with `readahead` when all three conditions hold.
 
 - It has seen at least four transitions from the current page.
 - The most likely page outside the cache accounts for at least 60% of **all** transitions from that page.
@@ -26,7 +122,7 @@ The experiment files call the Linux tests `C0-D`. The [protocol](archive/c0d-nat
 
 ## Did queries finish sooner?
 
-We compared the same service with ordinary Linux paging (**Native**) and with the predictor and prefetching enabled (**Adaptive**). We tried two access patterns. In one, queries kept favoring the same link. In the other, the preferred link changed halfway through measurement. For each pattern, we ran Native first in one pair and Adaptive first in the other.
+We ran the same service with ordinary Linux paging (**Native**) and with the predictor and prefetching enabled (**Adaptive**). We tried two access patterns. In one, queries kept favoring the same link. In the other, the preferred link changed halfway through measurement. For each pattern, we ran Native first in one pair and Adaptive first in the other.
 
 Each run included 4,096 warmup queries and 8,192 measured queries. After warmup we removed the index pages from the cache and checked that none remained. The predictor kept what it had learned.
 
@@ -41,7 +137,7 @@ For p99, we sorted the 8,192 latencies from shortest to longest and took the 8,1
 | Pattern changes | 0 | `27.654 s` | `31.132 s` | `+12.578%` | `+9.888%` |
 | Pattern changes | 1 | `27.527 s` | `34.334 s` | `+24.731%` | `+19.168%` |
 
-**The predictor increased p99 and the time to finish the batch in all four pairs.** The changes above compare each Adaptive run with its own Native run. Positive percentages mean longer waits. [Results and individual runs](evidence-index.md#native-vs-adaptive)
+**In all four pairs, the predictor raised p99 and delayed the last query in the batch.** Each percentage compares Adaptive with Native in that pair. [Results and individual runs](evidence-index.md#native-vs-adaptive)
 
 ## What did prefetching buy us?
 
@@ -56,13 +152,13 @@ In a new experiment we added a third version, **Shadow**. It received the same e
 | Pattern changes | 0 | `+38.603%` | `-4.681%` | `+32.115%` |
 | Pattern changes | 1 | `+38.210%` | `-2.412%` | `+34.877%` |
 
-Take the first row. The [original service](../artifacts/development/c0d-sidecar-decomposition/attempt-001/runs/C0S-STABLE-LOCALITY-V1/00-NATIVE/arm-report.json) had a p99 of **27.23 s**. Running [the predictor alone](../artifacts/development/c0d-sidecar-decomposition/attempt-001/runs/C0S-STABLE-LOCALITY-V1/01-SHADOW/arm-report.json) raised it to **34.28 s**. [Letting it prefetch](../artifacts/development/c0d-sidecar-decomposition/attempt-001/runs/C0S-STABLE-LOCALITY-V1/02-ADAPTIVE/arm-report.json) brought it back down to **28.57 s**.
+Take the first row. The [original service](../artifacts/development/c0d-sidecar-decomposition/attempt-001/runs/C0S-STABLE-LOCALITY-V1/00-NATIVE/arm-report.json#L4133-L4147) had a p99 of **27.23 s**. Running [the predictor alone](../artifacts/development/c0d-sidecar-decomposition/attempt-001/runs/C0S-STABLE-LOCALITY-V1/01-SHADOW/arm-report.json#L4133-L4147) raised it to **34.28 s**. [Letting it prefetch](../artifacts/development/c0d-sidecar-decomposition/attempt-001/runs/C0S-STABLE-LOCALITY-V1/02-ADAPTIVE/arm-report.json#L4133-L4147) brought it back down to **28.57 s**.
 
 In that group, prediction alone added **7.05 s** to p99. Prefetching recovered **5.71 s**. That left a **1.34 s** penalty compared with the original service. All four groups finished in the same order, both for p99 and for the time to finish the batch. [Three-way results](evidence-index.md#what-the-prefetch-call-changed)
 
 ## Did the predictor get a head start?
 
-In the first experiment, we matched each successful prefetch call to the next access in the same query, when one existed. Across warmup and measurement, the worker had already started that access in **288,953 of 296,381 cases (97.5%)**. The remaining 7,428 calls went out before or at the start of that access.
+The simulator let the predictor go first at every step. How often did it get that chance on Linux? We went back to the first Linux comparison and matched each successful prefetch call to the next access in the same query, when one existed. Across warmup and measurement, the worker had already started that access in **288,953 of 296,381 cases (97.5%)**. The remaining 7,428 calls went out before or at the start of that access.
 
 The clock matters here. The worker [recorded the observation](https://github.com/NoctilumeDev/AdaptiveVMPolicyLab/blob/58c0f23fd84982c6beff2665e1e44716ab67378d/src/c0d_runtime.rs#L250-L264) just after touching a page, **before** trying to send the event. The median time from that timestamp to the next access was about 10.4 microseconds. By the time the background thread issued the prefetch, the next access had typically started 5.7 to 6.0 microseconds earlier.
 
@@ -70,7 +166,7 @@ The [archived protocol](archive/c0d-native-adaptive-development-contract.md) des
 
 ## Where did the time go?
 
-We took the prefetch call out of the next two experiments and changed how much work the background thread did. Each column below shows the percentage change in p99 relative to the version named after “vs.” Each row compares runs from the same group.
+Shadow paid for everything up to the prefetch call. How much did it cost to pass page numbers to the thread? How much to count them? In the next two experiments we left the prefetch call off and changed how much work the background thread did. Each column below shows the percentage change in p99 relative to the version named after “vs.” Each row compares runs from the same group.
 
 ### Just passing page numbers
 
@@ -102,78 +198,14 @@ When the access pattern changed, adding the counts raised p99 by 19.9% and 16.7%
 
 Maintaining the table took about 171–279 ms of additional background CPU time per run. It grew to about 65,000 rows and 138,000–166,000 distinct transitions. The full predictor was consistently slower than Native, but the cost of individual steps varied. We can’t pin the whole slowdown on any one of them. [Counting and decision results](evidence-index.md#the-cost-of-learning-and-choosing)
 
-## What the simulations taught us
-
-The Linux tests grew out of small, repeatable page access sequences. In the simulator a prefetch finishes before the next access. That makes it easy to count faults and reads, but it gives a prediction all the time it needs. On Linux the worker can reach the next page while the predictor is still deciding.
-
-### Can we avoid faults without doing more reads?
-
-In [the cold-start test](../artifacts/development/e3/attempt-001/development-e3-result.json), we compared waiting for a page request with four ways of predicting the next page. We changed whether the predictor could skip a weak guess and whether it kept learning during the test.
-
-| Version | Can skip a weak guess? | Keeps learning? | Reads | Demand faults | Evictions |
-| --- | --- | --- | ---: | ---: | ---: |
-| P0, demand only | — | — | 12 | 12 | 12 |
-| F0 | No | No | 18 | 6 | 18 |
-| F1 | Yes | No | 12 | 12 | 12 |
-| F2 | No | Yes | 13 | 1 | 13 |
-| F3 | Yes | Yes | 12 | 5 | 12 |
-
-**Where did the extra read come from?** The cache held one page. During warmup the program visited `0, 1, 0, 2, 0`. Page 0 had led to page 1 once and page 2 once. F2 had to choose. The [tie went to the lower page number](../src/qualification.rs#L140-L147), so it fetched page 1.
-
-The program asked for page 2. The cache [threw away page 1 unused](../artifacts/development/e3/attempt-001/F2/event-ledger.jsonl#L19-L27) and loaded page 2. The next eleven predictions were right. That accounts for all 13 reads — **one wrong guess, one read on demand and eleven useful prefetches**.
-
-F3 could skip a weak guess. It saved one read and one eviction at the price of four more faults than F2. The Linux version also kept learning and could skip weak guesses. [Replay this example](reproduce-c0d.md#replay-the-simulations).
-
-<details>
-<summary>How did these five versions behave on four other access patterns?</summary>
-
-Each cell gives reads / demand faults / evictions. [Full results](../artifacts/development/world-matrix/attempt-001/)
-
-| Access pattern | P0 | F0 | F1 | F2 | F3 |
-| --- | --- | --- | --- | --- | --- |
-| T1-B repeated loop | `24/24/24` | `24/0/24` | `24/24/24` | `24/0/24` | `24/12/24` |
-| T3 first-order ambiguity | `24/24/24` | `30/6/30` | `24/24/24` | `30/6/30` | `24/18/24` |
-| T4 cold goto | `2/2/2` | `4/2/4` | `3/2/3` | `4/2/4` | `3/2/3` |
-| T5 phase shift | `40/40/40` | `60/20/60` | `60/40/60` | `47/7/47` | `43/22/43` |
-
-On the repeated loop F0 eliminated faults at no extra read cost. On the phase shift F1 kept making confident predictions based on an old pattern. It read 20 extra pages without preventing a single fault.
-
-</details>
-
-### Does the previous page help?
-
-Look at the repeating sequence `0, 1, 0, 2, 0, 1, 0, 2`. What comes after 0? If you only see the current page, 1 and 2 are equally likely. If you arrived from 1, the next page is 2. If you arrived from 2, it’s 1.
-
-That’s the difference between our first-order predictor (P1) and our second-order predictor (P2). We trained both on the warmup and left the counts unchanged for the test. [On that sequence](../artifacts/development/m1/attempt-001/development-m1-result.json), P2 moved all 24 reads ahead of demand. It still read 24 pages.
-
-Then we tried two more sequences.
-
-| Sequence | Predictor | Correct guesses | Prefetches used / wasted | Reads | Faults | Evictions |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| [Simple loop](../artifacts/development/m1-worlds/attempt-001/s1/run/development-m1-result.json) | P1 | 20/20 | 20 / 0 | 20 | 0 | 20 |
-| Simple loop | P2 | 20/20 | 20 / 0 | 20 | 0 | 20 |
-| [Pattern changes](../artifacts/development/m1-worlds/attempt-001/s2/run/development-m1-result.json) | P1 | 20/40 | 0 / 20 | 60 | 40 | 60 |
-| Pattern changes | P2 | 20/40 | 0 / 1 | 41 | 40 | 41 |
-
-The simple loop gave P2 nothing to improve. When the pattern switched from `0, 1` to `0, 2`, P2 saw a pair of pages it hadn’t seen in training. It skipped more guesses. Both predictors got the same number of answers right, yet P2 avoided 19 wasted reads.
-
-### How quickly should a predictor forget?
-
-We went back to P1 and let it update its counts. One version remembered the full history. The other remembered only the last four transitions **from each page**.
-
-| Access pattern | History | Correct guesses | Prefetches used / wasted | Reads | Faults | Evictions |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| [One lasting change](../artifacts/development/m3/attempt-001/development-m3-result.json) | All | 33/40 | 18 / 3 | 43 | 22 | 43 |
-| One lasting change | Last four | 37/40 | 33 / 2 | 42 | 7 | 42 |
-| [Repeated reversals](../artifacts/development/m3-worlds/attempt-002/b1/run/development-m3-result.json) | All | 36/48 | 24 / 0 | 48 | 24 | 48 |
-| Repeated reversals | Last four | 30/48 | 24 / 14 | 62 | 24 | 62 |
-
-When the change lasted, a short memory cut faults from 22 to 7. When the next page after 0 switched every three visits, the predictor kept catching up just as the pattern reversed. It wasted 14 reads and prevented no extra faults. We kept the full history in the Linux tests.
-
 ## Where the result applies
 
-We ran the service on Ubuntu 24.04 under WSL2 with ext4 and one worker. The worker and predictor shared a 128 MiB memory limit, a 96 MiB reclaim threshold, one CPU’s worth of quota and no swap. We measured I/O at the root of the cgroup hierarchy. We didn’t measure the effect on a neighboring service.
+I started out asking how to avoid page faults without wasting reads. In the one-page simulator we managed exactly that. Then the Linux service had to pay for every observation and every decision, even when the decision was “I don’t know.”
 
-For this workload we would leave the predictor off. These are development measurements on one machine. A longer gap between page accesses or a more expensive miss could change the answer. A search index, remote memory or a storage device with its own processor would each need a fresh comparison with its usual behavior.
+**For this service, I’d leave the predictor off.** The program finished sooner when Linux handled paging on its own.
 
-[Check the numbers or rerun the workload](reproduce-c0d.md) · [Look up the source, original contracts and failed attempts](evidence-index.md)
+The worker and predictor shared one CPU’s worth of quota and a 128 MiB memory limit, with a 96 MiB reclaim threshold and no swap. We used ext4 on WSL2 and measured I/O at the root of the cgroup hierarchy. We didn’t measure a neighboring service.
+
+For another workload I’d start with three questions. How much of its active data fits in memory? How long does it wait when a page is missing? How much useful work can it do before it needs the next page? The answers would tell me which policy to test. I’d still time the whole job against the version people already use.
+
+[Replay the simulations](reproduce-c0d.md#replay-the-simulations) · [Check the Linux results](reproduce-c0d.md#check-the-first-four-comparisons) · [Look up the source, original contracts and failed attempts](evidence-index.md)
