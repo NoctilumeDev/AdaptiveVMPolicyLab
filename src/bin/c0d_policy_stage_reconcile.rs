@@ -5,9 +5,10 @@ use std::fs;
 use std::path::PathBuf;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let args: Vec<String> = std::env::args().collect();
+    let mut args: Vec<String> = std::env::args().collect();
+    let mode = adaptive_vm_policy_lab::c0d_checks::RunMode::from_args(&mut args);
     if args.len() != 6 {
-        return Err("usage: c0d_policy_stage_reconcile <config> <manifest> <runs-root> <source-ref> <new-report>".into());
+        return Err("usage: c0d_policy_stage_reconcile [--new-run] <config> <manifest> <runs-root> <source-ref> <new-report>".into());
     }
     let config_bytes = fs::read(&args[1])?;
     let config = C0dConfig::from_bytes(&config_bytes)?;
@@ -18,6 +19,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         &manifest,
         &PathBuf::from(&args[3]),
         &args[4],
+        mode,
     )?;
     if !report.overall_valid {
         return Err("C0-D policy-stage reconciliation failed".into());

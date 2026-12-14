@@ -9,16 +9,10 @@ import sys
 from pathlib import Path
 from typing import Any
 
-
-EXPECTED_GATE_IDS = {
-    "C0D-CONTRACT-IDENTITY",
-    "C0D-LINUX-ENVIRONMENT",
-    "C0D-CACHE-BOUNDARY",
-    "C0D-REQUEST-ACCOUNTING",
-    "C0D-RESULT-CORRECTNESS",
-    "C0D-DRAIN-BOUND",
-    "C0D-POLICY-RESOURCE-BOUND",
-}
+# Isolated Python omits the script directory from the import path.
+if sys.flags.isolated or getattr(sys.flags, "safe_path", False):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from c0d_checks import check_result, read_arm, run_checker, sealed_source
 
 
 def sha256(path: Path) -> str:
@@ -153,11 +147,14 @@ def reconcile(
     manifest_path: Path,
     runs_root: Path,
     rust_report_path: Path,
+    *,
+    new_run: bool = False,
 ) -> dict[str, Any]:
     config = load_json(config_path)
     manifest = load_json(manifest_path)
     rust_report = load_json(rust_report_path)
     config_digest = sha256(config_path)
+    source_ref = sealed_source(config_digest, manifest, rust_report, "C0O")
 
     require(
         config["schema_version"] == "c0d-observer-decomposition-development/0.1",
@@ -173,7 +170,7 @@ def reconcile(
         for order_index, arm in enumerate(world["arm_order"]):
             relative = Path(world["world_id"]) / f"{order_index:02d}-{arm_name(arm)}" / "arm-report.json"
             path = runs_root / relative
-            report = load_json(path)
+            report, identity = read_arm(path, relative, config, source_ref)
             require(report["schema_version"] == "c0d-arm-report/0.3", f"schema mismatch: {relative}")
             require(report["run_class"] == "DEVELOPMENT_ONLY", f"run class mismatch: {relative}")
             require(report["config_sha256"] == config_digest, f"config mismatch: {relative}")
@@ -190,13 +187,6 @@ def reconcile(
             require(report["order_index"] == order_index, f"order mismatch: {relative}")
             require(report["arm"] == arm, f"arm mismatch: {relative}")
             require(report["capability_certificate_allowed"] is False, f"authority mismatch: {relative}")
-            require(report["overall_valid"] is True, f"invalid arm: {relative}")
-            require(report["gates_failed"] == 0, f"failed arm gate: {relative}")
-            require(
-                {gate["gate_id"] for gate in report["gates"]} == EXPECTED_GATE_IDS,
-                f"unexpected gate set: {relative}",
-            )
-            require(all(gate["passed"] for gate in report["gates"]), f"failed gate: {relative}")
             latencies = [int(value) for value in report["evaluation"]["latencies_ns"]]
             require(
                 nearest_rank(latencies, 50) == report["evaluation"]["p50_latency_ns"],
@@ -208,13 +198,9 @@ def reconcile(
             )
             require(arm_semantics(report), f"arm semantics mismatch: {relative}")
             reports.append(report)
-            report_identities.append(
-                {"path": relative.as_posix(), "sha256": sha256(path), "size": path.stat().st_size}
-            )
+            report_identities.append(identity)
 
     require(len(reports) == 12, "expected twelve arm reports")
-    require(len({report["source_ref"] for report in reports}) == 1, "source refs differ")
-    source_ref = str(reports[0]["source_ref"])
 
     worlds: list[dict[str, Any]] = []
     for world in config["worlds"]:
@@ -270,7 +256,7 @@ def reconcile(
     require(rust_report["dataset_sha256"] == manifest["dataset_sha256"], "Rust dataset mismatch")
     require(rust_report["worlds"] == worlds, "Rust and independent World results differ")
 
-    return {
+    result = {
         "schema_version": "c0d-observer-independent-reconciliation/0.1",
         "status": "PASS",
         "run_class": "DEVELOPMENT_ONLY",
@@ -285,32 +271,8 @@ def reconcile(
         "capability_certificate_allowed": False,
         "boundary": "Independent observer diagnostic only; no tuning, Confirmation, capability, A0, inline execution, readahead action, or universal-cause claim.",
     }
-
-
-def main() -> int:
-    if len(sys.argv) != 6:
-        print(
-            "usage: reconcile_c0d_observer_decomposition.py "
-            "<config> <manifest> <runs-root> <rust-report> <new-output>",
-            file=sys.stderr,
-        )
-        return 2
-    output = Path(sys.argv[5])
-    if output.exists():
-        print(f"refusing to overwrite {output}", file=sys.stderr)
-        return 2
-    try:
-        result = reconcile(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4]))
-        output.parent.mkdir(parents=True, exist_ok=True)
-        with output.open("x", encoding="utf-8", newline="\n") as destination:
-            json.dump(result, destination, indent=2, sort_keys=True)
-            destination.write("\n")
-    except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as error:
-        print(f"C0-D observer independent reconciliation failed: {error}", file=sys.stderr)
-        return 1
-    print(f"C0-D observer independent reconciliation PASS: {output}")
-    return 0
+    return check_result(rust_report_path, result, new_run)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(run_checker(reconcile, "C0-D observer independent reconciliation"))

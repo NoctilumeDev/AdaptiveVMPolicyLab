@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | Try the page predictor | [Replay the simulations](#replay-the-simulations) | Rust 1.100.1 on Windows or Linux |
 | Recalculate the published p99 changes | [Check the first four comparisons](#check-the-first-four-comparisons) | Release ZIP and Python 3.10 or later |
-| Verify all four experiments and the saved evidence | [Check all the published results](#check-all-the-published-results) | The same files, Python and Bash |
+| Verify all four experiments and the saved evidence | [Check all the published results](#check-all-the-published-results) | Current main branch, Python 3.10+ and Bash |
 | Time queries on my machine | [Run the workload](#run-the-workload) | A Git clone, Rust and Ubuntu 24.04 on WSL2 |
 
 Download the source ZIP from [the C0-D release](https://github.com/NoctilumeDev/AdaptiveVMPolicyLab/releases/tag/c0d-development-v1) and extract it. Open a terminal in the directory containing `tools/`, `config/` and `artifacts/`. If you already have a clone, you can use the files at the `c0d-development-v1` tag.
@@ -101,6 +101,12 @@ Look for `C0-D independent reconciliation PASS`. Open `p99-check.json` and check
 
 ## Check all the published results
 
+Use a [fresh copy of the main branch](https://github.com/NoctilumeDev/AdaptiveVMPolicyLab/archive/refs/heads/main.zip) for this check. The release ZIP still reproduces the published numbers. The current tools also compare the source commit in each report with the one in the sealed plan. Every run must include all seven checks, each recorded once and marked as passed.
+
+You can recalculate p99 from the saved request times. You can also divide the reported late count by the number of actions paired with a next access. For the first four comparisons, that gives 288,953 / 296,381, or about 97.5%. An action counts as late if it came after the next access in that query started, even when that access went to a different page.
+
+We kept timing summaries rather than individual action timestamps. The tools check the totals and the signs of the median and p99 lead times. They compare each file with its original SHA-256 and check the [original reports’ checksums](../tools/c0d-receipts.sha256) too. That catches a changed count. It cannot tell us whether the original run classified every action correctly.
+
 The next commands check six sets of measurements, including two earlier trials, and four saved VeriTrail bundles. Each bundle contains a plan, the evidence checked against that plan and the resulting report. You can inspect the files using Python alone. The commands use the saved inputs to verify the bundles, so you don’t need the VeriTrail CLI.
 
 <details>
@@ -125,7 +131,7 @@ echo "Writing reports to $out"
 "$py" tools/reconcile_c0d_bundle.py \
   artifacts/development/c0d-native-adaptive/attempt-004/veritrail-run-002 \
   artifacts/development/c0d-native-adaptive/attempt-004/development-report.json \
-  artifacts/development/c0d-native-adaptive/attempt-004/independent-reconciliation.json \
+  "$out/native-adaptive-result.json" \
   config/c0d-native-adaptive-development.json \
   veritrail/c0d-native-adaptive-development-plan-v2.sealed.json \
   artifacts/development/c0d-native-adaptive/attempt-004/veritrail-evidence-v2.json \
@@ -140,7 +146,7 @@ echo "Writing reports to $out"
 "$py" tools/reconcile_c0d_sidecar_bundle.py \
   artifacts/development/c0d-sidecar-decomposition/attempt-001/veritrail-run-001 \
   artifacts/development/c0d-sidecar-decomposition/attempt-001/sidecar-decomposition-report.json \
-  artifacts/development/c0d-sidecar-decomposition/attempt-001/independent-reconciliation.json \
+  "$out/sidecar-result.json" \
   config/c0d-sidecar-decomposition-development.json \
   veritrail/c0d-sidecar-decomposition-development-plan-v1.sealed.json \
   artifacts/development/c0d-sidecar-decomposition/attempt-001/veritrail-evidence.json \
@@ -158,7 +164,7 @@ done
 "$py" tools/reconcile_c0d_observer_bundle.py \
   artifacts/development/c0d-observer-decomposition/attempt-001/veritrail-run-001 \
   artifacts/development/c0d-observer-decomposition/attempt-001/observer-decomposition-report.json \
-  artifacts/development/c0d-observer-decomposition/attempt-001/independent-reconciliation.json \
+  "$out/observer-attempt-001-result.json" \
   config/c0d-observer-decomposition-development.json \
   veritrail/c0d-observer-decomposition-development-plan-v1.sealed.json \
   artifacts/development/c0d-observer-decomposition/attempt-001/veritrail-evidence.json \
@@ -176,7 +182,7 @@ done
 "$py" tools/reconcile_c0d_policy_stage_bundle.py \
   artifacts/development/c0d-policy-stage-decomposition/attempt-001/veritrail-run-001 \
   artifacts/development/c0d-policy-stage-decomposition/attempt-001/policy-stage-decomposition-report.json \
-  artifacts/development/c0d-policy-stage-decomposition/attempt-001/independent-reconciliation.json \
+  "$out/policy-stage-attempt-001-result.json" \
   config/c0d-policy-stage-decomposition-development.json \
   veritrail/c0d-policy-stage-decomposition-development-plan-v2.sealed.json \
   artifacts/development/c0d-policy-stage-decomposition/attempt-001/veritrail-evidence.json \
@@ -198,9 +204,11 @@ You need Git, Bash, tar, jq, Python 3.10+, rustup, a C linker, and an `avmlab` a
 
 Run the following blocks in order in a fresh Bash subshell as `avmlab` (type `bash` to start one). A failed command with `exit 1` closes that subshell. The commands marked `sudo` require an administrator. They start temporary systemd services under `avmlab` and set limits on those services. The workload resets the cache for its own file. Record your host, kernel, storage, filesystem, WSL settings and background load before starting.
 
+Generate the dataset on Linux. The Windows build supports the simulations and report checks. Running the dataset generator on Windows can exhaust the default thread stack.
+
 ### Keep a copy of the checking tools
 
-The measurement code and the programs that checked its output were committed at different times. Save the release tools outside the checkout before switching commits. Use a new clone so the example leaves your usual working directory alone.
+The measurement code and the programs that checked its output were committed at different times. Save the current tools and sealed plans outside the checkout before switching commits. Use a new clone so the example leaves your usual working directory alone.
 
 ```bash
 git clone https://github.com/NoctilumeDev/AdaptiveVMPolicyLab.git || exit 1
@@ -210,8 +218,8 @@ test "$(git rev-parse 'c0d-development-v1^{commit}')" = \
   fbf6fac5bb24d46cd51764953b2df81fd391756e || exit 1
 trial=$(mktemp -d "$HOME/c0d.XXXXXXXX") || exit 1
 echo "Results and checking tools go in $trial"
-git archive c0d-development-v1 tools | tar -x -C "$trial"
-test -f "$trial/tools/reconcile_c0d_development.py" || exit 1
+git archive HEAD tools veritrail | tar -x -C "$trial" || exit 1
+test -f "$trial/tools/c0d_checks.py" || exit 1
 
 rustup toolchain install 1.100.1 --profile minimal --component clippy,rustfmt || exit 1
 export CARGO_TARGET_DIR="$PWD/target"
@@ -313,10 +321,10 @@ jq -e '.overall_valid' "$run/$report" || exit 1
 
 ### Check the new measurements
 
-Use the Python checker you saved from the release, the configuration in the historical checkout and the files from **your run**.
+Use the checker saved from the main branch, the configuration in the historical checkout and the files from **your run**. The current Rust and Python checkers expect the original file hashes by default. Use `--new-run` only for fresh measurements. It skips that comparison and still checks the source, run records and calculations.
 
 ```bash
-python3 "$trial/tools/$checker" "config/$name-development.json" \
+python3 "$trial/tools/$checker" --new-run "config/$name-development.json" \
   "$run/dataset/dataset-manifest.json" "$run/runs" \
   "$run/$report" "$run/independent-reconciliation.json" || exit 1
 jq '{status, measurement_valid, arms_reconciled, worlds}' \

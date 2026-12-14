@@ -12,6 +12,10 @@ import sys
 from pathlib import Path
 from typing import Any
 
+if sys.flags.isolated or getattr(sys.flags, "safe_path", False):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from c0d_checks import check_original
+
 
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
@@ -70,6 +74,7 @@ def reconcile(
     evidence_manifest = load_json(root / "evidence-manifest.json")
     diagnostic = load_json(diagnostic_path.resolve(strict=True))
     independent = load_json(independent_path.resolve(strict=True))
+    check_original(diagnostic_path, independent, verify_files=True)
     canonical_plan_path = canonical_plan_path.resolve(strict=True)
     canonical_plan = load_json(canonical_plan_path)
     canonical_evidence_path = canonical_evidence_path.resolve(strict=True)

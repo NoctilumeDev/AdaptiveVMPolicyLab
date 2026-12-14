@@ -10,7 +10,40 @@ permissions:
   contents: read
 
 jobs:
+  # Keep the check required by main. A skipped or failed worker must block it.
   m0-development-harness:
+    needs: [linux, windows]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require both platforms
+        run: |
+          test "${{ needs.linux.result }}" = success
+          test "${{ needs.windows.result }}" = success
+
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install pinned Rust toolchain
+        run: rustup toolchain install 1.100.1 --profile minimal --component clippy,rustfmt
+
+      - name: Check Linux code with Clippy
+        run: cargo clippy --locked --all-targets -- -D warnings
+
+      - name: Build the Linux binaries
+        run: cargo build --locked --bins
+
+      - name: Run tests on Linux
+        run: cargo test --locked --all-targets
+
+      - name: Check original and deliberately altered reports
+        run: python3 -I -B tools/test_c0d_checks.py -v
+
+  windows:
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
@@ -32,6 +65,12 @@ jobs:
 
       - name: Run tests
         run: cargo test --locked --all-targets
+
+      - name: Build the Windows binaries
+        run: cargo build --locked --bins
+
+      - name: Check original and deliberately altered reports
+        run: python -I -B tools/test_c0d_checks.py -v
 
       - name: Reconcile retained E0 bundle independently
         shell: pwsh
@@ -157,7 +196,7 @@ jobs:
           python tools/reconcile_c0d_bundle.py
           artifacts/development/c0d-native-adaptive/attempt-004/veritrail-run-002
           artifacts/development/c0d-native-adaptive/attempt-004/development-report.json
-          artifacts/development/c0d-native-adaptive/attempt-004/independent-reconciliation.json
+          artifacts/ci-c0d-development-independent-reconciliation.json
           config/c0d-native-adaptive-development.json
           veritrail/c0d-native-adaptive-development-plan-v2.sealed.json
           artifacts/development/c0d-native-adaptive/attempt-004/veritrail-evidence-v2.json
@@ -179,7 +218,7 @@ jobs:
           python tools/reconcile_c0d_sidecar_bundle.py
           artifacts/development/c0d-sidecar-decomposition/attempt-001/veritrail-run-001
           artifacts/development/c0d-sidecar-decomposition/attempt-001/sidecar-decomposition-report.json
-          artifacts/development/c0d-sidecar-decomposition/attempt-001/independent-reconciliation.json
+          artifacts/ci-c0d-sidecar-independent-reconciliation.json
           config/c0d-sidecar-decomposition-development.json
           veritrail/c0d-sidecar-decomposition-development-plan-v1.sealed.json
           artifacts/development/c0d-sidecar-decomposition/attempt-001/veritrail-evidence.json
@@ -206,7 +245,7 @@ jobs:
           python tools/reconcile_c0d_observer_bundle.py
           artifacts/development/c0d-observer-decomposition/attempt-001/veritrail-run-001
           artifacts/development/c0d-observer-decomposition/attempt-001/observer-decomposition-report.json
-          artifacts/development/c0d-observer-decomposition/attempt-001/independent-reconciliation.json
+          artifacts/ci-c0d-observer-attempt-001-independent-reconciliation.json
           config/c0d-observer-decomposition-development.json
           veritrail/c0d-observer-decomposition-development-plan-v1.sealed.json
           artifacts/development/c0d-observer-decomposition/attempt-001/veritrail-evidence.json
@@ -233,7 +272,7 @@ jobs:
           python tools/reconcile_c0d_policy_stage_bundle.py
           artifacts/development/c0d-policy-stage-decomposition/attempt-001/veritrail-run-001
           artifacts/development/c0d-policy-stage-decomposition/attempt-001/policy-stage-decomposition-report.json
-          artifacts/development/c0d-policy-stage-decomposition/attempt-001/independent-reconciliation.json
+          artifacts/ci-c0d-policy-stage-attempt-001-independent-reconciliation.json
           config/c0d-policy-stage-decomposition-development.json
           veritrail/c0d-policy-stage-decomposition-development-plan-v2.sealed.json
           artifacts/development/c0d-policy-stage-decomposition/attempt-001/veritrail-evidence.json

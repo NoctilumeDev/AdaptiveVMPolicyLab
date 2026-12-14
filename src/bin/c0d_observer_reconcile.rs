@@ -7,9 +7,10 @@ use std::io::Write;
 use std::path::PathBuf;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let args: Vec<_> = env::args().collect();
+    let mut args: Vec<_> = env::args().collect();
+    let mode = adaptive_vm_policy_lab::c0d_checks::RunMode::from_args(&mut args);
     if args.len() != 6 {
-        return Err("usage: c0d_observer_reconcile <config> <manifest> <runs-root> <source-ref> <new-report>".into());
+        return Err("usage: c0d_observer_reconcile [--new-run] <config> <manifest> <runs-root> <source-ref> <new-report>".into());
     }
     let config_bytes = fs::read(&args[1])?;
     let config = C0dConfig::from_bytes(&config_bytes)?;
@@ -24,7 +25,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         &manifest,
         &PathBuf::from(&args[3]),
         &args[4],
+        mode,
     )?;
+    if !report.overall_valid {
+        return Err("C0-D observer reconciliation failed".into());
+    }
     let output = PathBuf::from(&args[5]);
     let mut destination = OpenOptions::new()
         .write(true)

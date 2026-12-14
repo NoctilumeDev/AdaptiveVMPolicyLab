@@ -2,6 +2,7 @@ pub mod c0;
 pub mod c0_e0;
 pub mod c0_model;
 pub mod c0_reference;
+pub mod c0d_checks;
 pub mod c0d_dataset;
 pub mod c0d_linux;
 pub mod c0d_model;
